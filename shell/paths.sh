@@ -4,6 +4,16 @@
 # Compatible with: bash & zsh
 # =============================================================================
 
+# Homebrew
+if [ -d "/opt/homebrew/bin" ]; then
+  export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+fi
+
+# Cargo / Rust
+if [ -d "$HOME/.cargo/bin" ]; then
+  export PATH="$HOME/.cargo/bin:$PATH"
+fi
+
 # Standard local bins
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/bin:/usr/local/bin:$PATH"

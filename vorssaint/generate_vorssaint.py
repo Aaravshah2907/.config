@@ -15,23 +15,62 @@ LINKS_DIR = BASE_DIR / "links"
 PLIST_PATH = Path("/Users/aaravshah2975/Library/Preferences/com.vorssaint.utils.plist")
 
 
-def make_app(name: str, shell_cmd: str) -> str:
-    """Compile a silent macOS .app wrapper that runs shell_cmd via osacompile."""
+def find_app_icns(app_bundle: str) -> Path | None:
+    bundle = Path(app_bundle)
+    info_plist = bundle / "Contents/Info.plist"
+    if not info_plist.exists():
+        return None
+    try:
+        with open(info_plist, "rb") as f:
+            info = plistlib.load(f)
+        icon_name = info.get("CFBundleIconFile") or info.get("CFBundleIconName") or "AppIcon"
+        if not icon_name.endswith(".icns"):
+            icon_name += ".icns"
+        icns = bundle / "Contents/Resources" / icon_name
+        if icns.exists():
+            return icns
+        icns_files = list((bundle / "Contents/Resources").glob("*.icns"))
+        return icns_files[0] if icns_files else None
+    except Exception:
+        return None
+
+
+def make_app(name: str, shell_cmd: str, icns_bundle: str | None = None, svg_src: str | None = None) -> str:
+    """Compile a silent macOS .app wrapper and embed its real .icns icon."""
     app_path = APPS_DIR / f"{name}.app"
     escaped = shell_cmd.replace("\\", "\\\\").replace('"', '\\"')
     script = f'do shell script "{escaped}"'
     if app_path.exists():
         subprocess.run(["rm", "-rf", str(app_path)], check=True)
     subprocess.run(["osacompile", "-o", str(app_path), "-e", script], check=True)
+
+    target_icns = app_path / "Contents/Resources/applet.icns"
+    updated_icon = False
+    if icns_bundle:
+        src_icns = find_app_icns(icns_bundle)
+        if src_icns:
+            target_icns.write_bytes(src_icns.read_bytes())
+            updated_icon = True
+    elif svg_src:
+        with tempfile.NamedTemporaryFile(suffix=".png") as tmp_png:
+            subprocess.run(
+                ["/opt/homebrew/bin/rsvg-convert", "-w", "256", "-h", "256", "-o", tmp_png.name],
+                input=svg_src.encode("utf-8"),
+                check=True,
+            )
+            subprocess.run(
+                ["sips", "-s", "format", "icns", tmp_png.name, "--out", str(target_icns)],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            updated_icon = True
+
+    if updated_icon:
+        subprocess.run(["codesign", "--force", "--sign", "-", str(app_path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run(["touch", str(app_path)], check=False)
+
     return str(app_path)
-
-
-def make_webloc(name: str, url: str) -> str:
-    """Create a macOS .webloc bookmark file."""
-    link_path = LINKS_DIR / f"{name}.webloc"
-    with open(link_path, "wb") as f:
-        plistlib.dump({"URL": url}, f, fmt=plistlib.FMT_XML)
-    return str(link_path)
 
 
 def extract_app_icon_b64(app_bundle: str) -> str | None:
@@ -87,6 +126,9 @@ CPP_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygo
 NEOVIM_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="4,4 9,2 9,22 4,20" fill="#57A143"/><polygon points="20,4 15,2 15,22 20,20" fill="#16B0ED"/><polygon points="4,4 9,2 20,20 15,22" fill="#88C649"/></svg>'''
 GHOSTTY_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#1E2336" stroke="#00E5FF" stroke-width="1.5"/><path d="M7 9l4 3-4 3" fill="none" stroke="#00E5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="13" y1="15" x2="17" y2="15" stroke="#00E5FF" stroke-width="2" stroke-linecap="round"/></svg>'''
 DEVDOCS_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="#2A75BB"/><text x="12" y="15.5" font-family="monospace" font-weight="bold" font-size="10" fill="#FFF" text-anchor="middle">&lt;/&gt;</text></svg>'''
+CODEFORCES_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="9" width="4.5" height="11" rx="1" fill="#FBC02D"/><rect x="9.75" y="4" width="4.5" height="16" rx="1" fill="#1E88E5"/><rect x="16.5" y="12" width="4.5" height="8" rx="1" fill="#E53935"/></svg>'''
+GMAIL_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#EA4335" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>'''
+YOUTUBE_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><polygon points="10,9 16,12 10,15" fill="#FFF"/></svg>'''
 
 
 def item(kind: str, payload: str = "", name: str = "", symbol: str = "", children=None, custom_icon: str | None = None):
@@ -170,42 +212,41 @@ def main():
 
     all_apps = {}
     app_icons = {}
+    svg_map = {
+        "Lazygit": GIT_SVG,
+        "Neovim": NEOVIM_SVG,
+    }
     for label, (cmd, _sym, bundle) in apps.items():
-        all_apps[label] = make_app(label, cmd)
+        all_apps[label] = make_app(label, cmd, icns_bundle=bundle, svg_src=GHOSTTY_SVG if label == "Open Ghostty" and not find_app_icns(bundle) else None)
         app_icons[label] = extract_app_icon_b64(bundle)
     for group in (terminal_tuis, layouts, spaces, audio_apps, sys_dev):
         for label, (cmd, _sym) in group.items():
-            all_apps[label] = make_app(label, cmd)
+            all_apps[label] = make_app(label, cmd, svg_src=svg_map.get(label))
 
     if not app_icons.get("Open Ghostty"):
         app_icons["Open Ghostty"] = svg_to_b64(GHOSTTY_SVG)
 
-    # 6. Weblinks (.webloc)
+    # 6. Weblinks as .app launchers so Vorssaint renders embedded .icns + customIconData reliably
     browse_links = {
-        "GitHub": ("https://github.com", "chevron.left.forwardslash.chevron.right"),
-        "Codeforces": ("https://codeforces.com", "chevron.left.forwardslash.chevron.right"),
-        "Gmail": ("https://mail.google.com", "envelope"),
-        "YouTube": ("https://youtube.com", "play.rectangle"),
+        "GitHub": ("https://github.com", "chevron.left.forwardslash.chevron.right", GITHUB_SVG),
+        "Codeforces": ("https://codeforces.com", "chart.bar.fill", CODEFORCES_SVG),
+        "Gmail": ("https://mail.google.com", "envelope", GMAIL_SVG),
+        "YouTube": ("https://youtube.com", "play.rectangle", YOUTUBE_SVG),
     }
     doc_links = {
-        "Rust Std": ("https://doc.rust-lang.org/std/", "gear"),
-        "Python 3": ("https://docs.python.org/3/", "terminal.fill"),
-        "Cpp Ref": ("https://en.cppreference.com/w/", "cpu"),
-        "DevDocs": ("https://devdocs.io", "book"),
+        "Rust Std": ("https://doc.rust-lang.org/std/", "gear", RUST_SVG),
+        "Python 3": ("https://docs.python.org/3/", "terminal.fill", PYTHON_SVG),
+        "Cpp Ref": ("https://en.cppreference.com/w/", "cpu", CPP_SVG),
+        "DevDocs": ("https://devdocs.io", "book", DEVDOCS_SVG),
     }
     all_links = {}
-    for label, (url, _sym) in {**browse_links, **doc_links}.items():
-        all_links[label] = make_webloc(label, url)
-
     custom_icons = {
         "Lazygit": svg_to_b64(GIT_SVG),
         "Neovim": svg_to_b64(NEOVIM_SVG),
-        "GitHub": svg_to_b64(GITHUB_SVG),
-        "Rust Std": svg_to_b64(RUST_SVG),
-        "Python 3": svg_to_b64(PYTHON_SVG),
-        "Cpp Ref": svg_to_b64(CPP_SVG),
-        "DevDocs": svg_to_b64(DEVDOCS_SVG),
     }
+    for label, (url, _sym, svg) in {**browse_links, **doc_links}.items():
+        all_links[label] = make_app(label, f'open "{url}"', svg_src=svg)
+        custom_icons[label] = svg_to_b64(svg)
 
     calc_icon = extract_app_icon_b64("/System/Applications/Calculator.app")
     vorssaint_icon = extract_app_icon_b64("/Applications/Vorssaint.app")
@@ -237,7 +278,7 @@ def main():
                     item("file", all_apps[k], k, sym) for k, (_cmd, sym) in spaces.items()
                 ]),
                 item("submenu", name="Browse & Docs", symbol="globe", children=[
-                    item("file", all_links[k], k, sym, custom_icon=custom_icons.get(k)) for k, (_url, sym) in {**browse_links, **doc_links}.items()
+                    item("file", all_links[k], k, sym, custom_icon=custom_icons.get(k)) for k, (_url, sym, _svg) in {**browse_links, **doc_links}.items()
                 ]),
                 item("submenu", name="Tools", symbol="wrench.and.screwdriver", children=[
                     item("tool", "clipboardHistory", "Clipboard", "doc.on.clipboard"),

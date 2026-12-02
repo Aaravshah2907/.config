@@ -1060,7 +1060,7 @@
     "action": "GitHub",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
-    "command": "open \"/Users/aaravshah2975/.config/vorssaint/links/GitHub.webloc\"",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/GitHub.app\"",
     "source": "shell"
   },
   {
@@ -1068,7 +1068,7 @@
     "action": "Codeforces",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
-    "command": "open \"/Users/aaravshah2975/.config/vorssaint/links/Codeforces.webloc\"",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Codeforces.app\"",
     "source": "shell"
   },
   {
@@ -1076,7 +1076,7 @@
     "action": "Gmail",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
-    "command": "open \"/Users/aaravshah2975/.config/vorssaint/links/Gmail.webloc\"",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Gmail.app\"",
     "source": "shell"
   },
   {
@@ -1084,7 +1084,7 @@
     "action": "YouTube",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
-    "command": "open \"/Users/aaravshah2975/.config/vorssaint/links/YouTube.webloc\"",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/YouTube.app\"",
     "source": "shell"
   },
   {
@@ -1092,7 +1092,7 @@
     "action": "Rust Std",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
-    "command": "open \"/Users/aaravshah2975/.config/vorssaint/links/Rust Std.webloc\"",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Rust Std.app\"",
     "source": "shell"
   },
   {
@@ -1100,7 +1100,7 @@
     "action": "Python 3",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
-    "command": "open \"/Users/aaravshah2975/.config/vorssaint/links/Python 3.webloc\"",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Python 3.app\"",
     "source": "shell"
   },
   {
@@ -1108,7 +1108,7 @@
     "action": "Cpp Ref",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
-    "command": "open \"/Users/aaravshah2975/.config/vorssaint/links/Cpp Ref.webloc\"",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Cpp Ref.app\"",
     "source": "shell"
   },
   {
@@ -1116,7 +1116,7 @@
     "action": "DevDocs",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
-    "command": "open \"/Users/aaravshah2975/.config/vorssaint/links/DevDocs.webloc\"",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/DevDocs.app\"",
     "source": "shell"
   },
   {

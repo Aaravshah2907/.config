@@ -248,6 +248,58 @@ sketchybar --add item music center \
                        y_offset=-2 \
            --subscribe music media_change system_woke front_app_switched mouse.clicked mouse.exited.global
 
+# Secondary player badges — only visible when another player is paused in the background
+sketchybar --add item music.badge.spotify center \
+           --set music.badge.spotify icon= \
+                       icon.color=$SPREN_CULTIVATION \
+                       icon.font="JetBrainsMono Nerd Font:Regular:14.0" \
+                       label.drawing=off \
+                       drawing=off \
+                       padding_left=2 \
+                       padding_right=2 \
+                       y_offset=-2 \
+                       background.color=$BAR_COLOR \
+                       background.border_color=$SPREN_CULTIVATION_T \
+                       background.border_width=1 \
+                       background.corner_radius=10 \
+                       background.height=28 \
+                       background.drawing=on \
+                       click_script="$PLUGIN_DIR/media_control.sh switch spotify" \
+           \
+           --add item music.badge.vlc center \
+           --set music.badge.vlc icon=󰋋 \
+                       icon.color=$AMBER \
+                       icon.font="JetBrainsMono Nerd Font:Regular:14.0" \
+                       label.drawing=off \
+                       drawing=off \
+                       padding_left=2 \
+                       padding_right=2 \
+                       y_offset=-2 \
+                       background.color=$BAR_COLOR \
+                       background.border_color=$AMBER_TRANSLUCENT \
+                       background.border_width=1 \
+                       background.corner_radius=10 \
+                       background.height=28 \
+                       background.drawing=on \
+                       click_script="$PLUGIN_DIR/media_control.sh switch vlc" \
+           \
+           --add item music.badge.mpd center \
+           --set music.badge.mpd icon=󰎈 \
+                       icon.color=$RADIANT_GOLD \
+                       icon.font="JetBrainsMono Nerd Font:Regular:14.0" \
+                       label.drawing=off \
+                       drawing=off \
+                       padding_left=2 \
+                       padding_right=2 \
+                       y_offset=-2 \
+                       background.color=$BAR_COLOR \
+                       background.border_color=$HONOR_GOLD_TRANSLUCENT \
+                       background.border_width=1 \
+                       background.corner_radius=10 \
+                       background.height=28 \
+                       background.drawing=on \
+                       click_script="$PLUGIN_DIR/media_control.sh switch mpd"
+
 # mpv window toggle button — only visible when radiant-player mpv is active
 sketchybar --add item music.mpv_window center \
            --set music.mpv_window icon=󰹙 \
@@ -272,6 +324,25 @@ sketchybar --add item media.header popup.music \
                                label.color=$RADIANT_GOLD \
                                icon.color=$RADIANT_GOLD \
   \
+           --add item media.cover popup.music \
+           --set media.cover drawing=off \
+                              icon.drawing=off \
+                              label.drawing=off \
+                              background.image.drawing=on \
+                              background.image.scale=0.18 \
+                              background.image.corner_radius=8 \
+                              background.height=96 \
+                              width=96 \
+                              align=center \
+  \
+           --add item media.info popup.music \
+           --set media.info drawing=off \
+                              icon.drawing=off \
+                              label="" \
+                              label.color=$PRES_MIST \
+                              label.font="JetBrainsMono Nerd Font:Regular:11.0" \
+                              label.max_chars=32 \
+  \
            --add item media.prev popup.music \
            --set media.prev icon=󰒮 label="Retreat" click_script="$PLUGIN_DIR/media_control.sh prev" \
   \
@@ -279,7 +350,16 @@ sketchybar --add item media.header popup.music \
            --set media.play icon=󰐊 label="Lash/Rest" click_script="$PLUGIN_DIR/media_control.sh toggle" \
   \
            --add item media.next popup.music \
-           --set media.next icon=󰒭 label="Lash Forward" click_script="$PLUGIN_DIR/media_control.sh next"
+           --set media.next icon=󰒭 label="Lash Forward" click_script="$PLUGIN_DIR/media_control.sh next" \
+  \
+           --add item media.slot.spotify popup.music \
+           --set media.slot.spotify drawing=off icon= icon.color=$SPREN_CULTIVATION label="" label.color=$PRES_SILVER label.max_chars=28 click_script="$PLUGIN_DIR/media_control.sh switch spotify" \
+  \
+           --add item media.slot.vlc popup.music \
+           --set media.slot.vlc drawing=off icon=󰋋 icon.color=$AMBER label="" label.color=$PRES_SILVER label.max_chars=28 click_script="$PLUGIN_DIR/media_control.sh switch vlc" \
+  \
+           --add item media.slot.mpd popup.music \
+           --set media.slot.mpd drawing=off icon=󰎈 icon.color=$RADIANT_GOLD label="" label.color=$PRES_SILVER label.max_chars=28 click_script="$PLUGIN_DIR/media_control.sh switch mpd"
 
 # Control Center: Spren Bond (Wifi)
 sketchybar --add item control_center right \

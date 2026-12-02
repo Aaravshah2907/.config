@@ -92,7 +92,7 @@ gaps.outer.right = 8
 alt-enter = 'exec-and-forget open -na Ghostty'
 
 # Floating Scratchpad Terminal
-alt-backtick = 'exec-and-forget open -na Ghostty --args --title="Quick Terminal"'
+# alt-backtick = 'exec-and-forget open -na Ghostty --args --title="Quick Terminal"'
 
 # Close Focused Window
 alt-q = 'close --quit-if-last-window'

@@ -32,12 +32,14 @@ fi
 
 # Sync on load
 if [ -f "$STATE_FILE" ]; then
-  sketchybar --set battery_saver icon="󰌪" \
-                                 icon.color=$SPREN_CULTIVATION \
+  sketchybar --bar blur_radius=0 \
+             --set battery_saver icon="󰌪" \
+                                 icon.color=$SYL_MINT \
                                  label="Eco" \
-                                 label.color=$SPREN_CULTIVATION
+                                 label.color=$SYL_MINT
 else
-  sketchybar --set battery_saver icon="󱐋" \
+  sketchybar --bar blur_radius=12 \
+             --set battery_saver icon="󱐋" \
                                  icon.color=$RADIANT_GOLD \
                                  label="Radiant" \
                                  label.color=$RADIANT_GOLD

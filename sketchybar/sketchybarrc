@@ -25,7 +25,7 @@ sketchybar --add event window_focus \
 sketchybar --add item notch1 center \
            --set notch1 drawing=off \
                        background.color=$BAR_COLOR \
-                       background.border_color=$PRES_GLACIAL_TRANSLUCENT \
+                       background.border_color=$SYL_CYAN_T \
                        background.border_width=2 \
                        background.corner_radius=12 \
                        background.padding_left=5 \
@@ -45,7 +45,7 @@ sketchybar --add item notch1 center \
 sketchybar --add item notch2 center \
            --set notch2 drawing=off \
                        background.color=$BAR_COLOR \
-                       background.border_color=$PRES_GLACIAL_TRANSLUCENT \
+                       background.border_color=$SYL_CYAN_T \
                        background.border_width=2 \
                        background.corner_radius=12 \
                        background.padding_left=5 \
@@ -66,7 +66,7 @@ sketchybar --bar position=top \
                 height=42 \
                 y_offset=38 \
                 margin=12 \
-                blur_radius=0 \
+                blur_radius=12 \
                 color=$DEEP_NIGHT \
                 corner_radius=35 \
                 border_width=1 \
@@ -427,7 +427,7 @@ sketchybar --add item media.header popup.music \
                               click_script="$PLUGIN_DIR/media_control.sh seek -15" \
   \
            --add item media.ffwd popup.music \
-           --set media.ffwd icon=󰑠 label="Forward 15s" \
+           --set media.ffwd icon=󰴪 label="Forward 15s" \
                             width=260 \
                             padding_left=10 \
                             padding_right=10 \

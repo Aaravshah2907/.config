@@ -1308,49 +1308,6 @@
                                 ]
                             }
                         ]
-                    },
-                    {
-                        "description": "Volume Up/Down via osascript + SketchyBar sync",
-                        "manipulators": [
-                            {
-                                "type": "basic",
-                                "from": {
-                                    "consumer_key_code": "volume_increment",
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "consumer_key_code": "volume_increment"
-                                    },
-                                    {
-                                        "shell_command": "osascript -e 'set volume output volume ((output volume of (get volume settings)) + 6)' && /opt/homebrew/bin/sketchybar --trigger volume_change"
-                                    }
-                                ]
-                            },
-                            {
-                                "type": "basic",
-                                "from": {
-                                    "consumer_key_code": "volume_decrement",
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "consumer_key_code": "volume_decrement"
-                                    },
-                                    {
-                                        "shell_command": "osascript -e 'set volume output volume ((output volume of (get volume settings)) - 6)' && /opt/homebrew/bin/sketchybar --trigger volume_change"
-                                    }
-                                ]
-                            }
-                        ]
                     }
                 ]
             },
@@ -1507,7 +1464,7 @@
             ],
             "name": "Default profile",
             "parameters": {
-                "enable_cgeventtap_fallback": true
+                "enable_cgeventtap_fallback": false
             },
             "selected": true,
             "virtual_hid_keyboard": {

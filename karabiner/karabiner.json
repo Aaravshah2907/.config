@@ -1186,7 +1186,8 @@
                                     {
                                         "key_code": "spacebar",
                                         "modifiers": [
-                                            "control"
+                                            "left_control",
+                                            "left_shift"
                                         ]
                                     }
                                 ]
@@ -1205,7 +1206,8 @@
                                     {
                                         "key_code": "spacebar",
                                         "modifiers": [
-                                            "control"
+                                            "left_control",
+                                            "left_shift"
                                         ]
                                     }
                                 ]

@@ -347,7 +347,7 @@ const mouseRules = {
       },
       to: [{ shell_command: "osascript -e 'tell application \"Spotify\" to playpause'" }]
     },
-    // Middle button in Helium/Phi: Tap = native middle-click (new tab), Hold = Kando
+    // Middle button in Helium/Phi: Tap = native middle-click (new tab), Hold = Main Kando (Ctrl+Shift+Space)
     {
       type: "basic",
       conditions: [
@@ -358,14 +358,14 @@ const mouseRules = {
       ],
       from: { pointing_button: "button3" },
       to_if_alone: [{ pointing_button: "button3" }],
-      to_if_held_down: [{ key_code: "spacebar", modifiers: ["control"] }]
+      to_if_held_down: [{ key_code: "spacebar", modifiers: ["left_control", "left_shift"] }]
     },
-    // Middle button everywhere else: Tap = Escape, Hold = Kando
+    // Middle button everywhere else: Tap = Escape, Hold = Main Kando (Ctrl+Shift+Space)
     {
       type: "basic",
       from: { pointing_button: "button3" },
       to_if_alone: [{ key_code: "escape" }],
-      to_if_held_down: [{ key_code: "spacebar", modifiers: ["control"] }]
+      to_if_held_down: [{ key_code: "spacebar", modifiers: ["left_control", "left_shift"] }]
     },
     // Button4/5 in VS Code & Cursor: Tap = Navigate Back/Forward, Hold = AeroSpace Prev/Next
     {

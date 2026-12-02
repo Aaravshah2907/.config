@@ -83,11 +83,12 @@ sketchybar --default \
   label.padding_left=4 \
   label.padding_right=4 \
   background.drawing=off \
-  popup.background.color=$POPUP_BG_COLOR \
-  popup.background.border_color=$PRES_GLACIAL \
+  popup.background.color=$DEEP_NIGHT \
+  popup.background.border_color=$SYL_CYAN_T \
   popup.background.border_width=2 \
-  popup.background.corner_radius=12 \
-  popup.blur_radius=10
+  popup.background.corner_radius=14 \
+  popup.blur_radius=12 \
+  popup.y_offset=12
 
 
 ##### LEFT SIDE ITEMS #####
@@ -101,13 +102,13 @@ sketchybar --add item apple left \
            --subscribe apple mouse.exited.global \
   \
            --add item apple.lock popup.apple \
-           --set apple.lock icon=󰌾 label="Lock" click_script="pmset displaysleepnow; sketchybar --set apple popup.drawing=off" \
+           --set apple.lock icon=󰌾 icon.color=$SYL_CYAN label="Lock" width=220 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="pmset displaysleepnow; sketchybar --set apple popup.drawing=off" \
   \
            --add item apple.sleep popup.apple \
-           --set apple.sleep icon=󰒲 label="Sleep" click_script="pmset sleepnow; sketchybar --set apple popup.drawing=off" \
+           --set apple.sleep icon=󰒲 icon.color=$KAL_SURGE label="Sleep" width=220 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="pmset sleepnow; sketchybar --set apple popup.drawing=off" \
   \
            --add item apple.restart popup.apple \
-           --set apple.restart icon=󰑓 label="Restart Sketchybar" click_script="$PLUGIN_DIR/reload.sh; sketchybar --set apple popup.drawing=off" \
+           --set apple.restart icon=󰑓 icon.color=$SYL_LEAF label="Restart Sketchybar" width=220 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="$PLUGIN_DIR/reload.sh; sketchybar --set apple popup.drawing=off" \
   \
   --add item guilt left \
     --set guilt update_freq=5 \
@@ -131,9 +132,9 @@ sketchybar --add item apple left \
   \
   --add bracket apple.pill apple guilt tuxedo_tasks \
   --set apple.pill background.color=$BAR_COLOR \
-                   background.border_color=$SPREN_HIGH_T \
+                   background.border_color=$SYL_CYAN_T \
                    background.border_width=1 \
-                   background.corner_radius=10 \
+                   background.corner_radius=12 \
                    background.drawing=on
 
 
@@ -160,19 +161,19 @@ sketchybar --add item aero_root_layout left \
            --subscribe aero_root_layout aerospace_layout_change aerospace_workspace_change window_focus mouse.clicked mouse.exited.global \
   \
            --add item aero_layout.header popup.aero_root_layout \
-           --set aero_layout.header icon=󰒡 label="LAYOUT CONTROLS" label.font="JetBrainsMono Nerd Font:Bold:13.0" label.color=$HONOR_GOLD icon.color=$HONOR_GOLD \
+           --set aero_layout.header icon=󰒡 label="LAYOUT CONTROLS" width=260 align=center label.font="JetBrainsMono Nerd Font:Bold:13.0" label.color=$SYL_CYAN icon.color=$SYL_CYAN \
   \
            --add item aero_layout.horiz popup.aero_root_layout \
-           --set aero_layout.horiz icon=󰒡 label="Horizontal Split (Ctrl+Alt+B)" click_script="aerospace layout horizontal; sketchybar --set aero_root_layout popup.drawing=off --trigger aerospace_layout_change" \
+           --set aero_layout.horiz icon=󰒡 icon.color=$KAL_SURGE label="Horizontal Split (Ctrl+Alt+B)" width=260 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="aerospace layout horizontal; sketchybar --set aero_root_layout popup.drawing=off --trigger aerospace_layout_change" \
   \
            --add item aero_layout.vert popup.aero_root_layout \
-           --set aero_layout.vert icon=󰕰 label="Vertical Split (Ctrl+Alt+V)" click_script="aerospace layout vertical; sketchybar --set aero_root_layout popup.drawing=off --trigger aerospace_layout_change" \
+           --set aero_layout.vert icon=󰕰 icon.color=$SYL_MINT label="Vertical Split (Ctrl+Alt+V)" width=260 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="aerospace layout vertical; sketchybar --set aero_root_layout popup.drawing=off --trigger aerospace_layout_change" \
   \
            --add item aero_layout.accordion popup.aero_root_layout \
-           --set aero_layout.accordion icon=󰓩 label="Toggle Accordion (Alt+.)" click_script="aerospace layout tiles accordion; sketchybar --set aero_root_layout popup.drawing=off --trigger aerospace_layout_change" \
+           --set aero_layout.accordion icon=󰓩 icon.color=$SYL_ORCHID label="Toggle Accordion (Alt+.)" width=260 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="aerospace layout tiles accordion; sketchybar --set aero_root_layout popup.drawing=off --trigger aerospace_layout_change" \
   \
            --add item aero_layout.balance popup.aero_root_layout \
-           --set aero_layout.balance icon=󰓢 label="Balance Window Sizes (Ctrl+Alt+E)" click_script="aerospace balance-sizes; sketchybar --set aero_root_layout popup.drawing=off"
+           --set aero_layout.balance icon=󰓢 icon.color=$SYL_GLORY label="Balance Window Sizes (Ctrl+Alt+E)" width=260 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="aerospace balance-sizes; sketchybar --set aero_root_layout popup.drawing=off"
 
 # Workspaces (Workflow Order: Terminal, Code, Browser, Chat, Spotify, Media, Study, AI, Preview)
 AEROSPACE_WORKSPACES="T C B M S V E A P"
@@ -599,28 +600,28 @@ sketchybar --add item weather right \
            --subscribe weather mouse.clicked mouse.exited.global \
   \
            --add item weather.location popup.weather \
-           --set weather.location icon=📍 label.font="JetBrainsMono Nerd Font:Bold:14.0" \
+           --set weather.location icon=󰍎 icon.color=$SYL_CYAN width=240 align=center label.color=$WHITE label.font="JetBrainsMono Nerd Font:Bold:14.0" \
   \
            --add item weather.condition popup.weather \
-           --set weather.condition icon.font="JetBrainsMono Nerd Font:Bold:14.0" label.font="JetBrainsMono Nerd Font:Bold:14.0" \
+           --set weather.condition width=240 align=center icon.font="JetBrainsMono Nerd Font:Bold:14.0" label.font="JetBrainsMono Nerd Font:Bold:13.0" \
   \
            --add item weather.feels popup.weather \
-           --set weather.feels icon=🌡️ \
+           --set weather.feels icon=󰔏 icon.color=$SYL_LEAF width=240 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
   \
            --add item weather.humidity popup.weather \
-           --set weather.humidity icon=💧 \
+           --set weather.humidity icon=󰖌 icon.color=$KAL_SURGE width=240 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
   \
            --add item weather.wind popup.weather \
-           --set weather.wind icon=💨 \
+           --set weather.wind icon=󰖝 icon.color=$SYL_MINT width=240 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
   \
            --add item weather.moon popup.weather \
-           --set weather.moon icon=🌒
+           --set weather.moon icon=󰽥 icon.color=$KHOLIN_ADOLIN width=240 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on
 
 sketchybar --add bracket weather.pill weather \
            --set weather.pill background.color=$BAR_COLOR \
                               background.border_color=$PRES_GLACIAL_TRANSLUCENT \
                               background.border_width=1 \
-                              background.corner_radius=10 \
+                              background.corner_radius=12 \
                               background.drawing=on
 
 # Clock: Chronicles
@@ -630,18 +631,18 @@ sketchybar --add item clock right \
            popup.align=right \
   \
   --add item clock.header popup.clock \
-    --set clock.header icon=󰃤 label="CHRONICLES" label.font="JetBrainsMono Nerd Font:Bold:14.0" label.color=$CLOCK_ACCENT icon.color=$CLOCK_ACCENT \
+    --set clock.header icon=󰃤 label="CHRONICLES" width=260 align=center label.font="JetBrainsMono Nerd Font:Bold:13.0" label.color=$SYL_CYAN icon.color=$SYL_CYAN \
   \
-  --add item clock.date popup.clock --set clock.date icon=󰃭 label="Chronicle Loading..." \
+  --add item clock.date popup.clock --set clock.date icon=󰃭 icon.color=$KHOLIN_ADOLIN label="Chronicle Loading..." label.color=$PRES_MIST width=260 align=center \
   --add item clock.events popup.clock --set clock.events label="" drawing=off \
-  --add item clock.event.1 popup.clock --set clock.event.1 label="Loading..." drawing=on \
-  --add item clock.event.2 popup.clock --set clock.event.2 label="" drawing=off \
-  --add item clock.event.3 popup.clock --set clock.event.3 label="" drawing=off \
-  --add item clock.event.4 popup.clock --set clock.event.4 label="" drawing=off \
-  --add item clock.event.5 popup.clock --set clock.event.5 label="" drawing=off \
-  --add item clock.event.6 popup.clock --set clock.event.6 label="" drawing=off \
-  --add item clock.event.7 popup.clock --set clock.event.7 label="" drawing=off \
-  --add item clock.event.8 popup.clock --set clock.event.8 label="" drawing=off
+  --add item clock.event.1 popup.clock --set clock.event.1 label="Loading..." drawing=on width=260 padding_left=10 padding_right=10 label.color=$KAL_SPEAR background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
+  --add item clock.event.2 popup.clock --set clock.event.2 label="" drawing=off width=260 padding_left=10 padding_right=10 label.color=$KAL_SPEAR background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
+  --add item clock.event.3 popup.clock --set clock.event.3 label="" drawing=off width=260 padding_left=10 padding_right=10 label.color=$KAL_SPEAR background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
+  --add item clock.event.4 popup.clock --set clock.event.4 label="" drawing=off width=260 padding_left=10 padding_right=10 label.color=$KAL_SPEAR background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
+  --add item clock.event.5 popup.clock --set clock.event.5 label="" drawing=off width=260 padding_left=10 padding_right=10 label.color=$KAL_SPEAR background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
+  --add item clock.event.6 popup.clock --set clock.event.6 label="" drawing=off width=260 padding_left=10 padding_right=10 label.color=$KAL_SPEAR background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
+  --add item clock.event.7 popup.clock --set clock.event.7 label="" drawing=off width=260 padding_left=10 padding_right=10 label.color=$KAL_SPEAR background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
+  --add item clock.event.8 popup.clock --set clock.event.8 label="" drawing=off width=260 padding_left=10 padding_right=10 label.color=$KAL_SPEAR background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on
 
 # Calendar Lines Removed
 
@@ -649,7 +650,7 @@ sketchybar --add bracket clock.pill clock \
            --set clock.pill background.color=$BAR_COLOR \
                             background.border_color=$CLOCK_ACCENT_T \
                             background.border_width=1 \
-                            background.corner_radius=10 \
+                            background.corner_radius=12 \
                             background.drawing=on
 
 
@@ -683,7 +684,7 @@ sketchybar --add item volume_icon right \
            --set volume.pill background.color=$BAR_COLOR \
                              background.border_color=$SPREN_CULTIVATION_T \
                              background.border_width=1 \
-                             background.corner_radius=10 \
+                             background.corner_radius=12 \
                              background.drawing=on
 
 # Notification: Spren Message
@@ -771,19 +772,23 @@ sketchybar --add item sysmon right \
   \
            --add graph sysmon.cpu popup.sysmon 120 \
            --set sysmon.cpu icon=󰍛 label="CPU: ..." \
-                            icon.color=$SYS_CPU_COLOR \
-                            graph.color=$SYS_CPU_COLOR \
-                            graph.fill_color=$SYS_CPU_COLOR \
+                            width=260 padding_left=10 padding_right=10 \
+                            icon.color=$SYL_LEAF \
+                            graph.color=$SYL_LEAF \
+                            graph.fill_color=$SYL_LEAF_T \
   \
            --add graph sysmon.ram popup.sysmon 120 \
            --set sysmon.ram icon=󰘚 label="RAM: ..." \
-                            icon.color=$SYS_RAM_COLOR \
-                            graph.color=$SYS_RAM_COLOR \
-                            graph.fill_color=$SYS_RAM_COLOR \
+                            width=260 padding_left=10 padding_right=10 \
+                            icon.color=$SYL_ORCHID \
+                            graph.color=$SYL_ORCHID \
+                            graph.fill_color=$SYL_ORCHID_T \
   \
            --add item sysmon.disk popup.sysmon \
            --set sysmon.disk icon=󰋊 label="Disk: ..." \
-                             icon.color=$SYS_DISK_COLOR
+                             width=260 padding_left=10 padding_right=10 \
+                             background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
+                             icon.color=$SYL_MINT label.color=$PRES_MIST
 
 # Pomodoro Timer
 sketchybar --add item pomodoro right \
@@ -845,24 +850,24 @@ sketchybar --add item trash right \
            --subscribe trash mouse.clicked mouse.exited.global \
   \
            --add item trash.status popup.trash \
-           --set trash.status icon=󰩹 label="Trash: 0 MB" \
+           --set trash.status icon=󰩹 icon.color=$SYL_LEAF label="Trash: 0 MB" width=220 padding_left=10 padding_right=10 \
   \
            --add item trash.empty popup.trash \
-           --set trash.empty icon=󰃢 label="Empty Trash Now" click_script="rm -rf ~/.Trash/*; sketchybar --set trash popup.drawing=off --set trash drawing=off"
+           --set trash.empty icon=󰃢 icon.color=$KHOLIN_NAVANI label="Empty Trash Now" label.color=$KHOLIN_NAVANI width=220 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="rm -rf ~/.Trash/*; sketchybar --set trash popup.drawing=off --set trash drawing=off"
 
 # Network and System Brackets
 sketchybar --add bracket network.pill control_center bwifi warp net_speed \
            --set network.pill background.color=$BAR_COLOR \
                               background.border_color=$PRES_GLACIAL_TRANSLUCENT \
                               background.border_width=1 \
-                              background.corner_radius=10 \
+                              background.corner_radius=12 \
                               background.drawing=on
 
 sketchybar --add bracket system.pill sysmon battery \
            --set system.pill background.color=$BAR_COLOR \
-                             background.border_color=$PRES_GLACIAL_TRANSLUCENT \
+                             background.border_color=$SYL_MINT_T \
                              background.border_width=1 \
-                             background.corner_radius=10 \
+                             background.corner_radius=12 \
                              background.drawing=on
 
 # Battery Saver / Eco Mode Toggle

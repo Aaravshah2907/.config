@@ -27,15 +27,18 @@ if [ "$SENDER" = "routine" ] || [ "$SENDER" = "forced" ]; then
   CPU_FRAC=$(awk "BEGIN {print $CPU_INT / 100}")
   RAM_FRAC=$(awk "BEGIN {print $RAM_INT / 100}")
 
-  COLOR=$PRES_GLACIAL
+  COLOR=$SYL_MINT
+  PILL_BORDER_SYS=$SYL_MINT_T
   
   if [ "$CPU_INT" -gt 95 ] || [ "$RAM_INT" -gt 95 ]; then
-    COLOR=$CRIMSON
+    COLOR=$KHOLIN_NAVANI
+    PILL_BORDER_SYS=$KHOLIN_NAVANI
     sketchybar --animate sin 15 --set sysmon icon.y_offset=-3
     sketchybar --animate sin 15 --set sysmon icon.y_offset=0
     sketchybar --animate sin 30 --bar border_color=$RUIN_MAROON
   elif [ "$CPU_INT" -gt 85 ] || [ "$RAM_INT" -gt 85 ]; then
-    COLOR=$WARN_COLOR
+    COLOR=$SYL_LEAF
+    PILL_BORDER_SYS=$SYL_LEAF_T
     sketchybar --set sysmon icon.y_offset=0
     sketchybar --animate sin 30 --bar border_color=$RUIN_SPIKE
   else
@@ -44,6 +47,7 @@ if [ "$SENDER" = "routine" ] || [ "$SENDER" = "forced" ]; then
   fi
 
   sketchybar --set sysmon icon.color=$COLOR \
+             --set system.pill background.border_color=$PILL_BORDER_SYS \
              --set sysmon.cpu label="CPU: ${CPU_RAW}%" \
              --push sysmon.cpu $CPU_FRAC \
              --set sysmon.ram label="RAM: ${RAM_RAW}%" \

@@ -77,8 +77,8 @@ elif [[ "$LOWER" == *"dust"* ]] || [[ "$LOWER" == *"sand"* ]] || [[ "$LOWER" == 
   COLOR="$SPREN_PEAK"
   CONDITION_ICON=""
 else
-  COLOR="$WHITE"
-  CONDITION_ICON="🌤️"
+  COLOR="$SYL_CYAN"
+  CONDITION_ICON="󰖕"
 fi
 
 # Strip the plus sign from temps for cleaner display
@@ -90,7 +90,8 @@ sketchybar --set weather \
            icon="$CONDITION_ICON" \
            icon.color="$COLOR" \
            label="$TEMP" \
-           label.color="$COLOR"
+           label.color="$COLOR" \
+           --set weather.pill background.border_color="$COLOR"
 
 # Popup Details
 # Parse short location (just the first part before comma)

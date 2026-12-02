@@ -21,3 +21,9 @@ raycast/*
 .aider*
 .nvim_architecture_graph.md
 backups/
+mpd/mpd.db
+mpd/mpd.log
+mpd/mpd.pid
+mpd/mpdstate
+mpd/music/
+mpd/playlists/

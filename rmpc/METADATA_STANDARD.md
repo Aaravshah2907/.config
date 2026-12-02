@@ -12,6 +12,8 @@ This document defines the canonical ID3v2 / tag format used across `/Users/aarav
 | **`album_artist`** | Matches `artist` for single-artist albums; `"Cover Song"` for covers; `"Various Artists"` for compilations (`Singles`, anime OP/ED collections) | `Ashe`, `Cover Song`, `Various Artists` |
 | **`track`** | Zero-padded 2-digit track number (`01`, `02`, ...) for ordered albums/playlists | `01` |
 | **`composer`** | Cover artist (for `"Cover Song"` tracks) or composer when distinct | `Jada Facer ft. Kyson Facer` |
+| **`genre`** | Category / mood (`Acoustic Cover`, `Soundtrack`, `Anime`, `Pop`, etc.) | `Soundtrack`, `Acoustic Cover` |
+| **`comment`** | Personal reference note or YouTube source URL (`webpage_url`) | `https://www.youtube.com/watch?v=...` |
 | **`date`** | 4-digit year (`YYYY`) or `YYYYMMDD` | `2026` |
 
 ## Filename Convention

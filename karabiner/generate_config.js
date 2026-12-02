@@ -24,7 +24,7 @@ const preservedRules = orig.profiles[0].complex_modifications.rules.filter(r => 
   return false;
 });
 
-const ALL_SUBLAYERS = ["o", "b", "s", "t", "c"];
+const ALL_SUBLAYERS = ["t"];
 
 // Helper for sublayer actions
 function createSublayer(leaderKey, sublayerName, description, mappings, persistent = false) {
@@ -131,56 +131,24 @@ const hyperReleaseActions = [
   { set_variable: { name: "hyper_sublayer_t", value: 0 } }
 ];
 
-// 1. Dual-Role Hyper Sources
+// 1. Dual-Role Hyper Source (Right Opt on Built-in, Right Alt on Pebble)
 const hyperSources = [
   {
-    description: "Hyper Key: Caps Lock (Hold: Hyper, Tap: Escape)",
+    description: "Hyper Key: Right Option / Right Alt (Built-in & Pebble)",
     manipulators: [
       {
         type: "basic",
-        from: {
-          key_code: "caps_lock",
-          modifiers: { optional: ["any"] }
-        },
-        to: [
-          { set_variable: { name: "hyper_mode", value: 1 } }
-        ],
-        to_after_key_up: hyperReleaseActions,
-        to_if_alone: [
-          { key_code: "escape" }
-        ]
-      }
-    ]
-  },
-  {
-    description: "Hyper Key: Right Command (Hold: Hyper, Tap: Spotlight)",
-    manipulators: [
-      {
-        type: "basic",
-        from: {
-          key_code: "right_command",
-          modifiers: { optional: ["any"] }
-        },
-        to: [
-          { set_variable: { name: "hyper_mode", value: 1 } }
-        ],
-        to_after_key_up: hyperReleaseActions,
-        to_if_alone: [
+        conditions: [
           {
-            key_code: "spacebar",
-            modifiers: ["left_command"]
+            type: "device_if",
+            identifiers: [
+              { is_built_in_keyboard: true },
+              { vendor_id: 9354, product_id: 33382 }
+            ]
           }
-        ]
-      }
-    ]
-  },
-  {
-    description: "Hyper Key: Right Ctrl (Hold: Hyper, Tap: Escape)",
-    manipulators: [
-      {
-        type: "basic",
+        ],
         from: {
-          key_code: "right_control",
+          key_code: "right_option",
           modifiers: { optional: ["any"] }
         },
         to: [
@@ -188,7 +156,7 @@ const hyperSources = [
         ],
         to_after_key_up: hyperReleaseActions,
         to_if_alone: [
-          { key_code: "escape" }
+          { key_code: "right_option" }
         ]
       }
     ]
@@ -211,33 +179,7 @@ const cancelSublayers = {
   ]
 };
 
-// 2. Sublayers
-const sublayerO = createSublayer("o", "o", "Hyper Sublayer O (Open Applications)", {
-  h: { shell_command: 'open -a "/Applications/Helium.app" && /opt/homebrew/bin/aerospace workspace B' },
-  t: { shell_command: '/opt/homebrew/bin/aerospace workspace T && open -na Ghostty' },
-  v: { shell_command: 'open -a "VLC" && /opt/homebrew/bin/aerospace workspace V' },
-  c: { shell_command: 'open -a "Visual Studio Code" && /opt/homebrew/bin/aerospace workspace C' },
-  o: { shell_command: 'open -a "Obsidian" && /opt/homebrew/bin/aerospace workspace O' },
-  s: { shell_command: 'open -a "Spotify" && /opt/homebrew/bin/aerospace workspace S' },
-  f: { shell_command: 'open ~ && /opt/homebrew/bin/aerospace workspace F' },
-  a: { shell_command: 'open -a "Activity Monitor"' }
-});
-
-const sublayerB = createSublayer("b", "b", "Hyper Sublayer B (Browse Web Jumps)", {
-  g: { shell_command: 'open -na "/Applications/Helium.app" --args --profile-directory="Default" "https://github.com" && /opt/homebrew/bin/aerospace workspace B' },
-  c: { shell_command: 'open -na "/Applications/Helium.app" --args --profile-directory="Default" "https://codeforces.com" && /opt/homebrew/bin/aerospace workspace B' },
-  m: { shell_command: 'open -na "/Applications/Helium.app" --args --profile-directory="Default" "https://mail.google.com" && /opt/homebrew/bin/aerospace workspace B' },
-  y: { shell_command: 'open -na "/Applications/Helium.app" --args --profile-directory="Default" "https://youtube.com" && /opt/homebrew/bin/aerospace workspace B' }
-});
-
-const sublayerS = createSublayer("s", "s", "Hyper Sublayer S (System & Workspace Control)", {
-  d: { shell_command: '~/.local/bin/toggle_dnd.sh' },
-  x: { shell_command: '~/.local/bin/lock-screen.sh' },
-  s: { shell_command: '~/.local/bin/study-mode' },
-  p: { shell_command: '~/.local/bin/panic-mode' },
-  o: { shell_command: 'screencapture -i -c' }
-});
-
+// 2. Persistent Sublayers (moved one-shot sublayers O/B/S/C to Kando)
 const sublayerT = createSublayer("t", "t", "Hyper Sublayer T (Tabs Navigation)", {
   h: { key_code: "left_arrow", modifiers: ["left_command", "left_option"] },
   l: { key_code: "right_arrow", modifiers: ["left_command", "left_option"] },
@@ -247,13 +189,6 @@ const sublayerT = createSublayer("t", "t", "Hyper Sublayer T (Tabs Navigation)",
   u: { key_code: "t", modifiers: ["left_command", "left_shift"] },
   d: { key_code: "i", modifiers: ["left_command", "left_option"] }
 }, true);
-
-const sublayerC = createSublayer("c", "c", "Hyper Sublayer C (Scratchpads & Tools)", {
-  t: { shell_command: '/opt/homebrew/bin/aerospace workspace T && open -na Ghostty --args --title="Quick Terminal" -e "zsh -l -c todo"' },
-  c: { shell_command: 'open -a Calculator' },
-  f: { shell_command: '~/.local/bin/fv.sh' },
-  semicolon: { shell_command: 'bash ~/.config/skhd/control_center.sh' }
-});
 
 // 3. Direct Hyper Navigation & Editing (when hyper_mode == 1)
 const directHyperNav = {
@@ -360,6 +295,13 @@ const directHyperNav = {
       conditions: [{ type: "variable_if", name: "hyper_mode", value: 1 }],
       from: { key_code: "slash", modifiers: { optional: ["any"] } },
       to: [{ shell_command: "/Users/aaravshah2975/.config/cheatsheet/show-cheatsheet.sh" }]
+    },
+    // Open Kando Pie Menu (Hyper + Space)
+    {
+      type: "basic",
+      conditions: [{ type: "variable_if", name: "hyper_mode", value: 1 }],
+      from: { key_code: "spacebar", modifiers: { optional: ["any"] } },
+      to: [{ key_code: "spacebar", modifiers: ["left_control"] }]
     }
   ]
 };
@@ -369,15 +311,36 @@ const newRules = [
   ...preservedRules,
   ...hyperSources,
   cancelSublayers,
-  sublayerO,
-  sublayerB,
-  sublayerS,
   sublayerT,
-  sublayerC,
   directHyperNav
 ];
 
 orig.profiles[0].complex_modifications.rules = newRules;
+
+// Allow Pebble vendor/media events (e.g. volume keys) and ensure profile fn_function_keys has standard media/volume defaults
+if (Array.isArray(orig.profiles[0].devices)) {
+  for (const dev of orig.profiles[0].devices) {
+    if (dev.identifiers?.vendor_id === 9354 && dev.identifiers?.product_id === 33382) {
+      dev.ignore_vendor_events = false;
+    }
+  }
+}
+if (!orig.profiles[0].fn_function_keys) {
+  orig.profiles[0].fn_function_keys = [
+    { from: { key_code: "f1" }, to: [{ consumer_key_code: "display_brightness_decrement" }] },
+    { from: { key_code: "f2" }, to: [{ consumer_key_code: "display_brightness_increment" }] },
+    { from: { key_code: "f3" }, to: [{ apple_vendor_keyboard_key_code: "mission_control" }] },
+    { from: { key_code: "f4" }, to: [{ apple_vendor_keyboard_key_code: "spotlight" }] },
+    { from: { key_code: "f5" }, to: [{ consumer_key_code: "dictation" }] },
+    { from: { key_code: "f6" }, to: [{ key_code: "f6" }] },
+    { from: { key_code: "f7" }, to: [{ consumer_key_code: "rewind" }] },
+    { from: { key_code: "f8" }, to: [{ consumer_key_code: "play_or_pause" }] },
+    { from: { key_code: "f9" }, to: [{ consumer_key_code: "fast_forward" }] },
+    { from: { key_code: "f10" }, to: [{ consumer_key_code: "mute" }] },
+    { from: { key_code: "f11" }, to: [{ consumer_key_code: "volume_decrement" }] },
+    { from: { key_code: "f12" }, to: [{ consumer_key_code: "volume_increment" }] }
+  ];
+}
 
 fs.writeFileSync('/Users/aaravshah2975/.config/karabiner/karabiner.json', JSON.stringify(orig, null, 4));
 console.log('Successfully generated karabiner.json with ' + newRules.length + ' rules.');

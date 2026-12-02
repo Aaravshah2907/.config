@@ -69,7 +69,7 @@
             "7":          SwitchToTab("Search"),
             "8":          SwitchToTab("Cava"),
             "9":          SwitchToTab("Lyrics"),
-            "e":          ExternalCommand(command: ["sh", "-c", "SEL=$(printf '%s' \"$SELECTED_SONGS\" | head -n 1); open -na Ghostty --args -e /Users/aaravshah2975/yt_downloader/edit_metadata.sh --selected \"$SEL\""]),
+            "e":          ExternalCommand(command: ["sh", "-c", "SEL_TMP=$(mktemp); printf '%s\\n' \"$SELECTED_SONGS\" > \"$SEL_TMP\"; open -na Ghostty --args -e /Users/aaravshah2975/yt_downloader/edit_metadata.sh --selected-file \"$SEL_TMP\""]),
             "<C-u>":      Update,
             "<C-U>":      Rescan,
             "u":          Update,

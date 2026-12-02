@@ -11,7 +11,9 @@ if [ "$SENDER" = "mouse.clicked" ]; then
     aerospace enable on 2>/dev/null
     sketchybar --animate tanh 15 \
       --set aero_toggle icon=󱂬 \
-                        icon.color=$SPREN_HONOR
+                        icon.color=$SYL_CYAN \
+                        label.drawing=off \
+      --set aero.pill background.border_color=$SYL_CYAN_T
     # Restore spaces + app switcher
     sketchybar --set spaces.pill drawing=on \
                --set app_switcher_sep drawing=on \
@@ -28,7 +30,11 @@ if [ "$SENDER" = "mouse.clicked" ]; then
     aerospace enable off 2>/dev/null
     sketchybar --animate tanh 15 \
       --set aero_toggle icon=󱂬 \
-                        icon.color=$SPREN_ASH
+                        icon.color=$KHOLIN_NAVANI \
+                        label="EXAM" \
+                        label.color=$KHOLIN_NAVANI \
+                        label.drawing=on \
+      --set aero.pill background.border_color=$KHOLIN_NAVANI
     # Hide spaces + app switcher
     sketchybar --set '/space\..*/' drawing=off 2>/dev/null
     sketchybar --set spaces.pill drawing=off
@@ -44,10 +50,16 @@ fi
 # On load / refresh: sync icon to current state
 if [ -f "$STATE_FILE" ]; then
   sketchybar --set aero_toggle icon=󱂬 \
-                      icon.color=$SPREN_ASH
-  sketchybar --set aero_root_layout drawing=off
+                      icon.color=$KHOLIN_NAVANI \
+                      label="EXAM" \
+                      label.color=$KHOLIN_NAVANI \
+                      label.drawing=on \
+             --set aero.pill background.border_color=$KHOLIN_NAVANI \
+             --set aero_root_layout drawing=off
 else
   sketchybar --set aero_toggle icon=󱂬 \
-                      icon.color=$SPREN_HONOR
-  sketchybar --set aero_root_layout drawing=on
+                      icon.color=$SYL_CYAN \
+                      label.drawing=off \
+             --set aero.pill background.border_color=$SYL_CYAN_T \
+             --set aero_root_layout drawing=on
 fi

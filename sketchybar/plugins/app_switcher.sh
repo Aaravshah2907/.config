@@ -2,8 +2,8 @@
 source "$HOME/.local/bin/cosmere_colors.sh"
 source "$HOME/.config/sketchybar/plugins/icon_map.sh"
 
-# Bail out if AeroSpace is disabled (exam mode)
-if [ -f /tmp/aerospace_disabled ]; then
+# Bail out if AeroSpace is disabled (exam mode) or right-side drawer is open
+if [ -f /tmp/aerospace_disabled ] || [ -f /tmp/sketchybar_drawer_open ]; then
   sketchybar --remove '/app\.switcher\..*/' 2>/dev/null
   exit 0
 fi

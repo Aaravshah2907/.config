@@ -3,8 +3,8 @@ source "$HOME/.local/bin/cosmere_colors.sh"
 
 SPACE="${NAME#space.}"
 
-# Bail out if AeroSpace is disabled (exam mode)
-if [ -f /tmp/aerospace_disabled ]; then
+# Bail out if AeroSpace is disabled (exam mode) or right-side drawer is open
+if [ -f /tmp/aerospace_disabled ] || [ -f /tmp/sketchybar_drawer_open ]; then
   sketchybar --set "space.$SPACE" drawing=off
   exit 0
 fi
@@ -40,51 +40,24 @@ fi
 
 # Distinct Cosmere Colors & Standard Functional Icons
 case "$SPACE" in
-  T) 
-    SPACE_COLOR=$SPREN_HONOR       # Sky Blue (0xff00A8E8)
-    GLYPH=""                      # Standard Terminal Prompt
-    ;;
-  C) 
-    SPACE_COLOR=$SPREN_INK         # Indigo Violet (0xff8A2BE2)
-    GLYPH=""                      # Standard Code Brackets
-    ;;
-  B) 
-    SPACE_COLOR=$SPREN_CULTIVATION # Emerald Green (0xff3CB371)
-    GLYPH="󰖟"                      # Standard Web Globe
-    ;;
-  M) 
-    SPACE_COLOR=$HONOR_GOLD        # Radiant Gold (0xffFFD700)
-    GLYPH="󰭻"                      # Standard Chat Message Bubble
-    ;;
-  S) 
-    SPACE_COLOR=$SPREN_SIBLING     # Warm Amber (0xffFFAB40)
-    GLYPH="󰓇"                      # Spotify Logo
-    ;;
-  V) 
-    SPACE_COLOR=$SPREN_ASH         # Crimson Red (0xffFF4500)
-    GLYPH=""                      # Media Play Button
-    ;;
-  E) 
-    SPACE_COLOR=$SPREN_WILL        # Electric Magenta (0xffE040FB)
-    GLYPH="󰈦"                      # Study Book
-    ;;
-  A) 
-    SPACE_COLOR=$PRES_MIST         # Icy Cyan (0xffC8E8F5)
-    GLYPH="󱚣"                      # AI Sparkle / Bot
-    ;;
-  P) 
-    SPACE_COLOR=$PRES_GLACIAL      # Glacial Teal (0xff5DA8CC)
-    GLYPH="󰈙"                      # Preview Document
-    ;;
-  *) 
-    SPACE_COLOR=$SPACE_ACCENT
-    GLYPH="󰒡"
-    ;;
+  T) SPACE_COLOR=$SYL_CYAN; GLYPH="" ;;
+  C) SPACE_COLOR=$KHOLIN_JASNAH; GLYPH="" ;;
+  B) SPACE_COLOR=$SYL_MINT; GLYPH="󰖟" ;;
+  M) SPACE_COLOR=$SYL_GLORY; GLYPH="󰭻" ;;
+  S) SPACE_COLOR=$SPREN_CULTIVATION; GLYPH="󰓇" ;;
+  V) SPACE_COLOR=$SYL_LEAF; GLYPH="" ;;
+  E) SPACE_COLOR=$SYL_ORCHID; GLYPH="󰈦" ;;
+  A) SPACE_COLOR=$KAL_SURGE; GLYPH="󱚣" ;;
+  P) SPACE_COLOR=$KHOLIN_DALINAR; GLYPH="󰈙" ;;
+  *) SPACE_COLOR=$SPACE_ACCENT; GLYPH="󰒡" ;;
 esac
 
-# Sync Active Border Color with Active Space Spren Color
-if [ "$SELECTED" = "true" ] && [ ! -f /tmp/battery_saver_active ]; then
-  /Users/aaravshah2975/.local/bin/borders active_color="$SPACE_COLOR" 2>/dev/null &
+# Sync Active Border & spaces.pill Border with Active Space Spren Color
+if [ "$SELECTED" = "true" ]; then
+  sketchybar --set spaces.pill background.border_color="$SPACE_COLOR"
+  if [ ! -f /tmp/battery_saver_active ]; then
+    /Users/aaravshah2975/.local/bin/borders active_color="$SPACE_COLOR" 2>/dev/null &
+  fi
 fi
 
 # Query Window Count (filtering out menu bar helpers)

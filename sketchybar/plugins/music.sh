@@ -89,12 +89,16 @@ if [[ -n "$MPV_STATUS" && $(echo "$MPV_STATUS" | jq -r '.running') == "true" && 
   [ -n "$ARTIST" ] && DISPLAY="$TITLE — $ARTIST"
 
   hide_secondary_ui
-  safe_set "$NAME" drawing=on icon.drawing=on label.drawing=on icon="$ICON" icon.color="$ICON_COLOR" label="$LICON$DISPLAY" label.color="$WHITE" background.border_color="$PRES_GLACIAL_TRANSLUCENT"
+  local lbl_draw="on"
+  [ -f /tmp/sketchybar_drawer_open ] && lbl_draw="off"
+  safe_set "$NAME" drawing=on icon.drawing=on label.drawing="$lbl_draw" icon="$ICON" icon.color="$ICON_COLOR" label="$LICON$DISPLAY" label.color="$WHITE" background.border_color="$PRES_GLACIAL_TRANSLUCENT"
   safe_set media.header icon="󰎈" label="THE RADIANT SONG" icon.color="$HEADER_COLOR" label.color="$HEADER_COLOR"
   [ "$PAUSED" = "true" ] && safe_set media.play icon="󰐊" label="Lash" || safe_set media.play icon="󰏤" label="Rest"
   notify_syl "$LICON$DISPLAY"
 
-  if [ "$BACKEND" = "mpv" ] && [ "$SOURCE" != "spotify" ]; then
+  if [ -f /tmp/sketchybar_drawer_open ]; then
+    safe_set music.mpv_window drawing=off
+  elif [ "$BACKEND" = "mpv" ] && [ "$SOURCE" != "spotify" ]; then
     WIN_STATE=$(echo '{"command": ["get_property", "force-window"]}' | socat - UNIX-CONNECT:/tmp/mpv-yazi.sock 2>/dev/null | jq -r '.data // false')
     [ "$WIN_STATE" == "true" ] && safe_set music.mpv_window drawing=on icon="󱂬" icon.color="$PRES_GLACIAL" || safe_set music.mpv_window drawing=on icon="󰹙" icon.color="$PRES_GLACIAL"
   else
@@ -236,7 +240,10 @@ else
   safe_set media.play icon="󰏤" label="Rest"
 fi
 
-safe_set "$NAME" drawing=on icon.drawing=on label.drawing=on \
+MUSIC_LABEL_DRAW="on"
+[ -f /tmp/sketchybar_drawer_open ] && MUSIC_LABEL_DRAW="off"
+
+safe_set "$NAME" drawing=on icon.drawing=on label.drawing="$MUSIC_LABEL_DRAW" \
          icon="$ICON" icon.color="$ICON_COLOR" \
          label="$LABEL" label.color="$WHITE" \
          background.border_color="$BORDER_COLOR" \
@@ -294,7 +301,7 @@ for p in spotify vlc mpd; do
       mpd) P_LABEL="$MPD_LABEL" ;;
     esac
     [ "$P_STATE" = "playing" ] && P_TAG="Playing" || P_TAG="Paused"
-    safe_set "music.badge.$p" drawing=on
+    [ -f /tmp/sketchybar_drawer_open ] && safe_set "music.badge.$p" drawing=off || safe_set "music.badge.$p" drawing=on
     safe_set "media.slot.$p" drawing=on label="$P_TAG • $P_LABEL"
   else
     safe_set "music.badge.$p" drawing=off

@@ -175,6 +175,13 @@ sketchybar --add item aero_root_layout left \
            --add item aero_layout.balance popup.aero_root_layout \
            --set aero_layout.balance icon=󰓢 icon.color=$SYL_GLORY label="Balance Window Sizes (Ctrl+Alt+E)" width=260 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="aerospace balance-sizes; sketchybar --set aero_root_layout popup.drawing=off"
 
+sketchybar --add bracket aero.pill aero_toggle aero_root_layout \
+           --set aero.pill background.color=$BAR_COLOR \
+                           background.border_color=$SYL_CYAN_T \
+                           background.border_width=1 \
+                           background.corner_radius=12 \
+                           background.drawing=on
+
 # Workspaces (Workflow Order: Terminal, Code, Browser, Chat, Spotify, Media, Study, AI, Preview)
 AEROSPACE_WORKSPACES="T C B M S V E A P"
 for sid in $AEROSPACE_WORKSPACES; do
@@ -190,9 +197,9 @@ done
 
 sketchybar --add bracket spaces.pill "/space\..*/" \
            --set spaces.pill background.color=$BAR_COLOR \
-                             background.border_color=$SPACE_ACCENT_T \
+                             background.border_color=$SYL_CYAN_T \
                              background.border_width=1 \
-                             background.corner_radius=10 \
+                             background.corner_radius=12 \
                              background.drawing=on
 
 # Front App Switcher (Current Space Apps)

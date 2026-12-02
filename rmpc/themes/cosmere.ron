@@ -22,7 +22,7 @@
         song: "󰎈 ",
         dir: "󰉋 ",
         playlist: "󰲸 ",
-        marker: " ",
+        marker: "✦ ",
         ellipsis: "...",
         song_style: None,
         dir_style: None,
@@ -36,7 +36,7 @@
         trace: (fg: "#E879F9", bg: "#0F172A"),
     ),
     progress_bar: (
-        symbols: ["┄", "┅", "━", " ", "●"],
+        symbols: ["┄", "┅", "━", " ", "✦"],
         track_style: (fg: "#1E293B"),
         elapsed_style: (fg: "#2DD4BF"),
         thumb_style: (fg: "#FACC15"),
@@ -181,7 +181,7 @@
         "state": Pane(Property(
             content: [
                 (kind: Text("["), style: (fg: "#00E5FF", modifiers: "Bold")),
-                (kind: Property(Status(StateV2())), style: (fg: "#00E5FF", modifiers: "Bold")),
+                (kind: Property(Status(StateV2(playing_label: "󰐊 SURGING", paused_label: "󰏤 RESTING", stopped_label: "󰓛 STILL"))), style: (fg: "#00E5FF", modifiers: "Bold")),
                 (kind: Text("]"), style: (fg: "#00E5FF", modifiers: "Bold")),
             ], align: Left,
         )),
@@ -195,7 +195,7 @@
             direction: Horizontal,
             panes: [
                 (size: "1", pane: Pane(Property(content: [(kind: Text(""))]))),
-                (size: "100%", pane: Pane(Volume(kind: Slider(symbols: (filled: "─", thumb: "●", track: "─"))))),
+                (size: "100%", pane: Pane(Volume(kind: Slider(symbols: (filled: "━", thumb: "✦", track: "┄"))))),
                 (size: "3", pane: Pane(Property(content: [(kind: Property(Status(Volume)), style: (fg: "#FACC15"))], align: Right))),
                 (size: "2", pane: Pane(Property(content: [(kind: Text("%"), style: (fg: "#FACC15"))]))),
             ]

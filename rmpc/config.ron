@@ -11,7 +11,7 @@
     lyrics_dir: "~/Documents/Personal/mpd/lyrics",
     on_song_change: ["sketchybar", "--trigger", "media_change"],
     volume_step: 5,
-    max_fps: 30,
+    max_fps: 60,
     scrolloff: 2,
     wrap_navigation: false,
     enable_mouse: true,
@@ -23,7 +23,7 @@
     keep_state_on_song_change: true,
     reflect_changes_to_playlist: false,
     select_current_song_on_change: false,
-    ignore_leading_the: false,
+    ignore_leading_the: true,
     browser_song_sort: [Disc, Track, Artist, Title],
     directories_sort: SortFormat(group_by_type: true, reverse: false),
     auto_open_downloads: true,
@@ -67,6 +67,7 @@
             "5":          SwitchToTab("Albums"),
             "6":          SwitchToTab("Playlists"),
             "7":          SwitchToTab("Search"),
+            "8":          SwitchToTab("Visualizer"),
             "<C-u>":      Update,
             "<C-U>":      Rescan,
             "u":          Update,
@@ -312,6 +313,30 @@
                 direction: Vertical,
                 panes: [(pane: Pane(Search), size: "100%", borders: "ALL", border_symbols: Rounded)],
             )
+        ),
+        (
+            name: "Visualizer",
+            pane: Split(
+                direction: Horizontal,
+                panes: [
+                    (
+                        size: "35%",
+                        borders: "ALL",
+                        border_symbols: Rounded,
+                        border_title: [(kind: Text(" ✦ Album Art ✦ "))],
+                        border_title_alignment: Center,
+                        pane: Pane(AlbumArt),
+                    ),
+                    (
+                        size: "65%",
+                        borders: "ALL",
+                        border_symbols: Rounded,
+                        border_title: [(kind: Text(" ✦ Stormlight Cava ✦ "))],
+                        border_title_alignment: Right,
+                        pane: Pane(Cava),
+                    ),
+                ],
+            ),
         ),
     ],
 )

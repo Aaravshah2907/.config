@@ -11,7 +11,7 @@
     text_color: "#F0F8FF",
     header_background_color: None,
     modal_background_color: "#0F172A",
-    modal_backdrop: false,
+    modal_backdrop: true,
     preview_label_style: (fg: "#FACC15"),
     preview_metadata_group_style: (fg: "#00E5FF", modifiers: "Bold"),
     highlighted_item_style: (fg: "#FACC15", modifiers: "Bold"),
@@ -220,6 +220,11 @@
                 (kind: Text(" - "), style: (fg: "#94A3B8")),
                 (kind: Property(Song(Album)), style: (fg: "#E879F9"),
                     default: (kind: Text("Unknown Album"), style: (fg: "#94A3B8"))),
+                (kind: Group([
+                    (kind: Text(" (Cover: "), style: (fg: "#94A3B8")),
+                    (kind: Property(Song(Composer)), style: (fg: "#FB923C")),
+                    (kind: Text(")"), style: (fg: "#94A3B8")),
+                ])),
             ], align: Center, scroll_speed: 1
         )),
         "states": Split(

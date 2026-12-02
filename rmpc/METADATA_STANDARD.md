@@ -7,8 +7,8 @@ This document defines the canonical ID3v2 / tag format used across `/Users/aarav
 | Tag | Rule | Example |
 | :--- | :--- | :--- |
 | **`title`** | Clean track name only — no artist prefix, no `(Official Video)` / `(Lyrics)` / `(Official Visualizer)` / `\| Series (OST)` suffixes | `Lasso The Moon` |
-| **`artist`** | Primary / original performer (never YouTube uploader channels like `7clouds`, `Crunchyroll`, `Jamong`) | `Ashe`, `Boney M`, `Christina Perri` |
-| **`album`** | Real release album when known; series name for OSTs (`The Stormlight Archive`, `Mistborn`); `"Cover Song"` for covers; `"Singles"` otherwise | `The Girl Of Your Dreams`, `Cover Song`, `Singles` |
+| **`artist`** | Primary / original performer (strip ` - Topic`, never use YouTube re-uploader channels like `7clouds`, `Crunchyroll`, `Jamong`) | `Ashe`, `Boney M`, `Christina Perri` |
+| **`album`** | Real release album (strip `(Full Album)`, `(Deluxe Edition)`, etc. and matching leading `Artist - `); series name for OSTs; `"Cover Song"` for covers; `"Singles"` otherwise | `Midnight Memories`, `Cover Song`, `Singles` |
 | **`album_artist`** | Matches `artist` for single-artist albums; `"Various Artists"` for compilations (`Cover Song`, `Singles`, anime OP/ED collections) | `Ashe`, `Various Artists` |
 | **`track`** | Zero-padded 2-digit track number (`01`, `02`, ...) for ordered albums/playlists | `01` |
 | **`composer`** | Cover artist (for `"Cover Song"` tracks) or composer when distinct | `Jada Facer ft. Kyson Facer` |

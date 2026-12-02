@@ -85,4 +85,8 @@ alias syl="gnotify '󰌵 Sylphrena'"
 alias stormfather="gnotify '🌩️ The Stormfather'"
 alias notify="gnotify"
 
+# --- Walnut personal finance CLI ---
+alias walnut='/Users/aaravshah2975/walnut/target/release/walnut'
+
+
 

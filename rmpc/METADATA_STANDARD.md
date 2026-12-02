@@ -6,10 +6,10 @@ This document defines the canonical ID3v2 / tag format used across `/Users/aarav
 
 | Tag | Rule | Example |
 | :--- | :--- | :--- |
-| **`title`** | Clean track name only — no artist prefix, no `(Official Video)` / `(Lyrics)` / `(Official Visualizer)` / `\| Series (OST)` suffixes | `Lasso The Moon` |
-| **`artist`** | Primary / original performer (strip ` - Topic`, never use YouTube re-uploader channels like `7clouds`, `Crunchyroll`, `Jamong`) | `Ashe`, `Boney M`, `Christina Perri` |
+| **`title`** | Clean track name only — no artist prefix or `(Official Video)` / `(Lyrics)` / `\| Series (OST)` suffixes; for covers, include original artist (`Song (Original Artist)`) | `Lasso The Moon`, `A Thousand Years (Christina Perri)` |
+| **`artist`** | Primary / original performer (strip ` - Topic`, never use YouTube re-uploader channels); `"Cover Song"` for cover tracks so `Artists` stays uncluttered | `Ashe`, `Boney M`, `Cover Song` |
 | **`album`** | Real release album (strip `(Full Album)`, `(Deluxe Edition)`, etc. and matching leading `Artist - `); series name for OSTs; `"Cover Song"` for covers; `"Singles"` otherwise | `Midnight Memories`, `Cover Song`, `Singles` |
-| **`album_artist`** | Matches `artist` for single-artist albums; `"Various Artists"` for compilations (`Cover Song`, `Singles`, anime OP/ED collections) | `Ashe`, `Various Artists` |
+| **`album_artist`** | Matches `artist` for single-artist albums; `"Cover Song"` for covers; `"Various Artists"` for compilations (`Singles`, anime OP/ED collections) | `Ashe`, `Cover Song`, `Various Artists` |
 | **`track`** | Zero-padded 2-digit track number (`01`, `02`, ...) for ordered albums/playlists | `01` |
 | **`composer`** | Cover artist (for `"Cover Song"` tracks) or composer when distinct | `Jada Facer ft. Kyson Facer` |
 | **`date`** | 4-digit year (`YYYY`) or `YYYYMMDD` | `2026` |
@@ -21,3 +21,12 @@ This document defines the canonical ID3v2 / tag format used across `/Users/aarav
 
 ## Editing Rule
 Always update tags losslessly with `ffmpeg -c copy -map_metadata 0` (preserving embedded square cover art and audio stream) and run `rmpc update` afterward so `mpd.db` refreshes.
+
+## Lyrics (`.lrc`) Standard
+Lyrics are stored in `/Users/aaravshah2975/Documents/Personal/mpd/lyrics/Yt-Music/...` (mirrored relative path) using a 4-tier pipeline:
+1. **`lrclib.net` synced lyrics** — accepted only when `abs(lrclib_duration - video_duration) <= 2s`.
+2. **YouTube official subtitles** (`.vtt`/`.srt` converted to `.lrc`, then cleaned up).
+3. **YouTube auto-generated captions** (converted & deduplicated to `.lrc`, then cleaned up).
+4. **`lrclib.net` plain lyrics** fallback.
+
+Use `~/yt_downloader/sync_lyrics.py` (`--dry-run`, `--limit`) to backfill missing `.lrc` files for existing tracks in `Yt-Music`.

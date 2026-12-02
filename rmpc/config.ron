@@ -61,13 +61,16 @@
             "<S-Tab>":    PreviousTab,
             "gT":         PreviousTab,
             "1":          SwitchToTab("Queue"),
-            "2":          SwitchToTab("Directories"),
+            "2":          SwitchToTab("Dirs"),
             "3":          SwitchToTab("Artists"),
-            "4":          SwitchToTab("Album Artists"),
+            "4":          SwitchToTab("A.Artists"),
             "5":          SwitchToTab("Albums"),
-            "6":          SwitchToTab("Playlists"),
+            "6":          SwitchToTab("Lists"),
             "7":          SwitchToTab("Search"),
-            "8":          SwitchToTab("Visualizer"),
+            "8":          SwitchToTab("Cava"),
+            "9":          SwitchToTab("Lyrics"),
+            "0":          SwitchToTab("Split"),
+            "e":          ExternalCommand(command: ["open", "-na", "Ghostty", "--args", "-e", "/Users/aaravshah2975/yt_downloader/edit_metadata.sh", "--current"]),
             "<C-u>":      Update,
             "<C-U>":      Rescan,
             "u":          Update,
@@ -254,7 +257,7 @@
             ),
         ),
         (
-            name: "Directories",
+            name: "Dirs",
             borders: "ALL",
             border_symbols: Rounded,
             pane: Split(
@@ -275,7 +278,7 @@
         ),
         // Comment out any tabs below if you prefer a minimal tab bar:
         (
-            name: "Album Artists",
+            name: "A.Artists",
             borders: "ALL",
             border_symbols: Rounded,
             pane: Split(
@@ -295,7 +298,7 @@
             )
         ),
         (
-            name: "Playlists",
+            name: "Lists",
             borders: "ALL",
             border_symbols: Rounded,
             pane: Split(
@@ -315,7 +318,7 @@
             )
         ),
         (
-            name: "Visualizer",
+            name: "Cava",
             pane: Split(
                 direction: Horizontal,
                 panes: [
@@ -334,6 +337,84 @@
                         border_title: [(kind: Text(" ✦ Stormlight Cava ✦ "))],
                         border_title_alignment: Right,
                         pane: Pane(Cava),
+                    ),
+                ],
+            ),
+        ),
+        (
+            name: "Lyrics",
+            pane: Split(
+                direction: Horizontal,
+                panes: [
+                    (
+                        size: "40%",
+                        pane: Split(
+                            direction: Vertical,
+                            panes: [
+                                (
+                                    size: "100%",
+                                    borders: "LEFT | RIGHT | TOP",
+                                    border_symbols: Rounded,
+                                    border_title: [(kind: Text(" ✦ Album Art ✦ "))],
+                                    border_title_alignment: Center,
+                                    pane: Pane(AlbumArt),
+                                ),
+                                (
+                                    size: "8",
+                                    borders: "ALL",
+                                    border_symbols: Inherited(parent: Rounded, top_left: "├", top_right: "┤"),
+                                    border_title: [(kind: Text(" ✦ Track Info ✦ "))],
+                                    border_title_alignment: Right,
+                                    pane: Pane(Property(
+                                        content: [
+                                            (kind: Text(" Title:    "), style: (fg: "#2DD4BF", modifiers: "Bold")),
+                                            (kind: Property(Song(Title)), style: (fg: "#F0F8FF", modifiers: "Bold"), default: (kind: Property(Song(Filename)))),
+                                            (kind: Text("\n Artist:   "), style: (fg: "#2DD4BF", modifiers: "Bold")),
+                                            (kind: Property(Song(Artist)), style: (fg: "#38BDF8"), default: (kind: Text("Unknown"))),
+                                            (kind: Text("\n Album:    "), style: (fg: "#2DD4BF", modifiers: "Bold")),
+                                            (kind: Property(Song(Album)), style: (fg: "#E879F9"), default: (kind: Text("Unknown"))),
+                                            (kind: Text("\n Cover by: "), style: (fg: "#2DD4BF", modifiers: "Bold")),
+                                            (kind: Property(Song(Other("composer"))), style: (fg: "#FB923C"), default: (kind: Text("-"))),
+                                            (kind: Text("\n Year:     "), style: (fg: "#2DD4BF", modifiers: "Bold")),
+                                            (kind: Property(Song(Other("date"))), style: (fg: "#FACC15"), default: (kind: Text("-"))),
+                                        ],
+                                        align: Left,
+                                    )),
+                                ),
+                            ],
+                        ),
+                    ),
+                    (
+                        size: "60%",
+                        borders: "ALL",
+                        border_symbols: Rounded,
+                        border_title: [(kind: Text(" ✦ Spren Lyrics ✦ "))],
+                        border_title_alignment: Right,
+                        pane: Pane(Lyrics),
+                    ),
+                ],
+            ),
+        ),
+        (
+            name: "Split",
+            pane: Split(
+                direction: Horizontal,
+                panes: [
+                    (
+                        size: "50%",
+                        borders: "ALL",
+                        border_symbols: Rounded,
+                        border_title: [(kind: Text(" ✦ Directories ✦ "))],
+                        border_title_alignment: Left,
+                        pane: Pane(Directories),
+                    ),
+                    (
+                        size: "50%",
+                        borders: "ALL",
+                        border_symbols: Rounded,
+                        border_title: [(kind: Text(" ✦ Queue ✦ "))],
+                        border_title_alignment: Right,
+                        pane: Pane(Queue),
                     ),
                 ],
             ),

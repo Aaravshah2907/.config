@@ -5,6 +5,9 @@ rm -f /tmp/dinky_disabled
 rm -f /tmp/aerospace_disabled
 
 # Custom Events for event-driven updates
+# Clean up transient drawer/lock state on bar reload
+rm -f /tmp/sketchybar_drawer_open /tmp/sketchybar_net_speed.pid
+
 sketchybar --add event window_focus \
            --add event window_title_change \
            --add event space_change \
@@ -409,6 +412,34 @@ sketchybar --add item media.header popup.music \
                             background.drawing=on \
                             click_script="$PLUGIN_DIR/media_control.sh next" \
   \
+           --add item media.rewind popup.music \
+           --set media.rewind icon=󰑟 label="Rewind 15s" \
+                              width=260 \
+                              padding_left=10 \
+                              padding_right=10 \
+                              icon.color=$KAL_SURGE \
+                              label.color=$PRES_MIST \
+                              label.font="JetBrainsMono Nerd Font:Regular:11.0" \
+                              background.color=$PRES_DEEP_TRANSLUCENT \
+                              background.corner_radius=8 \
+                              background.height=26 \
+                              background.drawing=on \
+                              click_script="$PLUGIN_DIR/media_control.sh seek -15" \
+  \
+           --add item media.ffwd popup.music \
+           --set media.ffwd icon=󰑠 label="Forward 15s" \
+                            width=260 \
+                            padding_left=10 \
+                            padding_right=10 \
+                            icon.color=$KAL_SURGE \
+                            label.color=$PRES_MIST \
+                            label.font="JetBrainsMono Nerd Font:Regular:11.0" \
+                            background.color=$PRES_DEEP_TRANSLUCENT \
+                            background.corner_radius=8 \
+                            background.height=26 \
+                            background.drawing=on \
+                            click_script="$PLUGIN_DIR/media_control.sh seek +15" \
+  \
            --add item media.modes popup.music \
            --set media.modes drawing=off \
                              width=260 \
@@ -443,19 +474,22 @@ sketchybar --add item control_center right \
            --subscribe control_center mouse.clicked mouse.exited.global \
   \
            --add item control_center.ssid popup.control_center \
-           --set control_center.ssid icon=󰤨 label="SSID: ..." \
+           --set control_center.ssid icon=󰤨 icon.color=$SYL_CYAN label="SSID: ..." width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
   \
            --add item control_center.ip popup.control_center \
-           --set control_center.ip icon=󰩟 label="Local IP: ..." \
+           --set control_center.ip icon=󰩟 icon.color=$KAL_SURGE label="Local IP: ..." width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on click_script="ifconfig en0 | awk '/inet /{print \$2}' | tr -d '\n' | pbcopy; sketchybar --set control_center popup.drawing=off" \
   \
            --add item control_center.public_ip popup.control_center \
-           --set control_center.public_ip icon=󰇧 label="Public IP: Loading..." \
+           --set control_center.public_ip icon=󰇧 icon.color=$SYL_ORCHID label="Public IP: Loading..." width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on click_script="curl -s https://ifconfig.me | pbcopy; sketchybar --set control_center popup.drawing=off" \
   \
            --add item control_center.down popup.control_center \
-           --set control_center.down icon=󰇚 label="Download: ..." \
+           --set control_center.down icon=󰇚 icon.color=$SYL_MINT label="Download: ..." width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
   \
            --add item control_center.up popup.control_center \
-           --set control_center.up icon=󰕒 label="Upload: ..." \
+           --set control_center.up icon=󰕒 icon.color=$SYL_LEAF label="Upload: ..." width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
+  \
+           --add item control_center.warp popup.control_center \
+           --set control_center.warp icon=󰦞 icon.color=$SYL_GLORY label="Toggle WARP" width=250 padding_left=10 padding_right=10 background.color=$DEEP_SAPPHIRE background.corner_radius=8 background.height=28 background.drawing=on click_script="(warp-cli status | grep -q Connected && warp-cli disconnect || warp-cli connect) >/dev/null 2>&1; sketchybar --set control_center popup.drawing=off" \
   \
            --add item net_speed right \
            --set net_speed update_freq=2 script="$PLUGIN_DIR/net_speed.sh" drawing=off
@@ -496,7 +530,7 @@ sketchybar --add item github right \
            --subscribe github mouse.clicked mouse.exited.global \
   \
            --add item github.notifications popup.github \
-           --set github.notifications icon=󰂚 label="No token"
+           --set github.notifications icon=󰂚 icon.color=$SYL_ORCHID label="No token" width=240 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="open https://github.com/notifications; sketchybar --set github popup.drawing=off"
 
 # Ntfy.sh Notifications: Windspren Whispers
 sketchybar --add item ntfy right \
@@ -513,23 +547,27 @@ sketchybar --add item ntfy right \
            --add item ntfy.header popup.ntfy \
            --set ntfy.header \
                    icon=󰵙 \
-                   icon.color=$NOTIF_ACCENT \
+                   icon.color=$SYL_CYAN \
                    label="WINDSPREN WHISPERS" \
+                   width=260 align=center \
                    label.font="JetBrainsMono Nerd Font:Bold:13.0" \
-                   label.color=$NOTIF_ACCENT \
+                   label.color=$SYL_CYAN \
   \
-           --add item ntfy.msg1 popup.ntfy \
-           --add item ntfy.msg2 popup.ntfy \
-           --add item ntfy.msg3 popup.ntfy \
-           --add item ntfy.msg4 popup.ntfy \
-           --add item ntfy.msg5 popup.ntfy \
+           --add item ntfy.msg1 popup.ntfy --set ntfy.msg1 width=260 padding_left=10 padding_right=10 label.max_chars=30 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
+           --add item ntfy.msg2 popup.ntfy --set ntfy.msg2 width=260 padding_left=10 padding_right=10 label.max_chars=30 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
+           --add item ntfy.msg3 popup.ntfy --set ntfy.msg3 width=260 padding_left=10 padding_right=10 label.max_chars=30 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
+           --add item ntfy.msg4 popup.ntfy --set ntfy.msg4 width=260 padding_left=10 padding_right=10 label.max_chars=30 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
+           --add item ntfy.msg5 popup.ntfy --set ntfy.msg5 width=260 padding_left=10 padding_right=10 label.max_chars=30 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
   \
            --add item ntfy.hint popup.ntfy \
            --set ntfy.hint \
-                   icon.drawing=off \
-                   label="Click icon to mark all read" \
+                   icon=󰄬 icon.color=$SYL_MINT \
+                   label="Mark all read" \
+                   width=260 align=center \
                    label.font="JetBrainsMono Nerd Font:Bold:11.0" \
-                   label.color=$PRES_MIST
+                   label.color=$SYL_MINT \
+                   background.color=$DEEP_SAPPHIRE background.corner_radius=8 background.height=26 background.drawing=on \
+                   click_script="SENDER=mouse.clicked NAME=ntfy $PLUGIN_DIR/ntfy.sh"
 
 # Slack Notifications: Cryptic Whispers
 # sketchybar --add item slack right \

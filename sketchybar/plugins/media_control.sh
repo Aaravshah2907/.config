@@ -30,13 +30,14 @@ play_player() {
 }
 
 control_player() {
-  local player="$1" act="$2"
+  local player="$1" act="$2" arg="$3"
   case "$player" in
     mpd)
       case "$act" in
         toggle) rmpc togglepause >/dev/null 2>&1 ;;
         next) rmpc next >/dev/null 2>&1 ;;
         prev) rmpc prev >/dev/null 2>&1 ;;
+        seek) rmpc seek "$arg" >/dev/null 2>&1 ;;
       esac
       ;;
     spotify)
@@ -44,6 +45,7 @@ control_player() {
         toggle) osascript -e 'tell application "Spotify" to playpause' >/dev/null 2>&1 ;;
         next) osascript -e 'tell application "Spotify" to next track' >/dev/null 2>&1 ;;
         prev) osascript -e 'tell application "Spotify" to previous track' >/dev/null 2>&1 ;;
+        seek) osascript -e "tell application \"Spotify\" to set player position to ((player position) + ($arg))" >/dev/null 2>&1 ;;
       esac
       ;;
     vlc)
@@ -51,6 +53,7 @@ control_player() {
         toggle) osascript -e 'tell application "VLC" to play' >/dev/null 2>&1 ;;
         next) osascript -e 'tell application "VLC" to next' >/dev/null 2>&1 ;;
         prev) osascript -e 'tell application "VLC" to previous' >/dev/null 2>&1 ;;
+        seek) osascript -e "tell application \"VLC\" to set current time to ((current time) + ($arg))" >/dev/null 2>&1 ;;
       esac
       ;;
   esac
@@ -72,7 +75,7 @@ elif [ "$ACTION" = "switch" ] && [ -n "$TARGET" ]; then
 else
   ACTIVE=$(cat "$ACTIVE_FILE" 2>/dev/null)
   if [ -n "$ACTIVE" ]; then
-    control_player "$ACTIVE" "$ACTION"
+    control_player "$ACTIVE" "$ACTION" "$TARGET"
   else
     case "$ACTION" in
       toggle) nowplaying-cli togglePlayPause ;;

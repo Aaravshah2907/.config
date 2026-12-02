@@ -309,6 +309,13 @@ const directHyperNav = {
       conditions: [{ type: "variable_if", name: "hyper_mode", value: 1 }],
       from: { key_code: "spacebar", modifiers: { optional: ["any"] } },
       to: [{ key_code: "spacebar", modifiers: ["left_control"] }]
+    },
+    // Open Vorssaint System & Media Wheel (Hyper + R -> Ctrl+Opt+Shift+R)
+    {
+      type: "basic",
+      conditions: [{ type: "variable_if", name: "hyper_mode", value: 1 }],
+      from: { key_code: "r", modifiers: { optional: ["any"] } },
+      to: [{ key_code: "r", modifiers: ["left_control", "left_option", "left_shift"] }]
     }
   ]
 };

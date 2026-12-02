@@ -44,6 +44,9 @@
 | `Prefix + ?` | Show keybindings / popup cheatsheet |
 | `Prefix + ~` | Show Tmux message and window log history |
 | `Prefix + o` | Visual switcher (**tmux-sessionx** with zoxide integration) |
+| `Prefix + C-o` | **tms** session switcher in a popup (preview pane; active sessions) |
+| `tms switch` | Open the same active-session picker from the shell |
+| `tms windows` | Browse windows in the current session with a preview |
 | `Prefix + i` | Display window/pane info in status line |
 | `Prefix + r` | Force redraw the attached client |
 
@@ -135,7 +138,7 @@
 | `Prefix + M-3` | Set layout: **main-horizontal** |
 | `Prefix + M-4` | Set layout: **main-vertical** |
 | `Prefix + M-5` | Set layout: **tiled** |
-| `Prefix + C-o` | **Rotate** panes in current window |
+| `Prefix + C-o` | **tms** session switcher popup (see Session & Client Management) |
 | `Prefix + M-o` | **Rotate** panes in reverse |
 
 ---

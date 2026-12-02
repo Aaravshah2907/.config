@@ -298,6 +298,15 @@
       ]
     },
     {
+      "name": "📋 Session & Client Management: Prefix + C-o",
+      "command": "tmux rotate-window",
+      "description": "tms session switcher in a popup (preview pane; active sessions)",
+      "tags": [
+        "session-client-management",
+        "generated"
+      ]
+    },
+    {
       "name": "📋 Session & Client Management: Prefix + i",
       "command": "tmux display-message",
       "description": "Display window/pane info in status line",
@@ -696,7 +705,7 @@
     {
       "name": "🔧 Miscellaneous & Layout Shortcuts: Prefix + C-o",
       "command": "tmux rotate-window",
-      "description": "Rotate panes in current window",
+      "description": "tms session switcher popup (see Session & Client Management)",
       "tags": [
         "miscellaneous-layout-shortcuts",
         "generated"

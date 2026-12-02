@@ -67,6 +67,9 @@ def make_app(name: str, shell_cmd: str, icns_bundle: str | None = None, svg_src:
             updated_icon = True
 
     if updated_icon:
+        assets_car = app_path / "Contents/Resources/Assets.car"
+        if assets_car.exists():
+            assets_car.unlink()
         subprocess.run(["codesign", "--force", "--sign", "-", str(app_path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         subprocess.run(["touch", str(app_path)], check=False)
 

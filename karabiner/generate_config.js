@@ -408,6 +408,23 @@ const mouseRules = {
   ]
 };
 
+// 5. Volume Up/Down Fix (bypass VirtualHIDDevice consumer_key_code drop + sync SketchyBar)
+const volumeFixRule = {
+  description: "Volume Up/Down via osascript + SketchyBar sync",
+  manipulators: [
+    {
+      type: "basic",
+      from: { consumer_key_code: "volume_increment", modifiers: { optional: ["any"] } },
+      to: [{ shell_command: "osascript -e 'set volume output volume ((output volume of (get volume settings)) + 6)' && /opt/homebrew/bin/sketchybar --trigger volume_change" }]
+    },
+    {
+      type: "basic",
+      from: { consumer_key_code: "volume_decrement", modifiers: { optional: ["any"] } },
+      to: [{ shell_command: "osascript -e 'set volume output volume ((output volume of (get volume settings)) - 6)' && /opt/homebrew/bin/sketchybar --trigger volume_change" }]
+    }
+  ]
+};
+
 // Combine all rules
 const newRules = [
   ...preservedRules,
@@ -415,7 +432,8 @@ const newRules = [
   cancelSublayers,
   sublayerT,
   directHyperNav,
-  mouseRules
+  mouseRules,
+  volumeFixRule
 ];
 
 orig.profiles[0].complex_modifications.rules = newRules;

@@ -59,10 +59,11 @@ format_secs() {
   printf "%d:%02d" $((s / 60)) $((s % 60))
 }
 
-# 0. Yazi radiant-player (keeps existing priority when active)
+# 0. Yazi radiant-player (only for local mpv/vlc streams; Spotify is handled by multi-source below)
 YAZI_SCRIPT="/Users/aaravshah2975/.config/radiant-player/queue.py"
 MPV_STATUS=$(python3 "$YAZI_SCRIPT" status_json 2>/dev/null)
-if [[ -n "$MPV_STATUS" && $(echo "$MPV_STATUS" | jq -r '.running') == "true" ]]; then
+MPV_SOURCE=$(echo "$MPV_STATUS" | jq -r '.source // "local"' 2>/dev/null)
+if [[ -n "$MPV_STATUS" && $(echo "$MPV_STATUS" | jq -r '.running') == "true" && "$MPV_SOURCE" != "spotify" ]]; then
   TITLE=$(echo "$MPV_STATUS" | jq -r '.title')
   ARTIST=$(echo "$MPV_STATUS" | jq -r '.artist // empty')
   PAUSED=$(echo "$MPV_STATUS" | jq -r '.paused')

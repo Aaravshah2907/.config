@@ -56,9 +56,10 @@ control_player() {
   esac
 }
 
-# Route to radiant-player first if active
+# Route to radiant-player first only when it is playing a non-Spotify local stream
 QUEUE_STATUS=$(/opt/homebrew/bin/python3 "$YAZI_SCRIPT" status_json 2>/dev/null)
-if [ -n "$QUEUE_STATUS" ] && [ "$(echo "$QUEUE_STATUS" | /opt/homebrew/bin/jq -r '.running // false')" = "true" ]; then
+QUEUE_SOURCE=$(echo "$QUEUE_STATUS" | /opt/homebrew/bin/jq -r '.source // "local"' 2>/dev/null)
+if [ -n "$QUEUE_STATUS" ] && [ "$(echo "$QUEUE_STATUS" | /opt/homebrew/bin/jq -r '.running // false')" = "true" ] && [ "$QUEUE_SOURCE" != "spotify" ]; then
   /opt/homebrew/bin/python3 "$YAZI_SCRIPT" "$ACTION" >/dev/null 2>&1
 elif [ "$ACTION" = "switch" ] && [ -n "$TARGET" ]; then
   CURRENT=$(cat "$ACTIVE_FILE" 2>/dev/null)

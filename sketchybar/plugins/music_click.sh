@@ -15,9 +15,10 @@ open_rmpc_in_ghostty() {
   fi
 }
 
-# 1. Radiant-player if running
+# 1. Radiant-player if running a non-Spotify local stream
 MPV_STATUS=$(python3 "$YAZI_SCRIPT" status_json 2>/dev/null)
-if [[ -n "$MPV_STATUS" && $(echo "$MPV_STATUS" | jq -r '.running') == "true" ]]; then
+MPV_SOURCE=$(echo "$MPV_STATUS" | jq -r '.source // "local"' 2>/dev/null)
+if [[ -n "$MPV_STATUS" && $(echo "$MPV_STATUS" | jq -r '.running') == "true" && "$MPV_SOURCE" != "spotify" ]]; then
   open -na Ghostty --args -e "$HOME/.config/radiant-player/dashboard.sh"
   exit 0
 fi

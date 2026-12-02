@@ -9,6 +9,11 @@ if [ -d "/opt/homebrew/bin" ]; then
   export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 fi
 
+# Prefer Homebrew Python 3.15 for unversioned Python commands.
+if [ -x "/opt/homebrew/bin/python3.15" ]; then
+  export PATH="/opt/homebrew/opt/python@3.15/libexec/bin:/opt/homebrew/bin:$PATH"
+fi
+
 # Cargo / Rust
 if [ -d "$HOME/.cargo/bin" ]; then
   export PATH="$HOME/.cargo/bin:$PATH"

@@ -10,9 +10,11 @@ notify() {
 }
 
 SEARCH_JSON=$("$DIALOG" --title "CPKB Search" \
+  --titlefont "size=16,weight=bold" \
+  --appearance dark \
   --message "" --hideicon \
   --textfield '{"title":"Search term","name":"query","required":true}' \
-  --json --button1text "Search" --button2text "Cancel" --hideicon --small --width 420 --height 180 --ontop) || {
+  --json --button1text "Search" --button2text "Cancel" --width 500 --height 220 --ontop) || {
     exit 0
   }
 
@@ -48,9 +50,11 @@ fi
 
 SELECT_CONFIG=$(printf '%s\n' "${DISPLAY_VALUES[@]}" | /usr/bin/python3 -c 'import json,sys; values=[line.rstrip("\n") for line in sys.stdin]; print(json.dumps({"title":"Select a snippet to copy","name":"snippet","values":values,"style":"list","required":True}, ensure_ascii=False))')
 SELECTION_JSON=$("$DIALOG" --title "CPKB Search" \
+  --titlefont "size=16,weight=bold" \
+  --appearance dark \
   --message "" --hideicon \
   --selectitem "$SELECT_CONFIG" --json \
-  --button1text "Copy" --button2text "Cancel" --hideicon --small --width 520 --height 330 --ontop) || {
+  --button1text "Copy" --button2text "Cancel" --width 580 --height 380 --ontop) || {
     exit 0
   }
 

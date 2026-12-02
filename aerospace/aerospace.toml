@@ -79,7 +79,7 @@ gaps.inner.horizontal = 8
 gaps.inner.vertical = 8
 gaps.outer.left = 8
 gaps.outer.bottom = 12
-gaps.outer.top = 50
+gaps.outer.top = 56
 gaps.outer.right = 8
 
 # 'main' binding mode declaration

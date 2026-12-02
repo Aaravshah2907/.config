@@ -292,14 +292,11 @@
                                 "type": "basic",
                                 "conditions": [
                                     {
-                                        "type": "device_if",
+                                        "type": "device_unless",
                                         "identifiers": [
                                             {
-                                                "is_built_in_keyboard": true
-                                            },
-                                            {
-                                                "vendor_id": 9354,
-                                                "product_id": 33382
+                                                "vendor_id": 1578,
+                                                "product_id": 16641
                                             }
                                         ]
                                     }

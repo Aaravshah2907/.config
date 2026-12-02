@@ -125,7 +125,7 @@ const hyperReleaseActions = [
   { set_variable: { name: "hyper_sublayer_t", value: 0 } }
 ];
 
-// 1. Dual-Role Hyper Source (Right Opt on Built-in, Right Alt on Pebble)
+// 1. Dual-Role Hyper Source (Right Opt on Built-in, Right Alt on Pebble; exclude Keybee 1578:16641)
 const hyperSources = [
   {
     description: "Hyper Key: Right Option / Right Alt (Built-in & Pebble)",
@@ -134,10 +134,9 @@ const hyperSources = [
         type: "basic",
         conditions: [
           {
-            type: "device_if",
+            type: "device_unless",
             identifiers: [
-              { is_built_in_keyboard: true },
-              { vendor_id: 9354, product_id: 33382 }
+              { vendor_id: 1578, product_id: 16641 }
             ]
           }
         ],

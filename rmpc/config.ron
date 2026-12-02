@@ -70,7 +70,7 @@
             "8":          SwitchToTab("Cava"),
             "9":          SwitchToTab("Lyrics"),
             "0":          SwitchToTab("Split"),
-            "e":          ExternalCommand(command: ["open", "-na", "Ghostty", "--args", "-e", "/Users/aaravshah2975/yt_downloader/edit_metadata.sh", "--current"]),
+            "e":          ExternalCommand(command: ["sh", "-c", "SEL=$(printf '%s' \"$SELECTED_SONGS\" | head -n 1); open -na Ghostty --args -e /Users/aaravshah2975/yt_downloader/edit_metadata.sh --selected \"$SEL\""]),
             "<C-u>":      Update,
             "<C-U>":      Rescan,
             "u":          Update,

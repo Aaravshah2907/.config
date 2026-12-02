@@ -64,6 +64,28 @@ def extract_app_icon_b64(app_bundle: str) -> str | None:
         return None
 
 
+def svg_to_b64(svg: str) -> str | None:
+    """Render an SVG string to a 64x64 PNG base64 string using rsvg-convert."""
+    try:
+        res = subprocess.run(
+            ["/opt/homebrew/bin/rsvg-convert", "-w", "64", "-h", "64"],
+            input=svg.encode("utf-8"),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            check=True,
+        )
+        return base64.b64encode(res.stdout).decode("ascii")
+    except Exception:
+        return None
+
+
+GIT_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F05032" d="M23.546 10.93L13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.66 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6-2.597l-2.48-2.48v6.53a1.838 1.838 0 1 1-1.51-.03V8.27a1.838 1.838 0 0 1-.998-2.41L7.04 3.133.452 9.72a1.55 1.55 0 0 0 0 2.189l10.48 10.478a1.55 1.55 0 0 0 2.188 0l10.426-10.426a1.55 1.55 0 0 0 0-2.189"/></svg>'''
+GITHUB_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#FFFFFF" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>'''
+RUST_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#DEA584" stroke-width="2.5" stroke-dasharray="2.5 1.5"/><circle cx="12" cy="12" r="6.5" fill="#F74C00"/><text x="12" y="15.5" font-family="sans-serif" font-weight="bold" font-size="10" fill="#FFF" text-anchor="middle">R</text></svg>'''
+PYTHON_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#3776AB" d="M11.9 2C7.8 2 8.1 3.8 8.1 3.8v1.9h4v.6H6.5S4 6 4 9.7s2.2 3.6 2.2 3.6h1.3v-1.7s-.1-2.2 2.1-2.2h3.7s2.1 0 2.1-2V4.1S15.7 2 11.9 2zm-2.1 1.2a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4z"/><path fill="#FFD43B" d="M12.1 22c4.1 0 3.8-1.8 3.8-1.8v-1.9h-4v-.6h5.6s2.5.3 2.5-3.4-2.2-3.6-2.2-3.6h-1.3v1.7s.1 2.2-2.1 2.2h-3.7s-2.1 0-2.1 2v3.3S8.3 22 12.1 22zm2.1-1.2a.7.7 0 1 1 0-1.4.7.7 0 0 1 0 1.4z"/></svg>'''
+CPP_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12,1.5 21,6.7 21,17.3 12,22.5 3,17.3 3,6.7" fill="#00599C"/><text x="12" y="15" font-family="sans-serif" font-weight="bold" font-size="8.5" fill="#FFF" text-anchor="middle">C++</text></svg>'''
+
+
 def item(kind: str, payload: str = "", name: str = "", symbol: str = "", children=None, custom_icon: str | None = None):
     obj = {
         "id": str(uuid.uuid4()).upper(),
@@ -86,13 +108,13 @@ def main():
     apps = {
         "Open Helium": ('open -a "/Applications/Helium.app" && /opt/homebrew/bin/aerospace workspace B', "safari", "/Applications/Helium.app"),
         "Open Ghostty": ("/opt/homebrew/bin/aerospace workspace T && open -na Ghostty", "terminal", "/Applications/Ghostty.app"),
-        "Open Cursor": ('open -a "Cursor" && /opt/homebrew/bin/aerospace workspace C', "curlybraces", "/Applications/Cursor.app"),
         "Open VS Code": ('open -a "Visual Studio Code" && /opt/homebrew/bin/aerospace workspace C', "chevron.left.forwardslash.chevron.right", "/Applications/Visual Studio Code.app"),
+        "Open Cursor": ('open -a "Cursor" && /opt/homebrew/bin/aerospace workspace C', "curlybraces", "/Applications/Cursor.app"),
         "Open Obsidian": ('open -a "Obsidian" && /opt/homebrew/bin/aerospace workspace O', "book.closed", "/Applications/Obsidian.app"),
         "Open Spotify": ('open -a "Spotify" && /opt/homebrew/bin/aerospace workspace S', "music.note", "/Applications/Spotify.app"),
         "Open VLC": ('open -a "VLC" && /opt/homebrew/bin/aerospace workspace V', "play.tv", "/Applications/VLC.app"),
         "Open Books": ('open -a "Books" && /opt/homebrew/bin/aerospace workspace E', "books.vertical", "/System/Applications/Books.app"),
-        "Open Phi": ('open -a "Phi" && /opt/homebrew/bin/aerospace workspace A', "sparkles", "/Applications/Phi.app"),
+        "Open Phi": ('open -a "Phi" && /opt/homebrew/bin/aerospace workspace A', "safari", "/Applications/Helium.app"),
         "Activity Monitor": ('open -a "Activity Monitor"', "waveform.path.ecg", "/System/Applications/Utilities/Activity Monitor.app"),
     }
 
@@ -126,7 +148,7 @@ def main():
     # 4. Audio Output Profiles
     audio_apps = {
         "Audio Rockerz": ("/Users/aaravshah2975/.local/bin/kando-switch-audio.sh rockerz", "headphones"),
-        "Audio Wired": ("/Users/aaravshah2975/.local/bin/kando-switch-audio.sh wired", "earbuds"),
+        "Audio Wired": ("/Users/aaravshah2975/.local/bin/kando-switch-audio.sh wired", "cable.connector"),
         "Audio Speakers": ("/Users/aaravshah2975/.local/bin/kando-switch-audio.sh speakers", "hifispeaker"),
     }
 
@@ -153,7 +175,7 @@ def main():
     # 6. Weblinks (.webloc)
     browse_links = {
         "GitHub": ("https://github.com", "chevron.left.forwardslash.chevron.right"),
-        "Codeforces": ("https://codeforces.com", "flag.checkered"),
+        "Codeforces": ("https://codeforces.com", "chevron.left.forwardslash.chevron.right"),
         "Gmail": ("https://mail.google.com", "envelope"),
         "YouTube": ("https://youtube.com", "play.rectangle"),
     }
@@ -167,6 +189,14 @@ def main():
     for label, (url, _sym) in {**browse_links, **doc_links}.items():
         all_links[label] = make_webloc(label, url)
 
+    custom_icons = {
+        "Lazygit": svg_to_b64(GIT_SVG),
+        "GitHub": svg_to_b64(GITHUB_SVG),
+        "Rust Std": svg_to_b64(RUST_SVG),
+        "Python 3": svg_to_b64(PYTHON_SVG),
+        "Cpp Ref": svg_to_b64(CPP_SVG),
+    }
+
     calc_icon = extract_app_icon_b64("/System/Applications/Calculator.app")
 
     with open(PLIST_PATH, "rb") as f:
@@ -177,7 +207,7 @@ def main():
             "id": "2A09BC64-7239-4167-8CD2-E8A94B557DFA",
             "name": "Cockpit",
             "preset": "general",
-            "color": "blue",
+            "color": "cyan",
             "shortcut": "control+shift:49",
             "trackpadTap": False,
             "mouseButton": "off",
@@ -187,13 +217,13 @@ def main():
                     for k, (_cmd, sym, _bundle) in apps.items()
                 ]),
                 item("submenu", name="Terminal", symbol="terminal", children=[
-                    item("file", all_apps[k], k, sym) for k, (_cmd, sym) in terminal_tuis.items()
+                    item("file", all_apps[k], k, sym, custom_icon=custom_icons.get(k)) for k, (_cmd, sym) in terminal_tuis.items()
                 ] + [item("file", "/System/Applications/Calculator.app", "Calculator", "plus.forwardslash.minus", custom_icon=calc_icon)]),
                 item("submenu", name="Tiling", symbol="rectangle.split.2x2", children=[
                     item("file", all_apps[k], k, sym) for k, (_cmd, sym) in tiling.items()
                 ]),
                 item("submenu", name="Browse & Docs", symbol="globe", children=[
-                    item("file", all_links[k], k, sym) for k, (_url, sym) in {**browse_links, **doc_links}.items()
+                    item("file", all_links[k], k, sym, custom_icon=custom_icons.get(k)) for k, (_url, sym) in {**browse_links, **doc_links}.items()
                 ]),
                 item("submenu", name="Tools", symbol="wrench.and.screwdriver", children=[
                     item("tool", "clipboardHistory", "Clipboard", "doc.on.clipboard"),
@@ -222,7 +252,7 @@ def main():
             "id": "9C6F539A-4B6D-4D0C-A43E-1C1D42E6D701",
             "name": "System & Media",
             "preset": "media",
-            "color": "purple",
+            "color": "cyan",
             "shortcut": "control+option+shift:15",
             "trackpadTap": False,
             "mouseButton": "off",
@@ -237,7 +267,7 @@ def main():
                     item("media", "mute", "Mute", "speaker.slash"),
                     item("tool", "micMute", "Mic Mute", "mic.slash"),
                     item("file", all_apps["Audio Rockerz"], "Rockerz", "headphones"),
-                    item("file", all_apps["Audio Wired"], "Wired", "earbuds"),
+                    item("file", all_apps["Audio Wired"], "Wired", "cable.connector"),
                     item("file", all_apps["Audio Speakers"], "Speakers", "hifispeaker"),
                 ]),
                 item("submenu", name="System", symbol="power", children=[

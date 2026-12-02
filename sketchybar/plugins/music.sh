@@ -43,7 +43,9 @@ hide_secondary_ui() {
     safe_set "media.slot.$p" drawing=off
   done
   safe_set media.cover drawing=off
+  safe_set media.title drawing=off
   safe_set media.info drawing=off
+  safe_set media.modes drawing=off
 }
 
 hide_bar() {
@@ -237,14 +239,30 @@ fi
 safe_set "$NAME" drawing=on icon.drawing=on label.drawing=on \
          icon="$ICON" icon.color="$ICON_COLOR" \
          label="$LABEL" label.color="$WHITE" \
-         background.border_color="$BORDER_COLOR"
+         background.border_color="$BORDER_COLOR" \
+         popup.background.border_color="$BORDER_COLOR"
 
 safe_set media.header icon="$HEADER_ICON" label="$HEADER_LABEL" icon.color="$HEADER_COLOR" label.color="$HEADER_COLOR"
+safe_set media.title drawing=on label="$LABEL"
 
 if [ -n "$INFO_TEXT" ]; then
   safe_set media.info drawing=on label="$INFO_TEXT"
 else
   safe_set media.info drawing=off
+fi
+
+if [ "$ACTIVE" = "mpd" ]; then
+  MPD_RAND=$(echo "$MPD_STATUS" | jq -r '.random // false')
+  MPD_REP=$(echo "$MPD_STATUS" | jq -r '.repeat // false')
+  [ "$MPD_RAND" = "true" ] && RAND_TXT="Shuffle: On" || RAND_TXT="Shuffle: Off"
+  [ "$MPD_REP" = "true" ] && REP_TXT="Repeat: On" || REP_TXT="Repeat: Off"
+  if [ "$MPD_RAND" = "true" ] || [ "$MPD_REP" = "true" ]; then
+    safe_set media.modes drawing=on icon.color="$RADIANT_GOLD" label="$RAND_TXT • $REP_TXT" label.color="$RADIANT_GOLD"
+  else
+    safe_set media.modes drawing=on icon.color="$SLATE" label="$RAND_TXT • $REP_TXT" label.color="$SLATE"
+  fi
+else
+  safe_set media.modes drawing=off
 fi
 
 # Album art preview in popup for MPD

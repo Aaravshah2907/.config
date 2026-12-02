@@ -234,6 +234,11 @@ sketchybar --add item music center \
                        click_script="sketchybar --set music popup.drawing=toggle" \
                        popup.align=center \
                        popup.y_offset=12 \
+                       popup.background.color=$DEEP_NIGHT \
+                       popup.background.border_color=$PRES_GLACIAL \
+                       popup.background.border_width=2 \
+                       popup.background.corner_radius=14 \
+                       popup.blur_radius=12 \
                        scroll_texts=on \
                        label.max_chars=25 \
                        label.scroll_duration=250 \
@@ -320,7 +325,12 @@ sketchybar --add item music.mpv_window center \
 
 sketchybar --add item media.header popup.music \
            --set media.header icon=󰎈 label="THE RADIANT SONG" click_script="$PLUGIN_DIR/music_click.sh" \
-                               label.font="JetBrainsMono Nerd Font:Bold:14.0" \
+                               width=260 \
+                               align=center \
+                               padding_left=10 \
+                               padding_right=10 \
+                               icon.font="JetBrainsMono Nerd Font:Bold:14.0" \
+                               label.font="JetBrainsMono Nerd Font:Bold:13.0" \
                                label.color=$RADIANT_GOLD \
                                icon.color=$RADIANT_GOLD \
   \
@@ -329,37 +339,96 @@ sketchybar --add item media.header popup.music \
                               icon.drawing=off \
                               label.drawing=off \
                               background.image.drawing=on \
-                              background.image.scale=0.18 \
-                              background.image.corner_radius=8 \
-                              background.height=96 \
-                              width=96 \
+                              background.image.scale=0.20 \
+                              background.image.corner_radius=10 \
+                              background.border_color=$PRES_GLACIAL_TRANSLUCENT \
+                              background.border_width=1 \
+                              background.height=104 \
+                              width=104 \
+                              padding_left=78 \
+                              padding_right=78 \
                               align=center \
+  \
+           --add item media.title popup.music \
+           --set media.title drawing=off \
+                              icon.drawing=off \
+                              width=260 \
+                              align=center \
+                              label="" \
+                              label.color=$WHITE \
+                              label.font="JetBrainsMono Nerd Font:Bold:13.0" \
+                              label.max_chars=28 \
   \
            --add item media.info popup.music \
            --set media.info drawing=off \
                               icon.drawing=off \
+                              width=260 \
+                              align=center \
                               label="" \
-                              label.color=$PRES_MIST \
+                              label.color=$PRES_LAVENDER \
                               label.font="JetBrainsMono Nerd Font:Regular:11.0" \
-                              label.max_chars=32 \
+                              label.max_chars=34 \
   \
            --add item media.prev popup.music \
-           --set media.prev icon=󰒮 label="Retreat" click_script="$PLUGIN_DIR/media_control.sh prev" \
+           --set media.prev icon=󰒮 label="Retreat" \
+                            width=260 \
+                            padding_left=10 \
+                            padding_right=10 \
+                            icon.color=$PRES_MIST \
+                            label.color=$PRES_MIST \
+                            background.color=$PRES_DEEP_TRANSLUCENT \
+                            background.corner_radius=8 \
+                            background.height=28 \
+                            background.drawing=on \
+                            click_script="$PLUGIN_DIR/media_control.sh prev" \
   \
            --add item media.play popup.music \
-           --set media.play icon=󰐊 label="Lash/Rest" click_script="$PLUGIN_DIR/media_control.sh toggle" \
+           --set media.play icon=󰐊 label="Lash/Rest" \
+                            width=260 \
+                            padding_left=10 \
+                            padding_right=10 \
+                            icon.color=$RADIANT_GOLD \
+                            label.color=$WHITE \
+                            label.font="JetBrainsMono Nerd Font:Bold:12.0" \
+                            background.color=$DEEP_SAPPHIRE \
+                            background.corner_radius=8 \
+                            background.height=30 \
+                            background.drawing=on \
+                            click_script="$PLUGIN_DIR/media_control.sh toggle" \
   \
            --add item media.next popup.music \
-           --set media.next icon=󰒭 label="Lash Forward" click_script="$PLUGIN_DIR/media_control.sh next" \
+           --set media.next icon=󰒭 label="Lash Forward" \
+                            width=260 \
+                            padding_left=10 \
+                            padding_right=10 \
+                            icon.color=$PRES_MIST \
+                            label.color=$PRES_MIST \
+                            background.color=$PRES_DEEP_TRANSLUCENT \
+                            background.corner_radius=8 \
+                            background.height=28 \
+                            background.drawing=on \
+                            click_script="$PLUGIN_DIR/media_control.sh next" \
+  \
+           --add item media.modes popup.music \
+           --set media.modes drawing=off \
+                             width=260 \
+                             padding_left=10 \
+                             padding_right=10 \
+                             icon=󰒟 \
+                             icon.color=$SLATE \
+                             label="Shuffle: Off" \
+                             label.color=$SLATE \
+                             label.font="JetBrainsMono Nerd Font:Regular:11.0" \
+                             click_script="$PLUGIN_DIR/media_control.sh random" \
   \
            --add item media.slot.spotify popup.music \
-           --set media.slot.spotify drawing=off icon= icon.color=$SPREN_CULTIVATION label="" label.color=$PRES_SILVER label.max_chars=28 click_script="$PLUGIN_DIR/media_control.sh switch spotify" \
+           --set media.slot.spotify drawing=off width=260 padding_left=10 padding_right=10 icon= icon.color=$SPREN_CULTIVATION label="" label.color=$PRES_MIST label.font="JetBrainsMono Nerd Font:Regular:11.0" label.max_chars=26 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on click_script="$PLUGIN_DIR/media_control.sh switch spotify" \
   \
            --add item media.slot.vlc popup.music \
-           --set media.slot.vlc drawing=off icon=󰋋 icon.color=$AMBER label="" label.color=$PRES_SILVER label.max_chars=28 click_script="$PLUGIN_DIR/media_control.sh switch vlc" \
+           --set media.slot.vlc drawing=off width=260 padding_left=10 padding_right=10 icon=󰋋 icon.color=$AMBER label="" label.color=$PRES_MIST label.font="JetBrainsMono Nerd Font:Regular:11.0" label.max_chars=26 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on click_script="$PLUGIN_DIR/media_control.sh switch vlc" \
   \
            --add item media.slot.mpd popup.music \
-           --set media.slot.mpd drawing=off icon=󰎈 icon.color=$RADIANT_GOLD label="" label.color=$PRES_SILVER label.max_chars=28 click_script="$PLUGIN_DIR/media_control.sh switch mpd"
+           --set media.slot.mpd drawing=off width=260 padding_left=10 padding_right=10 icon=󰎈 icon.color=$RADIANT_GOLD label="" label.color=$PRES_MIST label.font="JetBrainsMono Nerd Font:Regular:11.0" label.max_chars=26 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on click_script="$PLUGIN_DIR/media_control.sh switch mpd"
 
 # Control Center: Spren Bond (Wifi)
 sketchybar --add item control_center right \

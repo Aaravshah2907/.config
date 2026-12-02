@@ -8,14 +8,6 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 `",
-    "action": "Floating Scratchpad Terminal",
-    "category": "Apps & Launchers",
-    "app": "AeroSpace",
-    "command": "open -na Ghostty --args --title='Quick Terminal'",
-    "source": "shell"
-  },
-  {
     "keys": "\u2325 Q",
     "action": "Close Window",
     "category": "AeroSpace: Windows",
@@ -696,6 +688,14 @@
     "source": "shell"
   },
   {
+    "keys": "Hyper + R",
+    "action": "Open Vorssaint System & Media Wheel",
+    "category": "Hyper: Direct",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
     "keys": "Hyper + NumLock",
     "action": "Keybee Cockpit",
     "category": "Hyper: Direct",
@@ -812,6 +812,630 @@
     "action": "Move Window to Prev / Next Space",
     "category": "Mouse Buttons",
     "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Apps",
+    "action": "Open Helium",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Open Helium.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Apps",
+    "action": "Open Ghostty",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Open Ghostty.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Apps",
+    "action": "Open VS Code",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Open VS Code.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Apps",
+    "action": "Open Cursor",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Open Cursor.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Apps",
+    "action": "Open Obsidian",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Open Obsidian.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Apps",
+    "action": "Open Spotify",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Open Spotify.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Apps",
+    "action": "Open VLC",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Open VLC.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Apps",
+    "action": "Open Books",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Open Books.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Apps",
+    "action": "Open Phi",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Open Phi.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Apps",
+    "action": "Activity Monitor",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Activity Monitor.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Terminal",
+    "action": "Neovim",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Neovim.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Terminal",
+    "action": "Todo Tuxedo",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Todo Tuxedo.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Terminal",
+    "action": "ConfigUpdate",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/ConfigUpdate.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Terminal",
+    "action": "Yazi",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Yazi.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Terminal",
+    "action": "Lazygit",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Lazygit.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Terminal",
+    "action": "Spotify TUI",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Spotify TUI.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Terminal",
+    "action": "CPKB TUI",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/CPKB TUI.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Terminal",
+    "action": "Control Center",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Control Center.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Terminal",
+    "action": "Calculator",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/System/Applications/Calculator.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Layouts",
+    "action": "Toggle Fullscreen",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Toggle Fullscreen.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Layouts",
+    "action": "Tiles Layout",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Tiles Layout.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Layouts",
+    "action": "Float Tile",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Float Tile.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Layouts",
+    "action": "Accordion Layout",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Accordion Layout.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Layouts",
+    "action": "Balance Sizes",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Balance Sizes.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Spaces",
+    "action": "Prev Space",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Prev Space.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Spaces",
+    "action": "Next Space",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Next Space.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Spaces",
+    "action": "Move Prev Space",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Move Prev Space.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Spaces",
+    "action": "Move Next Space",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Move Next Space.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Spaces",
+    "action": "Reload AeroSpace",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Reload AeroSpace.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Spaces",
+    "action": "Flatten Tree",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Flatten Tree.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Browse & Docs",
+    "action": "GitHub",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/links/GitHub.webloc\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Browse & Docs",
+    "action": "Codeforces",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/links/Codeforces.webloc\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Browse & Docs",
+    "action": "Gmail",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/links/Gmail.webloc\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Browse & Docs",
+    "action": "YouTube",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/links/YouTube.webloc\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Browse & Docs",
+    "action": "Rust Std",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/links/Rust Std.webloc\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Browse & Docs",
+    "action": "Python 3",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/links/Python 3.webloc\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Browse & Docs",
+    "action": "Cpp Ref",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/links/Cpp Ref.webloc\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Browse & Docs",
+    "action": "DevDocs",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/links/DevDocs.webloc\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Tools",
+    "action": "Clipboard",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Tools",
+    "action": "Scratchpad",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Tools",
+    "action": "Color Picker",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Tools",
+    "action": "Launcher",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Tools",
+    "action": "Camera",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Tools",
+    "action": "Shelf",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Tools",
+    "action": "Cleaner",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Tools",
+    "action": "Cheatsheet",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Cheatsheet.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Capture",
+    "action": "Screenshot",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Capture",
+    "action": "Record Screen",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Capture",
+    "action": "Screen OCR",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Folders",
+    "action": "Home",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"~\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Folders",
+    "action": "Downloads",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"~/Downloads\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space > Folders",
+    "action": ".config",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"~/.config\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Ctrl+Shift+Space",
+    "action": "Clipboard",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > Audio",
+    "action": "Play / Pause",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > Audio",
+    "action": "Next Track",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > Audio",
+    "action": "Prev Track",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > Audio",
+    "action": "Now Playing",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > Audio",
+    "action": "Volume Up",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > Audio",
+    "action": "Volume Down",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > Audio",
+    "action": "Mute",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > Audio",
+    "action": "Mic Mute",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > Audio",
+    "action": "Rockerz",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Audio Rockerz.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > Audio",
+    "action": "Wired",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Audio Wired.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > Audio",
+    "action": "Speakers",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Audio Speakers.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > System",
+    "action": "Dark Mode",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > System",
+    "action": "Lock Screen",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > System",
+    "action": "Display Off",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > System",
+    "action": "Empty Trash",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > System",
+    "action": "Toggle DND",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Toggle DND.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > System",
+    "action": "Study Mode",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Study Mode.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > System",
+    "action": "Panic Mode",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Panic Mode.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > System",
+    "action": "Sleep Displays",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Sleep Displays.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > System",
+    "action": "Sleep Mac",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Sleep Mac.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R) > System",
+    "action": "Restart SketchyBar",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "open \"/Users/aaravshah2975/.config/vorssaint/apps/Restart SketchyBar.app\"",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R)",
+    "action": "Play / Pause",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R)",
+    "action": "Mic Mute",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R)",
+    "action": "Dark Mode",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper+R (Ctrl+Opt+Shift+R)",
+    "action": "Lock Screen",
+    "category": "Vorssaint: System & Media",
+    "app": "Vorssaint",
     "command": "",
     "source": "shell"
   },
@@ -1012,7 +1636,7 @@
     "action": "Main Cockpit",
     "category": "Kando: Terminal Cockpit",
     "app": "Kando",
-    "command": "/Applications/Kando.app/Contents/MacOS/Kando --menu \"Cockpit\"",
+    "command": "",
     "source": "shell"
   },
   {
@@ -1068,7 +1692,7 @@
     "action": "Main Cockpit",
     "category": "Kando: Helium Browser",
     "app": "Kando",
-    "command": "/Applications/Kando.app/Contents/MacOS/Kando --menu \"Cockpit\"",
+    "command": "",
     "source": "shell"
   },
   {
@@ -1124,7 +1748,7 @@
     "action": "Main Cockpit",
     "category": "Kando: Phi",
     "app": "Kando",
-    "command": "/Applications/Kando.app/Contents/MacOS/Kando --menu \"Cockpit\"",
+    "command": "",
     "source": "shell"
   },
   {
@@ -1196,7 +1820,7 @@
     "action": "Main Cockpit",
     "category": "Kando: VLC Controller",
     "app": "Kando",
-    "command": "/Applications/Kando.app/Contents/MacOS/Kando --menu \"Cockpit\"",
+    "command": "",
     "source": "shell"
   },
   {
@@ -1252,7 +1876,7 @@
     "action": "Main Cockpit",
     "category": "Kando: Code Workspace",
     "app": "Kando",
-    "command": "/Applications/Kando.app/Contents/MacOS/Kando --menu \"Cockpit\"",
+    "command": "",
     "source": "shell"
   },
   {
@@ -1292,751 +1916,7 @@
     "action": "Main Cockpit",
     "category": "Kando: Reader & Docs",
     "app": "Kando",
-    "command": "/Applications/Kando.app/Contents/MacOS/Kando --menu \"Cockpit\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > A > H",
-    "action": "Helium",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -a Helium",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > A > V",
-    "action": "VLC",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -a VLC",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > A > B",
-    "action": "Books",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -a Books",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > A > P",
-    "action": "Phi",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -a Phi",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > A > C",
-    "action": "Cursor",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -a Cursor",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > A > S",
-    "action": "Spotify",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -a Spotify",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > A > T",
-    "action": "Ghostty",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace workspace T && open -na Ghostty",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > A > E",
-    "action": "VS Code",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -a \"Visual Studio Code\" && /opt/homebrew/bin/aerospace workspace C",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > A > O",
-    "action": "Obsidian",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -a \"Obsidian\" && /opt/homebrew/bin/aerospace workspace O",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > A > F",
-    "action": "Home (Finder)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open ~ && /opt/homebrew/bin/aerospace workspace F",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > A > A",
-    "action": "Activity Monitor",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -a \"Activity Monitor\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > T > N",
-    "action": "New Shell",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -na Ghostty",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > T > V",
-    "action": "Neovim",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -na Ghostty --args -e zsh -lic \"vi\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > T > T",
-    "action": "Todo (Tuxedo)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -na Ghostty --args -e zsh -lic \"todo\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > T > R",
-    "action": "Rust-Learning",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -na Ghostty --args -e zsh -lic \"tmux attach -t Rust-Learning || tmux new -s Rust-Learning\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > T > C",
-    "action": "ConfigUpdate",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -na Ghostty --args -e zsh -lic \"tmux attach -t ConfigUpdate || tmux new -s ConfigUpdate\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > T > F",
-    "action": "Yazi (fv)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -na Ghostty --args -e zsh -lic \"fv; exec zsh\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > T > G",
-    "action": "Lazygit",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -na Ghostty --args -e zsh -lic \"lazygit\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > T > S",
-    "action": "Spotify TUI",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -na Ghostty --args -e zsh -lic \"spotify_player || exec zsh\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > T > K",
-    "action": "CPKB TUI",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -na Ghostty --args -e zsh -lic \"cpkb tui\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > T > A",
-    "action": "Calculator",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -a Calculator",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > T > ;",
-    "action": "Control Center",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "bash /Users/aaravshah2975/.config/skhd/control_center.sh",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > F",
-    "action": "Toggle Fullscreen",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace fullscreen",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > T",
-    "action": "Cancel Fullscreen (Tiles)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace layout tiles",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > L",
-    "action": "Float / Tile",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace layout floating tiling",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > H",
-    "action": "Split Horizontal",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace layout tiles horizontal",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > V",
-    "action": "Split Vertical",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace layout tiles vertical",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > O",
-    "action": "Accordion Layout",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace layout accordion",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > B",
-    "action": "Balance Sizes",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace balance-sizes",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > S > P",
-    "action": "Prev Space",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace workspace prev",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > S > N",
-    "action": "Next Space",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace workspace next",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > S > T",
-    "action": "T (Terminal)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace workspace T",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > S > C",
-    "action": "C (Code)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace workspace C",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > S > B",
-    "action": "B (Browser)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace workspace B",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > S > M",
-    "action": "M (Chat/Msg)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace workspace M",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > S > S",
-    "action": "S (Spotify)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace workspace S",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > S > V",
-    "action": "V (Video)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace workspace V",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > S > E",
-    "action": "E (Edu)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace workspace E",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > S > A",
-    "action": "A (AI)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace workspace A",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > S > D",
-    "action": "P (Preview)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace workspace P",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > R",
-    "action": "Reload AeroSpace",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace reload-config",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > X",
-    "action": "Flatten Tree",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace flatten-workspace-tree",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > M > [",
-    "action": "Prev Space",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace move-node-to-workspace prev",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > M > ]",
-    "action": "Next Space",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace move-node-to-workspace next",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > M > T",
-    "action": "T (Terminal)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace move-node-to-workspace T",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > M > C",
-    "action": "C (Code)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace move-node-to-workspace C",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > M > B",
-    "action": "B (Browser)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace move-node-to-workspace B",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > M > M",
-    "action": "M (Chat/Msg)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace move-node-to-workspace M",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > M > S",
-    "action": "S (Spotify)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace move-node-to-workspace S",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > M > V",
-    "action": "V (Video)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace move-node-to-workspace V",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > M > E",
-    "action": "E (Edu)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace move-node-to-workspace E",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > M > A",
-    "action": "A (AI)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace move-node-to-workspace A",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > W > M > P",
-    "action": "P (Preview)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/aerospace move-node-to-workspace P",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > M > Space",
-    "action": "Play / Pause",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "osascript -e \"tell application \\\"Spotify\\\" to playpause\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > M > N",
-    "action": "Next Track",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "osascript -e \"tell application \\\"Spotify\\\" to next track\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > M > P",
-    "action": "Prev Track",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "osascript -e \"tell application \\\"Spotify\\\" to previous track\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > M > R",
-    "action": "Rockerz 650 Pro",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/Users/aaravshah2975/.local/bin/kando-switch-audio.sh rockerz",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > M > W",
-    "action": "Wired Headset",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/Users/aaravshah2975/.local/bin/kando-switch-audio.sh wired",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > M > S",
-    "action": "MacBook Speakers",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/Users/aaravshah2975/.local/bin/kando-switch-audio.sh speakers",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > M > M",
-    "action": "Toggle Mic Mute",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/Users/aaravshah2975/.local/bin/kando-switch-audio.sh toggle-mute",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > M > =",
-    "action": "Volume Up",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "osascript -e \"set volume output volume ((output volume of (get volume settings)) + 6)\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > M > -",
-    "action": "Volume Down",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "osascript -e \"set volume output volume ((output volume of (get volume settings)) - 6)\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > M > 0",
-    "action": "Mute Toggle",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "osascript -e \"set volume output muted not (output muted of (get volume settings))\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > D > R",
-    "action": "Rust Std",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open https://doc.rust-lang.org/std/",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > D > P",
-    "action": "Python 3",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open https://docs.python.org/3/",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > D > C",
-    "action": "C++ Ref",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open https://en.cppreference.com/w/",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > D > D",
-    "action": "DevDocs",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open https://devdocs.io",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > C > A",
-    "action": "Area Screenshot",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "screencapture -i -c",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > C > W",
-    "action": "Window Screenshot",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "screencapture -i -w -c",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > C > R",
-    "action": "Record Screen Area",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "screencapture -v -i ~/Desktop/Recording_$(date +%s).mov",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > P > D",
-    "action": "Sleep Displays",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "sh -c \"sleep 0.4 && pmset displaysleepnow\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > P > L",
-    "action": "Lock Screen",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/Users/aaravshah2975/.local/bin/lock-screen.sh",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > P > M",
-    "action": "Toggle DND",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/Users/aaravshah2975/.local/bin/toggle_dnd.sh",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > P > S",
-    "action": "Study Mode",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/Users/aaravshah2975/.local/bin/study-mode",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > P > P",
-    "action": "Panic Mode",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/Users/aaravshah2975/.local/bin/panic-mode",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > P > Z",
-    "action": "Sleep Mac",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "sh -c \"sleep 0.4 && pmset sleepnow\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > P > C",
-    "action": "Caffeinate 1h",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "caffeinate -d -t 3600",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > P > T",
-    "action": "Appearance (Light/Dark)",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "osascript -e \"tell app \\\"System Events\\\" to tell appearance preferences to set dark mode to not dark mode\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > P > Y > =",
-    "action": "Brightness Up",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "osascript -e \"tell application \\\"System Events\\\" to key code 144\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > P > Y > -",
-    "action": "Brightness Down",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "osascript -e \"tell application \\\"System Events\\\" to key code 145\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > P > Y > S",
-    "action": "Display Settings",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open \"x-apple.systempreferences:com.apple.Displays-Settings.extension\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > B > G",
-    "action": "GitHub",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -na \"/Applications/Helium.app\" --args --profile-directory=\"Default\" \"https://github.com\" && /opt/homebrew/bin/aerospace workspace B",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > B > C",
-    "action": "Codeforces",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -na \"/Applications/Helium.app\" --args --profile-directory=\"Default\" \"https://codeforces.com\" && /opt/homebrew/bin/aerospace workspace B",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > B > M",
-    "action": "Gmail",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -na \"/Applications/Helium.app\" --args --profile-directory=\"Default\" \"https://mail.google.com\" && /opt/homebrew/bin/aerospace workspace B",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > B > Y",
-    "action": "YouTube",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -na \"/Applications/Helium.app\" --args --profile-directory=\"Default\" \"https://youtube.com\" && /opt/homebrew/bin/aerospace workspace B",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > G > K",
-    "action": "Reload Kando Theme",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/Applications/Kando.app/Contents/MacOS/Kando --reload-menu-theme",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > G > S",
-    "action": "Kando Settings",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/Applications/Kando.app/Contents/MacOS/Kando --settings",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > G > B",
-    "action": "Restart SketchyBar",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/opt/homebrew/bin/brew services restart sketchybar",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > G > ?",
-    "action": "Cheatsheet",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "/Users/aaravshah2975/.config/cheatsheet/show-cheatsheet.sh",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > G > E",
-    "action": "Open .config",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "open -a \"Visual Studio Code\" /Users/aaravshah2975/.config",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > V > E",
-    "action": "Emoji & Symbols",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "osascript -e \"tell application \\\"System Events\\\" to keystroke \\\" \\\" using {command down, control down}\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > V > P",
-    "action": "Paste Plain Text",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "pbpaste | pbcopy && osascript -e \"tell application \\\"System Events\\\" to keystroke \\\"v\\\" using command down\"",
-    "source": "shell"
-  },
-  {
-    "keys": "Ctrl+Shift+Space > V > T",
-    "action": "Timestamp",
-    "category": "Kando: Cockpit",
-    "app": "Kando",
-    "command": "date \"+%Y-%m-%d %H:%M\" | pbcopy",
+    "command": "",
     "source": "shell"
   },
   {

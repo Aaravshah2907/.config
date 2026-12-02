@@ -84,6 +84,9 @@ GITHUB_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><pat
 RUST_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#DEA584" stroke-width="2.5" stroke-dasharray="2.5 1.5"/><circle cx="12" cy="12" r="6.5" fill="#F74C00"/><text x="12" y="15.5" font-family="sans-serif" font-weight="bold" font-size="10" fill="#FFF" text-anchor="middle">R</text></svg>'''
 PYTHON_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#3776AB" d="M11.9 2C7.8 2 8.1 3.8 8.1 3.8v1.9h4v.6H6.5S4 6 4 9.7s2.2 3.6 2.2 3.6h1.3v-1.7s-.1-2.2 2.1-2.2h3.7s2.1 0 2.1-2V4.1S15.7 2 11.9 2zm-2.1 1.2a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4z"/><path fill="#FFD43B" d="M12.1 22c4.1 0 3.8-1.8 3.8-1.8v-1.9h-4v-.6h5.6s2.5.3 2.5-3.4-2.2-3.6-2.2-3.6h-1.3v1.7s.1 2.2-2.1 2.2h-3.7s-2.1 0-2.1 2v3.3S8.3 22 12.1 22zm2.1-1.2a.7.7 0 1 1 0-1.4.7.7 0 0 1 0 1.4z"/></svg>'''
 CPP_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12,1.5 21,6.7 21,17.3 12,22.5 3,17.3 3,6.7" fill="#00599C"/><text x="12" y="15" font-family="sans-serif" font-weight="bold" font-size="8.5" fill="#FFF" text-anchor="middle">C++</text></svg>'''
+NEOVIM_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="4,4 9,2 9,22 4,20" fill="#57A143"/><polygon points="20,4 15,2 15,22 20,20" fill="#16B0ED"/><polygon points="4,4 9,2 20,20 15,22" fill="#88C649"/></svg>'''
+GHOSTTY_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#1E2336" stroke="#00E5FF" stroke-width="1.5"/><path d="M7 9l4 3-4 3" fill="none" stroke="#00E5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="13" y1="15" x2="17" y2="15" stroke="#00E5FF" stroke-width="2" stroke-linecap="round"/></svg>'''
+DEVDOCS_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="#2A75BB"/><text x="12" y="15.5" font-family="monospace" font-weight="bold" font-size="10" fill="#FFF" text-anchor="middle">&lt;/&gt;</text></svg>'''
 
 
 def item(kind: str, payload: str = "", name: str = "", symbol: str = "", children=None, custom_icon: str | None = None):
@@ -130,13 +133,15 @@ def main():
         "Control Center": ("bash /Users/aaravshah2975/.config/skhd/control_center.sh", "slider.horizontal.3"),
     }
 
-    # 3. Tiling & Spaces (AeroSpace)
-    tiling = {
+    # 3. Tiling & Spaces (AeroSpace) — split into Layouts (5) and Spaces (6)
+    layouts = {
         "Toggle Fullscreen": ("/opt/homebrew/bin/aerospace fullscreen", "arrow.up.left.and.arrow.down.right"),
         "Tiles Layout": ("/opt/homebrew/bin/aerospace layout tiles", "square.grid.2x2"),
         "Float Tile": ("/opt/homebrew/bin/aerospace layout floating tiling", "macwindow.on.rectangle"),
         "Accordion Layout": ("/opt/homebrew/bin/aerospace layout accordion", "rectangle.stack"),
         "Balance Sizes": ("/opt/homebrew/bin/aerospace balance-sizes", "equal.square"),
+    }
+    spaces = {
         "Prev Space": ("/opt/homebrew/bin/aerospace workspace prev", "chevron.left.circle"),
         "Next Space": ("/opt/homebrew/bin/aerospace workspace next", "chevron.right.circle"),
         "Move Prev Space": ("/opt/homebrew/bin/aerospace move-node-to-workspace prev", "arrow.left.square"),
@@ -168,9 +173,12 @@ def main():
     for label, (cmd, _sym, bundle) in apps.items():
         all_apps[label] = make_app(label, cmd)
         app_icons[label] = extract_app_icon_b64(bundle)
-    for group in (terminal_tuis, tiling, audio_apps, sys_dev):
+    for group in (terminal_tuis, layouts, spaces, audio_apps, sys_dev):
         for label, (cmd, _sym) in group.items():
             all_apps[label] = make_app(label, cmd)
+
+    if not app_icons.get("Open Ghostty"):
+        app_icons["Open Ghostty"] = svg_to_b64(GHOSTTY_SVG)
 
     # 6. Weblinks (.webloc)
     browse_links = {
@@ -191,10 +199,12 @@ def main():
 
     custom_icons = {
         "Lazygit": svg_to_b64(GIT_SVG),
+        "Neovim": svg_to_b64(NEOVIM_SVG),
         "GitHub": svg_to_b64(GITHUB_SVG),
         "Rust Std": svg_to_b64(RUST_SVG),
         "Python 3": svg_to_b64(PYTHON_SVG),
         "Cpp Ref": svg_to_b64(CPP_SVG),
+        "DevDocs": svg_to_b64(DEVDOCS_SVG),
     }
 
     calc_icon = extract_app_icon_b64("/System/Applications/Calculator.app")
@@ -219,8 +229,11 @@ def main():
                 item("submenu", name="Terminal", symbol="terminal", children=[
                     item("file", all_apps[k], k, sym, custom_icon=custom_icons.get(k)) for k, (_cmd, sym) in terminal_tuis.items()
                 ] + [item("file", "/System/Applications/Calculator.app", "Calculator", "plus.forwardslash.minus", custom_icon=calc_icon)]),
-                item("submenu", name="Tiling", symbol="rectangle.split.2x2", children=[
-                    item("file", all_apps[k], k, sym) for k, (_cmd, sym) in tiling.items()
+                item("submenu", name="Layouts", symbol="rectangle.split.2x2", children=[
+                    item("file", all_apps[k], k, sym) for k, (_cmd, sym) in layouts.items()
+                ]),
+                item("submenu", name="Spaces", symbol="squares.below.rectangle", children=[
+                    item("file", all_apps[k], k, sym) for k, (_cmd, sym) in spaces.items()
                 ]),
                 item("submenu", name="Browse & Docs", symbol="globe", children=[
                     item("file", all_links[k], k, sym, custom_icon=custom_icons.get(k)) for k, (_url, sym) in {**browse_links, **doc_links}.items()
@@ -274,8 +287,6 @@ def main():
                     item("quickToggle", "darkMode", "Dark Mode", "circle.lefthalf.filled"),
                     item("quickToggle", "lockScreen", "Lock Screen", "lock"),
                     item("quickToggle", "displayOff", "Display Off", "display"),
-                    item("quickToggle", "screenSaver", "Screen Saver", "sparkles.tv"),
-                    item("quickToggle", "hiddenFiles", "Hidden Files", "eye.slash"),
                     item("quickToggle", "emptyTrash", "Empty Trash", "trash"),
                     item("file", all_apps["Toggle DND"], "Toggle DND", "moon.fill"),
                     item("file", all_apps["Study Mode"], "Study Mode", "graduationcap"),

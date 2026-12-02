@@ -195,6 +195,7 @@ def get_karabiner_shortcuts():
         {"keys": "Hyper + Q", "action": "AeroSpace Close Window", "category": "Hyper: Direct", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace close", "source": "shell"},
         {"keys": "Hyper + ?", "action": "Open Shortcut Hub (This Dashboard)", "category": "Hyper: Direct", "app": "Karabiner", "command": "/Users/aaravshah2975/.config/cheatsheet/show-cheatsheet.sh", "source": "shell"},
         {"keys": "Hyper + Space", "action": "Open App Kando Menu (Ctrl+Space)", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
+        {"keys": "Hyper + R", "action": "Open Vorssaint System & Media Wheel", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
         {"keys": "Hyper + NumLock", "action": "Keybee Cockpit", "category": "Hyper: Direct", "app": "Karabiner", "command": "~/.local/bin/keybee-status", "source": "shell"},
         {"keys": "Hyper + Insert", "action": "Open Shortcut Hub", "category": "Hyper: Direct", "app": "Karabiner", "command": "/Users/aaravshah2975/.config/cheatsheet/show-cheatsheet.sh", "source": "shell"},
     ])
@@ -255,10 +256,57 @@ def get_kando_shortcuts():
                 })
 
     for menu in data.get("menus", []):
+        shortcut = menu.get("shortcut", "")
+        if not shortcut:
+            continue
         root = menu.get("root", {})
         menu_name = root.get("name", menu.get("shortcutID", "Menu"))
-        shortcut = menu.get("shortcut", "Ctrl+Space").replace("Control+", "Ctrl+")
+        shortcut = shortcut.replace("Control+", "Ctrl+")
         walk(root, shortcut, menu_name)
+
+    return items
+
+VORSSAINT_PLIST = Path("/Users/aaravshah2975/Library/Preferences/com.vorssaint.utils.plist")
+
+def get_vorssaint_shortcuts():
+    items = []
+    if not VORSSAINT_PLIST.exists():
+        return items
+
+    import plistlib
+    with open(VORSSAINT_PLIST, "rb") as f:
+        data = plistlib.load(f)
+    raw = data.get("radialMenuProfiles")
+    if not raw:
+        return items
+    profiles = json.loads(raw.decode("utf-8")) if isinstance(raw, bytes) else json.loads(raw)
+
+    shortcut_labels = {
+        "control+shift:49": "Ctrl+Shift+Space",
+        "control+option+shift:15": "Hyper+R (Ctrl+Opt+Shift+R)",
+    }
+
+    def walk(children, prefix, profile_name):
+        for child in children:
+            name = child.get("name") or child.get("payload") or ""
+            kind = child.get("kind", "")
+            if kind == "submenu":
+                walk(child.get("children", []), f"{prefix} > {name}", profile_name)
+            else:
+                cmd = f'open "{child.get("payload", "")}"' if kind == "file" and child.get("payload") else ""
+                items.append({
+                    "keys": prefix,
+                    "action": name,
+                    "category": f"Vorssaint: {profile_name}",
+                    "app": "Vorssaint",
+                    "command": cmd,
+                    "source": "shell"
+                })
+
+    for prof in profiles:
+        pname = prof.get("name") or "Radial"
+        sc = shortcut_labels.get(prof.get("shortcut", ""), prof.get("shortcut", ""))
+        walk(prof.get("items", []), sc, pname)
 
     return items
 
@@ -521,6 +569,7 @@ def get_cached_shortcuts(force=False):
 def build_all(force=True):
     aero = get_aero_shortcuts()
     karabiner = get_karabiner_shortcuts()
+    vorssaint = get_vorssaint_shortcuts()
     kando = get_kando_shortcuts()
     tmux = get_tmux_shortcuts()
     yazi = get_yazi_shortcuts()
@@ -532,8 +581,8 @@ def build_all(force=True):
     mpv = get_mpv_shortcuts()
     books = get_books_shortcuts()
 
-    all_shortcuts = aero + karabiner + kando + tmux + yazi + ghostty + nvim + helium + spotify + vlc + mpv + books
-    print(f"Loaded {len(aero)} AeroSpace, {len(karabiner)} Karabiner, {len(kando)} Kando, {len(tmux)} Tmux, {len(yazi)} Yazi, {len(ghostty)} Ghostty, {len(nvim)} Neovim, {len(helium)} Helium, {len(spotify)} Spotify, {len(vlc)} VLC, {len(mpv)} MPV, {len(books)} Books ({len(all_shortcuts)} total).")
+    all_shortcuts = aero + karabiner + vorssaint + kando + tmux + yazi + ghostty + nvim + helium + spotify + vlc + mpv + books
+    print(f"Loaded {len(aero)} AeroSpace, {len(karabiner)} Karabiner, {len(vorssaint)} Vorssaint, {len(kando)} Kando, {len(tmux)} Tmux, {len(yazi)} Yazi, {len(ghostty)} Ghostty, {len(nvim)} Neovim, {len(helium)} Helium, {len(spotify)} Spotify, {len(vlc)} VLC, {len(mpv)} MPV, {len(books)} Books ({len(all_shortcuts)} total).")
     try:
         with open(CACHE_PATH, "w", encoding="utf-8") as f:
             json.dump(all_shortcuts, f, indent=2)

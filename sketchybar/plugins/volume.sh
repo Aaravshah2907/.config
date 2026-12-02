@@ -22,3 +22,17 @@ esac
 # Update icon and slider separately
 sketchybar --set volume_icon icon="$ICON" icon.color="$COLOR"
 sketchybar --animate sin 10 --set volume slider.percentage="$VOLUME"
+
+# Briefly show slider as a volume HUD on volume_change, debouncing rapid key presses
+if [ "$SENDER" = "volume_change" ]; then
+  STAMP_FILE="/tmp/sketchybar_volume_hud_stamp"
+  STAMP="$$.$(date +%s)"
+  echo "$STAMP" > "$STAMP_FILE"
+  sketchybar --animate tanh 10 --set volume slider.width=100
+  (
+    sleep 1.5
+    if [ "$(cat "$STAMP_FILE" 2>/dev/null)" = "$STAMP" ]; then
+      sketchybar --animate tanh 15 --set volume slider.width=0
+    fi
+  ) >/dev/null 2>&1 &
+fi

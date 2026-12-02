@@ -408,10 +408,22 @@ const mouseRules = {
   ]
 };
 
-// Disable cgeventtap fallback so VirtualHIDDevice consumer volume events reach macOS HUD natively
-if (orig.profiles[0].parameters) {
-  orig.profiles[0].parameters.enable_cgeventtap_fallback = false;
-}
+// Volume Up/Down via osascript + SketchyBar sync (VirtualHIDDevice consumer volume events are ignored by macOS)
+const volumeFixRule = {
+  description: "Volume Up/Down via osascript + SketchyBar sync",
+  manipulators: [
+    {
+      type: "basic",
+      from: { consumer_key_code: "volume_increment", modifiers: { optional: ["any"] } },
+      to: [{ shell_command: "osascript -e 'set volume output volume ((output volume of (get volume settings)) + 6)' && /opt/homebrew/bin/sketchybar --trigger volume_change" }]
+    },
+    {
+      type: "basic",
+      from: { consumer_key_code: "volume_decrement", modifiers: { optional: ["any"] } },
+      to: [{ shell_command: "osascript -e 'set volume output volume ((output volume of (get volume settings)) - 6)' && /opt/homebrew/bin/sketchybar --trigger volume_change" }]
+    }
+  ]
+};
 
 // Combine all rules
 const newRules = [
@@ -420,7 +432,8 @@ const newRules = [
   cancelSublayers,
   sublayerT,
   directHyperNav,
-  mouseRules
+  mouseRules,
+  volumeFixRule
 ];
 
 orig.profiles[0].complex_modifications.rules = newRules;

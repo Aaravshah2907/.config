@@ -222,7 +222,7 @@
                     default: (kind: Text("Unknown Album"), style: (fg: "#94A3B8"))),
                 (kind: Group([
                     (kind: Text(" (Cover: "), style: (fg: "#94A3B8")),
-                    (kind: Property(Song(Composer)), style: (fg: "#FB923C")),
+                    (kind: Property(Song(Other("composer"))), style: (fg: "#FB923C")),
                     (kind: Text(")"), style: (fg: "#94A3B8")),
                 ])),
             ], align: Center, scroll_speed: 1

@@ -1,0 +1,15 @@
+# Mole Purge Paths - Auto-discovered project directories
+# Edit this file to customize, or run: mo purge --paths
+# Add one path per line (supports ~ for home directory)
+
+~/Desktop
+~/Documents
+~/Library/CloudStorage
+~/bitwarden-merger
+~/bookorbit
+~/brew-helper
+~/cpkb
+~/moonshine
+~/tiling_solver
+~/walnut
+~/yt_downloader

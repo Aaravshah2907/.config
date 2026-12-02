@@ -87,9 +87,9 @@ elif [ "$WINDOW_COUNT" -gt 0 ]; then
     background.drawing=on background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=6 \
     padding_left=3 padding_right=3 icon.padding_left=4 icon.padding_right=2 label.padding_right=4
 else
-  # Empty space: Greyed out, no background, clickable to switch
+  # Empty space: Muted Spearhead Steel, no background, clickable to switch
   sketchybar --animate tanh 15 --set "space.$SPACE" drawing=on \
-    icon="$SPACE $GLYPH" icon.drawing=on icon.font="Hack Nerd Font:Regular:12.0" icon.color=0x448899a8 \
+    icon="$SPACE $GLYPH" icon.drawing=on icon.font="Hack Nerd Font:Regular:12.0" icon.color=0x6694A3B8 \
     label.drawing=off \
     background.drawing=off \
     padding_left=3 padding_right=3 icon.padding_left=4 icon.padding_right=4

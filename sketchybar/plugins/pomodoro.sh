@@ -10,19 +10,20 @@ if [ "$SENDER" = "mouse.clicked" ] || [ "${1:-}" = "click" ]; then
   if [ -f "$STATE_FILE" ]; then
     # Cancel timer
     rm "$STATE_FILE"
-    /opt/homebrew/bin/sketchybar --set pomodoro icon=󰔟 icon.color=$SPREN_HONOR label.drawing=off update_freq=1
+    /opt/homebrew/bin/sketchybar --set pomodoro icon=󰔟 icon.color=$SYL_CYAN label.drawing=off update_freq=1
   else
     # Start timer using SwiftDialog rather than an AppleScript prompt.
     DIALOG=/usr/local/bin/dialog
     INPUT_JSON=$("$DIALOG" --title "Pomodoro" \
+      --titlefont "size=16,weight=bold" --appearance dark \
       --message "" --hideicon \
       --textfield '{"title":"Minutes","name":"minutes","value":"30","regex":"^[0-9]{1,3}$","regexerror":"Enter a whole number from 1 to 240"}' \
-      --json --button1text "Start" --button2text "Cancel" --hideicon --small --width 380 --height 225 --ontop) || exit 0
+      --json --button1text "Start" --button2text "Cancel" --width 420 --height 220 --ontop) || exit 0
     MINS=$(printf '%s' "$INPUT_JSON" | /opt/homebrew/bin/jq -r '.minutes // empty')
     if [[ "$MINS" =~ ^[0-9]+$ ]] && (( MINS > 0 && MINS <= 240 )); then
       END_TIME=$(($(date +%s) + MINS * 60))
       echo "$END_TIME" > "$STATE_FILE"
-      /opt/homebrew/bin/sketchybar --set pomodoro icon=󰔟 icon.color=$WARN_COLOR label.drawing=on update_freq=1
+      /opt/homebrew/bin/sketchybar --set pomodoro icon=󰔟 icon.color=$SYL_LEAF label.color=$SYL_LEAF label.drawing=on update_freq=1
     fi
   fi
   exit 0

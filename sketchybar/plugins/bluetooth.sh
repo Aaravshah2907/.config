@@ -48,25 +48,40 @@ sketchybar --remove '/bluetooth\.device\..*/'
 # Add devices to popup
 if [ "$COUNT" -gt 0 ]; then
     COUNTER=0
-    PROFILER_DATA=$(system_profiler SPBluetoothDataType 2>/dev/null)
+    PROFILER_JSON=$(system_profiler SPBluetoothDataType -json 2>/dev/null)
+    IOREG_BAT=$(ioreg -r -k BatteryPercent -d 1 2>/dev/null)
     while read -r line; do
-        NAME=$(echo "$line" | grep -o 'name: "[^"]*"' | cut -d'"' -f2)
-        [ -z "$NAME" ] && continue
-        
-        # Try to find battery level for this device
-        BATTERY=$(echo "$PROFILER_DATA" | awk -v name="$NAME" '$0 ~ name":" {found=1} found && /Battery Level:/ {print $3; exit} found && /^[[:space:]]*[^[:space:]]+:/ && !($0 ~ name":") && !/Address:/ && !/Firmware/ && !/Vendor/ {found=0}')
-        
-        if [ -n "$BATTERY" ]; then
-           LABEL_STR="$NAME ($BATTERY)"
-        else
-           LABEL_STR="$NAME"
+        DEV_NAME=$(echo "$line" | grep -o 'name: "[^"]*"' | cut -d'"' -f2)
+        [ -z "$DEV_NAME" ] && continue
+
+        # Query battery from SPBluetoothDataType JSON first, then IORegistry HID fallback
+        BATTERY=$(printf '%s' "$PROFILER_JSON" | jq -r --arg n "$DEV_NAME" '
+          .. | objects | select(has($n)) | .[$n]
+          | .device_batteryLevelMain // .device_batteryLevel // .device_batteryLevelLeft // empty
+        ' 2>/dev/null | head -n 1)
+        if [ -z "$BATTERY" ]; then
+          BATTERY=$(echo "$IOREG_BAT" | awk -v n="$DEV_NAME" '
+            index($0, n) {found=1}
+            found && /"BatteryPercent" = / {print $NF "%"; exit}
+            found && /^$/ {found=0}
+          ')
         fi
-        
+
+        if [ -n "$BATTERY" ]; then
+           LABEL_STR="$DEV_NAME ($BATTERY)"
+        else
+           LABEL_STR="$DEV_NAME"
+        fi
+
         sketchybar --add item bluetooth.device.$COUNTER popup.bluetooth \
-                   --set bluetooth.device.$COUNTER label="$LABEL_STR" icon=󰂱
+                   --set bluetooth.device.$COUNTER label="$LABEL_STR" icon=󰂱 icon.color="$SYL_CYAN" \
+                         width=240 padding_left=10 padding_right=10 \
+                         label.color="$PRES_MIST" label.max_chars=26 \
+                         background.color="$PRES_DEEP_TRANSLUCENT" background.corner_radius=8 background.height=26 background.drawing=on
         COUNTER=$((COUNTER + 1))
     done <<< "$CONNECTED_DEVICES"
 else
     sketchybar --add item bluetooth.none popup.bluetooth \
-               --set bluetooth.none label="No devices Bonded" icon=󰂯
+               --set bluetooth.none label="No devices Bonded" icon=󰂯 icon.color="$SLATE" \
+                     width=220 padding_left=10 padding_right=10
 fi

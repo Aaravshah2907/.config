@@ -8,7 +8,8 @@ if [ "$SENDER" = "mouse.clicked" ]; then
     # Turn OFF Battery Saver → Restore Radiant Performance Mode
     rm -f "$STATE_FILE"
     nohup /Users/aaravshah2975/.config/borders/bordersrc >/dev/null 2>&1 &
-    sketchybar --animate tanh 15 \
+    sketchybar --bar blur_radius=12 \
+      --animate tanh 15 \
       --set battery_saver icon="󱐋" \
                           icon.color=$RADIANT_GOLD \
                           label="Radiant" \
@@ -18,11 +19,12 @@ if [ "$SENDER" = "mouse.clicked" ]; then
     # Turn ON Battery Saver → Ultra Eco Mode
     touch "$STATE_FILE"
     pkill -f borders 2>/dev/null
-    sketchybar --animate tanh 15 \
+    sketchybar --bar blur_radius=0 \
+      --animate tanh 15 \
       --set battery_saver icon="󰌪" \
-                          icon.color=$SPREN_CULTIVATION \
+                          icon.color=$SYL_MINT \
                           label="Eco" \
-                          label.color=$SPREN_CULTIVATION \
+                          label.color=$SYL_MINT \
                           background.color=$PRES_DEEP_TRANSLUCENT
   fi
   exit 0

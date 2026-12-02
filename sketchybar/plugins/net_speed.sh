@@ -4,6 +4,12 @@ source "$HOME/.local/bin/cosmere_colors.sh"
 source "$(dirname "$0")/battery_power.sh"
 
 if [ "$SENDER" = "routine" ] || [ "$SENDER" = "forced" ]; then
+  PID_FILE="/tmp/sketchybar_net_speed.pid"
+  if [ -f "$PID_FILE" ] && kill -0 "$(cat "$PID_FILE" 2>/dev/null)" 2>/dev/null; then
+    exit 0
+  fi
+  echo $$ > "$PID_FILE"
+  trap 'rm -f "$PID_FILE"' EXIT
   # On battery throttle net speed polling — values are in popup which is hidden by default
   if on_battery; then
     sketchybar --set net_speed update_freq=10

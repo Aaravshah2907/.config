@@ -219,20 +219,12 @@ sketchybar --add item app_switcher_sep left \
                                       script="$PLUGIN_DIR/app_switcher.sh" \
            --subscribe app_switcher_trigger app_switcher_update aerospace_workspace_change front_app_switched window_focus space_windows_change
 
-# Karabiner Hyper Sublayer Mode Indicator
-sketchybar --add event hyper_sublayer_change \
-           --add item hyper_sublayer left \
-           --set hyper_sublayer drawing=off \
-                                click_script="/Users/aaravshah2975/.config/cheatsheet/show-cheatsheet.sh" \
-                                script="$PLUGIN_DIR/hyper_sublayer.sh" \
-           --subscribe hyper_sublayer hyper_sublayer_change
-
 # Optional Yabai Space Layout Status Item (uncomment to enable)
 # source "$CONFIG_DIR/yabai_status_item.sh"
 
 
-##### CENTER ITEMS (Dynamic Island for Media) #####
-sketchybar --add item music center \
+##### MEDIA ITEMS (Right-Anchored Dynamic Pill) #####
+sketchybar --add item music right \
            --set music icon= \
                         icon.color=$MUSIC_ACCENT \
                        label="Lashing..." \
@@ -240,7 +232,7 @@ sketchybar --add item music center \
                        script="$PLUGIN_DIR/music.sh" \
                        update_freq=5 \
                        click_script="sketchybar --set music popup.drawing=toggle" \
-                       popup.align=center \
+                       popup.align=right \
                        popup.y_offset=12 \
                        popup.background.color=$DEEP_NIGHT \
                        popup.background.border_color=$PRES_GLACIAL \
@@ -262,7 +254,7 @@ sketchybar --add item music center \
            --subscribe music media_change system_woke front_app_switched mouse.clicked mouse.exited.global
 
 # Secondary player badges — only visible when another player is paused in the background
-sketchybar --add item music.badge.spotify center \
+sketchybar --add item music.badge.spotify right \
            --set music.badge.spotify icon= \
                        icon.color=$SPREN_CULTIVATION \
                        icon.font="JetBrainsMono Nerd Font:Regular:14.0" \
@@ -279,7 +271,7 @@ sketchybar --add item music.badge.spotify center \
                        background.drawing=on \
                        click_script="$PLUGIN_DIR/media_control.sh switch spotify" \
            \
-           --add item music.badge.vlc center \
+           --add item music.badge.vlc right \
            --set music.badge.vlc icon=󰋋 \
                        icon.color=$AMBER \
                        icon.font="JetBrainsMono Nerd Font:Regular:14.0" \
@@ -296,7 +288,7 @@ sketchybar --add item music.badge.spotify center \
                        background.drawing=on \
                        click_script="$PLUGIN_DIR/media_control.sh switch vlc" \
            \
-           --add item music.badge.mpd center \
+           --add item music.badge.mpd right \
            --set music.badge.mpd icon=󰎈 \
                        icon.color=$RADIANT_GOLD \
                        icon.font="JetBrainsMono Nerd Font:Regular:14.0" \
@@ -314,7 +306,7 @@ sketchybar --add item music.badge.spotify center \
                        click_script="$PLUGIN_DIR/media_control.sh switch mpd"
 
 # mpv window toggle button — only visible when radiant-player mpv is active
-sketchybar --add item music.mpv_window center \
+sketchybar --add item music.mpv_window right \
            --set music.mpv_window icon=󰹙 \
                        icon.color=$PRES_GLACIAL \
                        icon.font="JetBrainsMono Nerd Font:Regular:16.0" \
@@ -897,7 +889,7 @@ sketchybar --add item battery_saver right \
            --subscribe battery_saver mouse.clicked
 
 # Reorder right items logically (first is rightmost)
-sketchybar --reorder battery_saver volume volume_icon audio_toggle battery bluetooth control_center net_speed warp bwifi drawer sysmon pomodoro cpkb mic bitwarden clipboard trash ntfy github utilities clock
+sketchybar --reorder battery_saver volume volume_icon audio_toggle battery bluetooth control_center net_speed warp bwifi drawer sysmon pomodoro cpkb mic bitwarden clipboard trash ntfy github utilities clock music music.badge.spotify music.badge.vlc music.badge.mpd music.mpv_window
 ##### Finalize #####
 sketchybar --update
 sketchybar --trigger space_windows_change

@@ -1,0 +1,2097 @@
+#compdef walnut
+
+autoload -U is-at-least
+
+_walnut() {
+    typeset -A opt_args
+    typeset -a _arguments_options
+    local ret=1
+
+    if is-at-least 5.2; then
+        _arguments_options=(-s -S -C)
+    else
+        _arguments_options=(-s -C)
+    fi
+
+    local context curcontext="$curcontext" state line
+    _arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help (see more with '\''--help'\'')]' \
+'--help[Print help (see more with '\''--help'\'')]' \
+'-V[Print version]' \
+'--version[Print version]' \
+":: :_walnut_commands" \
+"*::: :->walnut" \
+&& ret=0
+    case $state in
+    (walnut)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-command-$line[1]:"
+        case $line[1] in
+            (add)
+_arguments "${_arguments_options[@]}" : \
+'-a+[Account name or ID to charge/credit (defaults to first active account)]:ACCOUNT:_default' \
+'--account=[Account name or ID to charge/credit (defaults to first active account)]:ACCOUNT:_default' \
+'-c+[Category name or ID (defaults to auto-detection from title)]:CATEGORY:_default' \
+'--category=[Category name or ID (defaults to auto-detection from title)]:CATEGORY:_default' \
+'--currency=[Currency code (USD, EUR, GBP, JPY, etc. Defaults to account currency)]:CODE:_default' \
+'-d+[Date of the transaction in YYYY-MM-DD format (defaults to today)]:YYYY-MM-DD:_default' \
+'--date=[Date of the transaction in YYYY-MM-DD format (defaults to today)]:YYYY-MM-DD:_default' \
+'-n+[Optional note or description]:NOTE:_default' \
+'--note=[Optional note or description]:NOTE:_default' \
+'-t+[Tags separated by commas (e.g., "trip,vacation")]:TAGS:_default' \
+'--tags=[Tags separated by commas (e.g., "trip,vacation")]:TAGS:_default' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'::title -- Transaction title / description (leave empty to launch interactive wizard):_default' \
+'::amount -- Amount (e.g. -4.50 or 4.50 for expense, +1200 for income). Negative is expense:_default' \
+&& ret=0
+;;
+(export)
+_arguments "${_arguments_options[@]}" : \
+'--format=[Export format\: csv or json (inferred from file extension if file given)]:FORMAT:(csv json)' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'::file -- Destination file (.csv or .json). Prints to stdout if omitted:_files' \
+&& ret=0
+;;
+(import)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':file -- Source file path (.csv or .json):_files' \
+&& ret=0
+;;
+(backup)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':dest -- Destination backup file path (must not exist already):_files' \
+&& ret=0
+;;
+(search)
+_arguments "${_arguments_options[@]}" : \
+'-l+[Maximum number of matching transactions to return]:LIMIT:_default' \
+'--limit=[Maximum number of matching transactions to return]:LIMIT:_default' \
+'-f+[Filter by flow\: expense, income, investment, transfer]:FLOW:(expense income investment transfer)' \
+'--flow=[Filter by flow\: expense, income, investment, transfer]:FLOW:(expense income investment transfer)' \
+'-a+[Filter by account name or ID]:ACCOUNT:_default' \
+'--account=[Filter by account name or ID]:ACCOUNT:_default' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':query -- Search keywords or phrases:_default' \
+&& ret=0
+;;
+(summary)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(config)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_walnut__subcmd__config_commands" \
+"*::: :->config" \
+&& ret=0
+
+    case $state in
+    (config)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-config-command-$line[1]:"
+        case $line[1] in
+            (get)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':key -- Configuration key (e.g. theme, number_format, privacy_mode, page_step):_default' \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':key -- Configuration key to change:_default' \
+':value -- New value:_default' \
+&& ret=0
+;;
+(list)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_walnut__subcmd__config__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-config-help-command-$line[1]:"
+        case $line[1] in
+            (get)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(completions)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':shell -- Shell to generate completions for:(bash elvish fish powershell zsh)' \
+&& ret=0
+;;
+(setup)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(doctor)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--rebuild-fts[Automatically rebuild the SQLite FTS5 search index]' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(vacuum)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(account)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_walnut__subcmd__account_commands" \
+"*::: :->account" \
+&& ret=0
+
+    case $state in
+    (account)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-account-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+'-n+[Account name]:NAME:_default' \
+'--name=[Account name]:NAME:_default' \
+'-k+[Account kind\: cash, checking, savings, credit_card, investment]:KIND:(cash checking savings credit-card investment loan mortgage other)' \
+'--kind=[Account kind\: cash, checking, savings, credit_card, investment]:KIND:(cash checking savings credit-card investment loan mortgage other)' \
+'-c+[3-letter currency code (e.g. USD, EUR, INR)]:CURRENCY:_default' \
+'--currency=[3-letter currency code (e.g. USD, EUR, INR)]:CURRENCY:_default' \
+'-o+[Opening balance (e.g. 1000.00)]:OPENING:_default' \
+'--opening=[Opening balance (e.g. 1000.00)]:OPENING:_default' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(edit)
+_arguments "${_arguments_options[@]}" : \
+'-n+[New name for the account]:NAME:_default' \
+'--name=[New name for the account]:NAME:_default' \
+'-k+[Change account kind]:KIND:(cash checking savings credit-card investment loan mortgage other)' \
+'--kind=[Change account kind]:KIND:(cash checking savings credit-card investment loan mortgage other)' \
+'-a+[Set archived status (true or false)]:ARCHIVED:(true false)' \
+'--archived=[Set archived status (true or false)]:ARCHIVED:(true false)' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':id_or_name -- Account ID or Name to edit:_default' \
+&& ret=0
+;;
+(delete)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'-f[Force deletion without confirmation prompt]' \
+'--force[Force deletion without confirmation prompt]' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':id_or_name -- Account ID or Name to delete:_default' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_walnut__subcmd__account__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-account-help-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(edit)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(delete)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(category)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_walnut__subcmd__category_commands" \
+"*::: :->category" \
+&& ret=0
+
+    case $state in
+    (category)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-category-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+'-n+[Category name]:NAME:_default' \
+'--name=[Category name]:NAME:_default' \
+'-f+[Flow\: expense or income]:FLOW:(expense income investment transfer)' \
+'--flow=[Flow\: expense or income]:FLOW:(expense income investment transfer)' \
+'-i+[Icon emoji (e.g. 🍔, 🏠, 💼)]:ICON:_default' \
+'--icon=[Icon emoji (e.g. 🍔, 🏠, 💼)]:ICON:_default' \
+'-c+[Hex color code (e.g. #3b82f6)]:COLOR:_default' \
+'--color=[Hex color code (e.g. #3b82f6)]:COLOR:_default' \
+'-p+[Parent category ID or name (optional)]:PARENT:_default' \
+'--parent=[Parent category ID or name (optional)]:PARENT:_default' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(edit)
+_arguments "${_arguments_options[@]}" : \
+'-n+[New name for the category]:NAME:_default' \
+'--name=[New name for the category]:NAME:_default' \
+'-i+[New icon emoji]:ICON:_default' \
+'--icon=[New icon emoji]:ICON:_default' \
+'-c+[New hex color code]:COLOR:_default' \
+'--color=[New hex color code]:COLOR:_default' \
+'-p+[Change parent category ID or name ("none" to clear)]:PARENT:_default' \
+'--parent=[Change parent category ID or name ("none" to clear)]:PARENT:_default' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':id_or_name -- Category ID or Name to edit:_default' \
+&& ret=0
+;;
+(delete)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'-f[Force deletion without confirmation prompt]' \
+'--force[Force deletion without confirmation prompt]' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':id_or_name -- Category ID or Name to delete:_default' \
+&& ret=0
+;;
+(learn)
+_arguments "${_arguments_options[@]}" : \
+'-l+[Limit the number of top associations displayed]:LIMIT:_default' \
+'--limit=[Limit the number of top associations displayed]:LIMIT:_default' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_walnut__subcmd__category__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-category-help-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(edit)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(delete)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(learn)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(analytics)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_walnut__subcmd__analytics_commands" \
+"*::: :->analytics" \
+&& ret=0
+
+    case $state in
+    (analytics)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-analytics-command-$line[1]:"
+        case $line[1] in
+            (forecast)
+_arguments "${_arguments_options[@]}" : \
+'-d+[Forecast horizon in days (default\: 90)]:HORIZON:_default' \
+'--horizon=[Forecast horizon in days (default\: 90)]:HORIZON:_default' \
+'-a+[Filter forecast to a specific account name or ID]:ACCOUNT:_default' \
+'--account=[Filter forecast to a specific account name or ID]:ACCOUNT:_default' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(runway)
+_arguments "${_arguments_options[@]}" : \
+'-l+[Historical lookback window in days to measure burn velocity (default\: 60)]:LOOKBACK:_default' \
+'--lookback=[Historical lookback window in days to measure burn velocity (default\: 60)]:LOOKBACK:_default' \
+'-b+[Optional cash safety buffer (e.g. 1000.00) to keep as reserve]:BUFFER:_default' \
+'--buffer=[Optional cash safety buffer (e.g. 1000.00) to keep as reserve]:BUFFER:_default' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(subscriptions)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(anomalies)
+_arguments "${_arguments_options[@]}" : \
+'-t+[Sensitivity threshold in standard deviations (Z-score, default\: 2.5)]:THRESHOLD:_default' \
+'--threshold=[Sensitivity threshold in standard deviations (Z-score, default\: 2.5)]:THRESHOLD:_default' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_walnut__subcmd__analytics__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-analytics-help-command-$line[1]:"
+        case $line[1] in
+            (forecast)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(runway)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(subscriptions)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(anomalies)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(budget)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_walnut__subcmd__budget_commands" \
+"*::: :->budget" \
+&& ret=0
+
+    case $state in
+    (budget)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-budget-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+'-n+[Budget name]:NAME:_default' \
+'--name=[Budget name]:NAME:_default' \
+'-l+[Limit amount (e.g. 500.00)]:LIMIT:_default' \
+'--limit=[Limit amount (e.g. 500.00)]:LIMIT:_default' \
+'-c+[Currency code (defaults to base currency)]:CURRENCY:_default' \
+'--currency=[Currency code (defaults to base currency)]:CURRENCY:_default' \
+'-p+[Period\: daily, weekly, monthly, yearly]:PERIOD:(daily weekly monthly yearly)' \
+'--period=[Period\: daily, weekly, monthly, yearly]:PERIOD:(daily weekly monthly yearly)' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(edit)
+_arguments "${_arguments_options[@]}" : \
+'-n+[New budget name]:NAME:_default' \
+'--name=[New budget name]:NAME:_default' \
+'-l+[New limit amount]:LIMIT:_default' \
+'--limit=[New limit amount]:LIMIT:_default' \
+'-p+[New period]:PERIOD:(daily weekly monthly yearly)' \
+'--period=[New period]:PERIOD:(daily weekly monthly yearly)' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':id_or_name -- Budget ID or Name to edit:_default' \
+&& ret=0
+;;
+(delete)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':id_or_name -- Budget ID or Name to delete:_default' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_walnut__subcmd__budget__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-budget-help-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(edit)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(delete)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(goal)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_walnut__subcmd__goal_commands" \
+"*::: :->goal" \
+&& ret=0
+
+    case $state in
+    (goal)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-goal-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+'-n+[Goal name]:NAME:_default' \
+'--name=[Goal name]:NAME:_default' \
+'-t+[Target amount (e.g. 5000.00)]:TARGET:_default' \
+'--target=[Target amount (e.g. 5000.00)]:TARGET:_default' \
+'-c+[Currency code (defaults to base currency)]:CURRENCY:_default' \
+'--currency=[Currency code (defaults to base currency)]:CURRENCY:_default' \
+'-k+[Goal kind\: saving, spending, loan]:KIND:(saving spending loan)' \
+'--kind=[Goal kind\: saving, spending, loan]:KIND:(saving spending loan)' \
+'-d+[Optional deadline date (YYYY-MM-DD)]:DEADLINE:_default' \
+'--deadline=[Optional deadline date (YYYY-MM-DD)]:DEADLINE:_default' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(edit)
+_arguments "${_arguments_options[@]}" : \
+'-n+[New goal name]:NAME:_default' \
+'--name=[New goal name]:NAME:_default' \
+'-t+[New target amount]:TARGET:_default' \
+'--target=[New target amount]:TARGET:_default' \
+'-k+[Change goal kind]:KIND:(saving spending loan)' \
+'--kind=[Change goal kind]:KIND:(saving spending loan)' \
+'-d+[Change deadline (YYYY-MM-DD, or "none" to clear)]:DEADLINE:_default' \
+'--deadline=[Change deadline (YYYY-MM-DD, or "none" to clear)]:DEADLINE:_default' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':id_or_name -- Goal ID or Name to edit:_default' \
+&& ret=0
+;;
+(delete)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':id_or_name -- Goal ID or Name to delete:_default' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_walnut__subcmd__goal__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-goal-help-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(edit)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(delete)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(transfer)
+_arguments "${_arguments_options[@]}" : \
+'-f+[Source account (name or ID)]:FROM_ACCOUNT:_default' \
+'--from=[Source account (name or ID)]:FROM_ACCOUNT:_default' \
+'-t+[Destination account (name or ID)]:TO_ACCOUNT:_default' \
+'--to=[Destination account (name or ID)]:TO_ACCOUNT:_default' \
+'-a+[Amount to transfer (e.g. 250.00)]:AMOUNT:_default' \
+'--amount=[Amount to transfer (e.g. 250.00)]:AMOUNT:_default' \
+'-d+[Date in YYYY-MM-DD format (defaults to today)]:YYYY-MM-DD:_default' \
+'--date=[Date in YYYY-MM-DD format (defaults to today)]:YYYY-MM-DD:_default' \
+'-n+[Optional note or description]:NOTE:_default' \
+'--note=[Optional note or description]:NOTE:_default' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(theme)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_walnut__subcmd__theme_commands" \
+"*::: :->theme" \
+&& ret=0
+
+    case $state in
+    (theme)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-theme-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(install)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':name -- Name or path of the theme to activate:_default' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_walnut__subcmd__theme__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-theme-help-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(install)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(settings)
+_arguments "${_arguments_options[@]}" : \
+'-s+[Set a setting property directly (e.g. --set theme=catppuccin-mocha)]:KEY=VALUE:_default' \
+'--set=[Set a setting property directly (e.g. --set theme=catppuccin-mocha)]:KEY=VALUE:_default' \
+'-g+[Get a setting property (e.g. --get theme)]:KEY:_default' \
+'--get=[Get a setting property (e.g. --get theme)]:KEY:_default' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'-p[Non-interactive dump of all current settings to terminal]' \
+'--print[Non-interactive dump of all current settings to terminal]' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_walnut__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-help-command-$line[1]:"
+        case $line[1] in
+            (add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(export)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(import)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(backup)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(search)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(summary)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(config)
+_arguments "${_arguments_options[@]}" : \
+":: :_walnut__subcmd__help__subcmd__config_commands" \
+"*::: :->config" \
+&& ret=0
+
+    case $state in
+    (config)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-help-config-command-$line[1]:"
+        case $line[1] in
+            (get)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(completions)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(setup)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(doctor)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(vacuum)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(account)
+_arguments "${_arguments_options[@]}" : \
+":: :_walnut__subcmd__help__subcmd__account_commands" \
+"*::: :->account" \
+&& ret=0
+
+    case $state in
+    (account)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-help-account-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(edit)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(delete)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(category)
+_arguments "${_arguments_options[@]}" : \
+":: :_walnut__subcmd__help__subcmd__category_commands" \
+"*::: :->category" \
+&& ret=0
+
+    case $state in
+    (category)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-help-category-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(edit)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(delete)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(learn)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(analytics)
+_arguments "${_arguments_options[@]}" : \
+":: :_walnut__subcmd__help__subcmd__analytics_commands" \
+"*::: :->analytics" \
+&& ret=0
+
+    case $state in
+    (analytics)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-help-analytics-command-$line[1]:"
+        case $line[1] in
+            (forecast)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(runway)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(subscriptions)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(anomalies)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(budget)
+_arguments "${_arguments_options[@]}" : \
+":: :_walnut__subcmd__help__subcmd__budget_commands" \
+"*::: :->budget" \
+&& ret=0
+
+    case $state in
+    (budget)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-help-budget-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(edit)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(delete)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(goal)
+_arguments "${_arguments_options[@]}" : \
+":: :_walnut__subcmd__help__subcmd__goal_commands" \
+"*::: :->goal" \
+&& ret=0
+
+    case $state in
+    (goal)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-help-goal-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(edit)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(delete)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(transfer)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(theme)
+_arguments "${_arguments_options[@]}" : \
+":: :_walnut__subcmd__help__subcmd__theme_commands" \
+"*::: :->theme" \
+&& ret=0
+
+    case $state in
+    (theme)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-help-theme-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(install)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(settings)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+}
+
+(( $+functions[_walnut_commands] )) ||
+_walnut_commands() {
+    local commands; commands=(
+'add:Quickly record a new transaction without launching the full TUI' \
+'export:Export transactions matching optional filters to CSV or JSON' \
+'import:Import transactions from a CSV or JSON file' \
+'backup:Create an atomic live backup of the SQLite database' \
+'search:Search transactions using full-text search (SQLite FTS5)' \
+'summary:Print financial summary\: net worth, account balances, and recent cashflow' \
+'config:Manage user configuration and customizations (get, set, list)' \
+'completions:Generate shell autocompletion script for zsh, bash, fish, or powershell' \
+'setup:Run the interactive onboarding and setup wizard' \
+'doctor:Check SQLite database health, foreign-key constraints, and rebuild FTS5 search index' \
+'vacuum:Optimize SQLite storage, shrink file size, and defragment database' \
+'account:Manage financial accounts (list, add, edit)' \
+'category:Manage expense and income categories (list, add, edit)' \
+'analytics:Predictive cashflow forecasting, runway clock, subscription audit, and anomaly detection' \
+'budget:Manage spending budgets and limits (list, add, edit, delete)' \
+'goal:Manage savings and financial goals (list, add, edit, delete)' \
+'transfer:Transfer funds between two accounts' \
+'theme:Manage visual themes (list available themes, install theme files, or activate a theme)' \
+'settings:Interactive settings manager (pop up an interactive UI to edit and view all settings)' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'walnut commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__account_commands] )) ||
+_walnut__subcmd__account_commands() {
+    local commands; commands=(
+'list:List all financial accounts with their balances and details' \
+'add:Add a new account (interactive prompt if flags omitted)' \
+'edit:Edit an existing account by ID or name' \
+'delete:Delete an account by ID or name' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'walnut account commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__account__subcmd__add_commands] )) ||
+_walnut__subcmd__account__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut account add commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__account__subcmd__delete_commands] )) ||
+_walnut__subcmd__account__subcmd__delete_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut account delete commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__account__subcmd__edit_commands] )) ||
+_walnut__subcmd__account__subcmd__edit_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut account edit commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__account__subcmd__help_commands] )) ||
+_walnut__subcmd__account__subcmd__help_commands() {
+    local commands; commands=(
+'list:List all financial accounts with their balances and details' \
+'add:Add a new account (interactive prompt if flags omitted)' \
+'edit:Edit an existing account by ID or name' \
+'delete:Delete an account by ID or name' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'walnut account help commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__account__subcmd__help__subcmd__add_commands] )) ||
+_walnut__subcmd__account__subcmd__help__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut account help add commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__account__subcmd__help__subcmd__delete_commands] )) ||
+_walnut__subcmd__account__subcmd__help__subcmd__delete_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut account help delete commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__account__subcmd__help__subcmd__edit_commands] )) ||
+_walnut__subcmd__account__subcmd__help__subcmd__edit_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut account help edit commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__account__subcmd__help__subcmd__help_commands] )) ||
+_walnut__subcmd__account__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut account help help commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__account__subcmd__help__subcmd__list_commands] )) ||
+_walnut__subcmd__account__subcmd__help__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut account help list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__account__subcmd__list_commands] )) ||
+_walnut__subcmd__account__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut account list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__add_commands] )) ||
+_walnut__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut add commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__analytics_commands] )) ||
+_walnut__subcmd__analytics_commands() {
+    local commands; commands=(
+'forecast:Project daily cash balances across 30, 60, or 90-day time horizons' \
+'runway:Calculate net operational burn rate and runway days until cash depletion' \
+'subscriptions:Audit repeating subscriptions, annualized burdens, and creeping price hikes' \
+'anomalies:Detect statistical spending outliers and category transaction spikes' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'walnut analytics commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__analytics__subcmd__anomalies_commands] )) ||
+_walnut__subcmd__analytics__subcmd__anomalies_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut analytics anomalies commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__analytics__subcmd__forecast_commands] )) ||
+_walnut__subcmd__analytics__subcmd__forecast_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut analytics forecast commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__analytics__subcmd__help_commands] )) ||
+_walnut__subcmd__analytics__subcmd__help_commands() {
+    local commands; commands=(
+'forecast:Project daily cash balances across 30, 60, or 90-day time horizons' \
+'runway:Calculate net operational burn rate and runway days until cash depletion' \
+'subscriptions:Audit repeating subscriptions, annualized burdens, and creeping price hikes' \
+'anomalies:Detect statistical spending outliers and category transaction spikes' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'walnut analytics help commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__analytics__subcmd__help__subcmd__anomalies_commands] )) ||
+_walnut__subcmd__analytics__subcmd__help__subcmd__anomalies_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut analytics help anomalies commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__analytics__subcmd__help__subcmd__forecast_commands] )) ||
+_walnut__subcmd__analytics__subcmd__help__subcmd__forecast_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut analytics help forecast commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__analytics__subcmd__help__subcmd__help_commands] )) ||
+_walnut__subcmd__analytics__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut analytics help help commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__analytics__subcmd__help__subcmd__runway_commands] )) ||
+_walnut__subcmd__analytics__subcmd__help__subcmd__runway_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut analytics help runway commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__analytics__subcmd__help__subcmd__subscriptions_commands] )) ||
+_walnut__subcmd__analytics__subcmd__help__subcmd__subscriptions_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut analytics help subscriptions commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__analytics__subcmd__runway_commands] )) ||
+_walnut__subcmd__analytics__subcmd__runway_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut analytics runway commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__analytics__subcmd__subscriptions_commands] )) ||
+_walnut__subcmd__analytics__subcmd__subscriptions_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut analytics subscriptions commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__backup_commands] )) ||
+_walnut__subcmd__backup_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut backup commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__budget_commands] )) ||
+_walnut__subcmd__budget_commands() {
+    local commands; commands=(
+'list:List all budgets with their current progress, spend, and limits' \
+'add:Add a new spending budget' \
+'edit:Edit an existing budget by ID or name' \
+'delete:Delete a budget by ID or name' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'walnut budget commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__budget__subcmd__add_commands] )) ||
+_walnut__subcmd__budget__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut budget add commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__budget__subcmd__delete_commands] )) ||
+_walnut__subcmd__budget__subcmd__delete_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut budget delete commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__budget__subcmd__edit_commands] )) ||
+_walnut__subcmd__budget__subcmd__edit_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut budget edit commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__budget__subcmd__help_commands] )) ||
+_walnut__subcmd__budget__subcmd__help_commands() {
+    local commands; commands=(
+'list:List all budgets with their current progress, spend, and limits' \
+'add:Add a new spending budget' \
+'edit:Edit an existing budget by ID or name' \
+'delete:Delete a budget by ID or name' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'walnut budget help commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__budget__subcmd__help__subcmd__add_commands] )) ||
+_walnut__subcmd__budget__subcmd__help__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut budget help add commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__budget__subcmd__help__subcmd__delete_commands] )) ||
+_walnut__subcmd__budget__subcmd__help__subcmd__delete_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut budget help delete commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__budget__subcmd__help__subcmd__edit_commands] )) ||
+_walnut__subcmd__budget__subcmd__help__subcmd__edit_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut budget help edit commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__budget__subcmd__help__subcmd__help_commands] )) ||
+_walnut__subcmd__budget__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut budget help help commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__budget__subcmd__help__subcmd__list_commands] )) ||
+_walnut__subcmd__budget__subcmd__help__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut budget help list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__budget__subcmd__list_commands] )) ||
+_walnut__subcmd__budget__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut budget list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__category_commands] )) ||
+_walnut__subcmd__category_commands() {
+    local commands; commands=(
+'list:List all categories with their flow, icon, and hierarchy' \
+'add:Add a new category (interactive prompt if flags omitted)' \
+'edit:Edit an existing category by ID or name' \
+'delete:Delete a category by ID or name' \
+'learn:Train auto-categorization associations from historical transactions' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'walnut category commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__category__subcmd__add_commands] )) ||
+_walnut__subcmd__category__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut category add commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__category__subcmd__delete_commands] )) ||
+_walnut__subcmd__category__subcmd__delete_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut category delete commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__category__subcmd__edit_commands] )) ||
+_walnut__subcmd__category__subcmd__edit_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut category edit commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__category__subcmd__help_commands] )) ||
+_walnut__subcmd__category__subcmd__help_commands() {
+    local commands; commands=(
+'list:List all categories with their flow, icon, and hierarchy' \
+'add:Add a new category (interactive prompt if flags omitted)' \
+'edit:Edit an existing category by ID or name' \
+'delete:Delete a category by ID or name' \
+'learn:Train auto-categorization associations from historical transactions' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'walnut category help commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__category__subcmd__help__subcmd__add_commands] )) ||
+_walnut__subcmd__category__subcmd__help__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut category help add commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__category__subcmd__help__subcmd__delete_commands] )) ||
+_walnut__subcmd__category__subcmd__help__subcmd__delete_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut category help delete commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__category__subcmd__help__subcmd__edit_commands] )) ||
+_walnut__subcmd__category__subcmd__help__subcmd__edit_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut category help edit commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__category__subcmd__help__subcmd__help_commands] )) ||
+_walnut__subcmd__category__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut category help help commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__category__subcmd__help__subcmd__learn_commands] )) ||
+_walnut__subcmd__category__subcmd__help__subcmd__learn_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut category help learn commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__category__subcmd__help__subcmd__list_commands] )) ||
+_walnut__subcmd__category__subcmd__help__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut category help list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__category__subcmd__learn_commands] )) ||
+_walnut__subcmd__category__subcmd__learn_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut category learn commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__category__subcmd__list_commands] )) ||
+_walnut__subcmd__category__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut category list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__completions_commands] )) ||
+_walnut__subcmd__completions_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut completions commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__config_commands] )) ||
+_walnut__subcmd__config_commands() {
+    local commands; commands=(
+'get:Get the current value of a configuration key' \
+'set:Set a configuration key to a new value' \
+'list:List all configured preferences and customization values' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'walnut config commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__config__subcmd__get_commands] )) ||
+_walnut__subcmd__config__subcmd__get_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut config get commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__config__subcmd__help_commands] )) ||
+_walnut__subcmd__config__subcmd__help_commands() {
+    local commands; commands=(
+'get:Get the current value of a configuration key' \
+'set:Set a configuration key to a new value' \
+'list:List all configured preferences and customization values' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'walnut config help commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__config__subcmd__help__subcmd__get_commands] )) ||
+_walnut__subcmd__config__subcmd__help__subcmd__get_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut config help get commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__config__subcmd__help__subcmd__help_commands] )) ||
+_walnut__subcmd__config__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut config help help commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__config__subcmd__help__subcmd__list_commands] )) ||
+_walnut__subcmd__config__subcmd__help__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut config help list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__config__subcmd__help__subcmd__set_commands] )) ||
+_walnut__subcmd__config__subcmd__help__subcmd__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut config help set commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__config__subcmd__list_commands] )) ||
+_walnut__subcmd__config__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut config list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__config__subcmd__set_commands] )) ||
+_walnut__subcmd__config__subcmd__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut config set commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__doctor_commands] )) ||
+_walnut__subcmd__doctor_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut doctor commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__export_commands] )) ||
+_walnut__subcmd__export_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut export commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__goal_commands] )) ||
+_walnut__subcmd__goal_commands() {
+    local commands; commands=(
+'list:List all savings, spending, or loan goals' \
+'add:Add a new goal' \
+'edit:Edit an existing goal by ID or name' \
+'delete:Delete a goal by ID or name' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'walnut goal commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__goal__subcmd__add_commands] )) ||
+_walnut__subcmd__goal__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut goal add commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__goal__subcmd__delete_commands] )) ||
+_walnut__subcmd__goal__subcmd__delete_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut goal delete commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__goal__subcmd__edit_commands] )) ||
+_walnut__subcmd__goal__subcmd__edit_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut goal edit commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__goal__subcmd__help_commands] )) ||
+_walnut__subcmd__goal__subcmd__help_commands() {
+    local commands; commands=(
+'list:List all savings, spending, or loan goals' \
+'add:Add a new goal' \
+'edit:Edit an existing goal by ID or name' \
+'delete:Delete a goal by ID or name' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'walnut goal help commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__goal__subcmd__help__subcmd__add_commands] )) ||
+_walnut__subcmd__goal__subcmd__help__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut goal help add commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__goal__subcmd__help__subcmd__delete_commands] )) ||
+_walnut__subcmd__goal__subcmd__help__subcmd__delete_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut goal help delete commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__goal__subcmd__help__subcmd__edit_commands] )) ||
+_walnut__subcmd__goal__subcmd__help__subcmd__edit_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut goal help edit commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__goal__subcmd__help__subcmd__help_commands] )) ||
+_walnut__subcmd__goal__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut goal help help commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__goal__subcmd__help__subcmd__list_commands] )) ||
+_walnut__subcmd__goal__subcmd__help__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut goal help list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__goal__subcmd__list_commands] )) ||
+_walnut__subcmd__goal__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut goal list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help_commands] )) ||
+_walnut__subcmd__help_commands() {
+    local commands; commands=(
+'add:Quickly record a new transaction without launching the full TUI' \
+'export:Export transactions matching optional filters to CSV or JSON' \
+'import:Import transactions from a CSV or JSON file' \
+'backup:Create an atomic live backup of the SQLite database' \
+'search:Search transactions using full-text search (SQLite FTS5)' \
+'summary:Print financial summary\: net worth, account balances, and recent cashflow' \
+'config:Manage user configuration and customizations (get, set, list)' \
+'completions:Generate shell autocompletion script for zsh, bash, fish, or powershell' \
+'setup:Run the interactive onboarding and setup wizard' \
+'doctor:Check SQLite database health, foreign-key constraints, and rebuild FTS5 search index' \
+'vacuum:Optimize SQLite storage, shrink file size, and defragment database' \
+'account:Manage financial accounts (list, add, edit)' \
+'category:Manage expense and income categories (list, add, edit)' \
+'analytics:Predictive cashflow forecasting, runway clock, subscription audit, and anomaly detection' \
+'budget:Manage spending budgets and limits (list, add, edit, delete)' \
+'goal:Manage savings and financial goals (list, add, edit, delete)' \
+'transfer:Transfer funds between two accounts' \
+'theme:Manage visual themes (list available themes, install theme files, or activate a theme)' \
+'settings:Interactive settings manager (pop up an interactive UI to edit and view all settings)' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'walnut help commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__account_commands] )) ||
+_walnut__subcmd__help__subcmd__account_commands() {
+    local commands; commands=(
+'list:List all financial accounts with their balances and details' \
+'add:Add a new account (interactive prompt if flags omitted)' \
+'edit:Edit an existing account by ID or name' \
+'delete:Delete an account by ID or name' \
+    )
+    _describe -t commands 'walnut help account commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__account__subcmd__add_commands] )) ||
+_walnut__subcmd__help__subcmd__account__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help account add commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__account__subcmd__delete_commands] )) ||
+_walnut__subcmd__help__subcmd__account__subcmd__delete_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help account delete commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__account__subcmd__edit_commands] )) ||
+_walnut__subcmd__help__subcmd__account__subcmd__edit_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help account edit commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__account__subcmd__list_commands] )) ||
+_walnut__subcmd__help__subcmd__account__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help account list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__add_commands] )) ||
+_walnut__subcmd__help__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help add commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__analytics_commands] )) ||
+_walnut__subcmd__help__subcmd__analytics_commands() {
+    local commands; commands=(
+'forecast:Project daily cash balances across 30, 60, or 90-day time horizons' \
+'runway:Calculate net operational burn rate and runway days until cash depletion' \
+'subscriptions:Audit repeating subscriptions, annualized burdens, and creeping price hikes' \
+'anomalies:Detect statistical spending outliers and category transaction spikes' \
+    )
+    _describe -t commands 'walnut help analytics commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__analytics__subcmd__anomalies_commands] )) ||
+_walnut__subcmd__help__subcmd__analytics__subcmd__anomalies_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help analytics anomalies commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__analytics__subcmd__forecast_commands] )) ||
+_walnut__subcmd__help__subcmd__analytics__subcmd__forecast_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help analytics forecast commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__analytics__subcmd__runway_commands] )) ||
+_walnut__subcmd__help__subcmd__analytics__subcmd__runway_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help analytics runway commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__analytics__subcmd__subscriptions_commands] )) ||
+_walnut__subcmd__help__subcmd__analytics__subcmd__subscriptions_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help analytics subscriptions commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__backup_commands] )) ||
+_walnut__subcmd__help__subcmd__backup_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help backup commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__budget_commands] )) ||
+_walnut__subcmd__help__subcmd__budget_commands() {
+    local commands; commands=(
+'list:List all budgets with their current progress, spend, and limits' \
+'add:Add a new spending budget' \
+'edit:Edit an existing budget by ID or name' \
+'delete:Delete a budget by ID or name' \
+    )
+    _describe -t commands 'walnut help budget commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__budget__subcmd__add_commands] )) ||
+_walnut__subcmd__help__subcmd__budget__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help budget add commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__budget__subcmd__delete_commands] )) ||
+_walnut__subcmd__help__subcmd__budget__subcmd__delete_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help budget delete commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__budget__subcmd__edit_commands] )) ||
+_walnut__subcmd__help__subcmd__budget__subcmd__edit_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help budget edit commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__budget__subcmd__list_commands] )) ||
+_walnut__subcmd__help__subcmd__budget__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help budget list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__category_commands] )) ||
+_walnut__subcmd__help__subcmd__category_commands() {
+    local commands; commands=(
+'list:List all categories with their flow, icon, and hierarchy' \
+'add:Add a new category (interactive prompt if flags omitted)' \
+'edit:Edit an existing category by ID or name' \
+'delete:Delete a category by ID or name' \
+'learn:Train auto-categorization associations from historical transactions' \
+    )
+    _describe -t commands 'walnut help category commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__category__subcmd__add_commands] )) ||
+_walnut__subcmd__help__subcmd__category__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help category add commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__category__subcmd__delete_commands] )) ||
+_walnut__subcmd__help__subcmd__category__subcmd__delete_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help category delete commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__category__subcmd__edit_commands] )) ||
+_walnut__subcmd__help__subcmd__category__subcmd__edit_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help category edit commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__category__subcmd__learn_commands] )) ||
+_walnut__subcmd__help__subcmd__category__subcmd__learn_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help category learn commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__category__subcmd__list_commands] )) ||
+_walnut__subcmd__help__subcmd__category__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help category list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__completions_commands] )) ||
+_walnut__subcmd__help__subcmd__completions_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help completions commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__config_commands] )) ||
+_walnut__subcmd__help__subcmd__config_commands() {
+    local commands; commands=(
+'get:Get the current value of a configuration key' \
+'set:Set a configuration key to a new value' \
+'list:List all configured preferences and customization values' \
+    )
+    _describe -t commands 'walnut help config commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__config__subcmd__get_commands] )) ||
+_walnut__subcmd__help__subcmd__config__subcmd__get_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help config get commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__config__subcmd__list_commands] )) ||
+_walnut__subcmd__help__subcmd__config__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help config list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__config__subcmd__set_commands] )) ||
+_walnut__subcmd__help__subcmd__config__subcmd__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help config set commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__doctor_commands] )) ||
+_walnut__subcmd__help__subcmd__doctor_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help doctor commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__export_commands] )) ||
+_walnut__subcmd__help__subcmd__export_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help export commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__goal_commands] )) ||
+_walnut__subcmd__help__subcmd__goal_commands() {
+    local commands; commands=(
+'list:List all savings, spending, or loan goals' \
+'add:Add a new goal' \
+'edit:Edit an existing goal by ID or name' \
+'delete:Delete a goal by ID or name' \
+    )
+    _describe -t commands 'walnut help goal commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__goal__subcmd__add_commands] )) ||
+_walnut__subcmd__help__subcmd__goal__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help goal add commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__goal__subcmd__delete_commands] )) ||
+_walnut__subcmd__help__subcmd__goal__subcmd__delete_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help goal delete commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__goal__subcmd__edit_commands] )) ||
+_walnut__subcmd__help__subcmd__goal__subcmd__edit_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help goal edit commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__goal__subcmd__list_commands] )) ||
+_walnut__subcmd__help__subcmd__goal__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help goal list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__help_commands] )) ||
+_walnut__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help help commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__import_commands] )) ||
+_walnut__subcmd__help__subcmd__import_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help import commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__search_commands] )) ||
+_walnut__subcmd__help__subcmd__search_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help search commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__settings_commands] )) ||
+_walnut__subcmd__help__subcmd__settings_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help settings commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__setup_commands] )) ||
+_walnut__subcmd__help__subcmd__setup_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help setup commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__summary_commands] )) ||
+_walnut__subcmd__help__subcmd__summary_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help summary commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__theme_commands] )) ||
+_walnut__subcmd__help__subcmd__theme_commands() {
+    local commands; commands=(
+'list:List all discovered themes and theme file paths' \
+'install:Install all default theme TOML files to ~/.config/walnut/themes/' \
+'set:Set the active theme in configuration' \
+    )
+    _describe -t commands 'walnut help theme commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__theme__subcmd__install_commands] )) ||
+_walnut__subcmd__help__subcmd__theme__subcmd__install_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help theme install commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__theme__subcmd__list_commands] )) ||
+_walnut__subcmd__help__subcmd__theme__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help theme list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__theme__subcmd__set_commands] )) ||
+_walnut__subcmd__help__subcmd__theme__subcmd__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help theme set commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__transfer_commands] )) ||
+_walnut__subcmd__help__subcmd__transfer_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help transfer commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__vacuum_commands] )) ||
+_walnut__subcmd__help__subcmd__vacuum_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help vacuum commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__import_commands] )) ||
+_walnut__subcmd__import_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut import commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__search_commands] )) ||
+_walnut__subcmd__search_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut search commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__settings_commands] )) ||
+_walnut__subcmd__settings_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut settings commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__setup_commands] )) ||
+_walnut__subcmd__setup_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut setup commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__summary_commands] )) ||
+_walnut__subcmd__summary_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut summary commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__theme_commands] )) ||
+_walnut__subcmd__theme_commands() {
+    local commands; commands=(
+'list:List all discovered themes and theme file paths' \
+'install:Install all default theme TOML files to ~/.config/walnut/themes/' \
+'set:Set the active theme in configuration' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'walnut theme commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__theme__subcmd__help_commands] )) ||
+_walnut__subcmd__theme__subcmd__help_commands() {
+    local commands; commands=(
+'list:List all discovered themes and theme file paths' \
+'install:Install all default theme TOML files to ~/.config/walnut/themes/' \
+'set:Set the active theme in configuration' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'walnut theme help commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__theme__subcmd__help__subcmd__help_commands] )) ||
+_walnut__subcmd__theme__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut theme help help commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__theme__subcmd__help__subcmd__install_commands] )) ||
+_walnut__subcmd__theme__subcmd__help__subcmd__install_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut theme help install commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__theme__subcmd__help__subcmd__list_commands] )) ||
+_walnut__subcmd__theme__subcmd__help__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut theme help list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__theme__subcmd__help__subcmd__set_commands] )) ||
+_walnut__subcmd__theme__subcmd__help__subcmd__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut theme help set commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__theme__subcmd__install_commands] )) ||
+_walnut__subcmd__theme__subcmd__install_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut theme install commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__theme__subcmd__list_commands] )) ||
+_walnut__subcmd__theme__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut theme list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__theme__subcmd__set_commands] )) ||
+_walnut__subcmd__theme__subcmd__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut theme set commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__transfer_commands] )) ||
+_walnut__subcmd__transfer_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut transfer commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__vacuum_commands] )) ||
+_walnut__subcmd__vacuum_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut vacuum commands' commands "$@"
+}
+
+if [ "$funcstack[1]" = "_walnut" ]; then
+    _walnut "$@"
+else
+    compdef _walnut walnut
+fi

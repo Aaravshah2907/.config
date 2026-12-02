@@ -1,0 +1,44 @@
+[general]
+theme = "kaladin-sylphrena"
+icon_style = "emoji"
+base_currency = "INR"
+secondary_currency = "USD"
+displayed_currencies = [
+    "USD",
+    "EUR",
+    "GBP",
+    "JPY",
+    "INR",
+    "AED",
+]
+default_account = "Checking"
+default_category = "Food"
+default_flow = "income"
+fiscal_year_start = 2
+account_sort = "default"
+default_tags = [
+    "tax-deductible",
+    "vacation",
+    "work-reimbursable",
+    "household",
+]
+
+[formatting]
+number_format = "period_comma"
+date_format = "DD/MM/YYYY"
+show_cents = true
+currency_placement = "prefix"
+
+[ui]
+privacy_mode = true
+confirm_delete = true
+page_step = 10
+week_starts_on = "monday"
+show_archived_accounts = true
+
+[maintenance]
+auto_backup = false
+auto_scheduler = true
+undo_limit = 50
+
+[keys]

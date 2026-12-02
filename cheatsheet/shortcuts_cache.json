@@ -1184,6 +1184,14 @@
     "source": "shell"
   },
   {
+    "keys": "Ctrl+Shift+Space > Tools",
+    "action": "Vorssaint Settings",
+    "category": "Vorssaint: Cockpit",
+    "app": "Vorssaint",
+    "command": "open \"/Applications/Vorssaint.app\"",
+    "source": "shell"
+  },
+  {
     "keys": "Ctrl+Shift+Space > Capture",
     "action": "Screenshot",
     "category": "Vorssaint: Cockpit",

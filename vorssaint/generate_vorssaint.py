@@ -208,6 +208,7 @@ def main():
     }
 
     calc_icon = extract_app_icon_b64("/System/Applications/Calculator.app")
+    vorssaint_icon = extract_app_icon_b64("/Applications/Vorssaint.app")
 
     with open(PLIST_PATH, "rb") as f:
         d = plistlib.load(f)
@@ -247,6 +248,7 @@ def main():
                     item("tool", "shelf", "Shelf", "tray"),
                     item("tool", "cleaner", "Cleaner", "trash.slash"),
                     item("file", all_apps["Cheatsheet"], "Cheatsheet", "questionmark.circle"),
+                    item("file", "/Applications/Vorssaint.app", "Vorssaint Settings", "gearshape", custom_icon=vorssaint_icon),
                 ]),
                 item("submenu", name="Capture", symbol="camera.viewfinder", children=[
                     item("tool", "screenshot", "Screenshot", "camera.viewfinder"),

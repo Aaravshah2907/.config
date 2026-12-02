@@ -140,55 +140,16 @@ def get_karabiner_shortcuts():
     
     # 1. Dual Role Keys
     items.append({
-        "keys": "Caps Lock (Tap / Hold)",
-        "action": "Tap: Escape | Hold: Hyper Mode",
-        "category": "Hyper: Dual-Role",
-        "app": "Karabiner",
-        "command": "",
-        "source": "shell"
-    })
-    items.append({
-        "keys": "Right ⌘ (Tap / Hold)",
-        "action": "Tap: Spotlight Search | Hold: Hyper Mode",
-        "category": "Hyper: Dual-Role",
-        "app": "Karabiner",
-        "command": "open -a 'Spotlight'",
-        "source": "shell"
-    })
-    items.append({
-        "keys": "Right Ctrl (Pebble)",
-        "action": "Tap: Escape | Hold: Hyper Mode",
+        "keys": "Right ⌥ / Right Alt (Built-in & Pebble)",
+        "action": "Tap: Right Option | Hold: Hyper Mode",
         "category": "Hyper: Dual-Role",
         "app": "Karabiner",
         "command": "",
         "source": "shell"
     })
 
-    # Sublayers definitions with descriptions
+    # Sublayers definitions with descriptions (one-shot sublayers O/B/S/C moved to Kando)
     sublayer_defs = {
-        "Hyper Sublayer O (Open Applications)": {
-            "h": ("Open Helium (Default Profile)", 'open -na "/Applications/Helium.app" --args --profile-directory="Default"'),
-            "t": ("Open Ghostty (New Window)", "open -na Ghostty"),
-            "v": ("Open VLC Player", 'open -a "VLC"'),
-            "c": ("Open VS Code / Cursor", 'open -a "Visual Studio Code"'),
-            "o": ("Open Obsidian", 'open -a "Obsidian"'),
-            "s": ("Open Spotify", 'open -a "Spotify"'),
-            "f": ("Open Finder", "open ~"),
-            "a": ("Open Activity Monitor", 'open -a "Activity Monitor"'),
-        },
-        "Hyper Sublayer B (Browse Web Jumps)": {
-            "g": ("Browse: GitHub", 'open -na "/Applications/Helium.app" --args --profile-directory="Default" "https://github.com"'),
-            "c": ("Browse: Codeforces", 'open -na "/Applications/Helium.app" --args --profile-directory="Default" "https://codeforces.com"'),
-            "m": ("Browse: Gmail", 'open -na "/Applications/Helium.app" --args --profile-directory="Default" "https://mail.google.com"'),
-            "y": ("Browse: YouTube", 'open -na "/Applications/Helium.app" --args --profile-directory="Default" "https://youtube.com"'),
-        },
-        "Hyper Sublayer S (System & Workspace Control)": {
-            "d": ("Toggle Do Not Disturb", "~/.local/bin/toggle_dnd.sh"),
-            "x": ("Lock Screen", "~/.local/bin/lock-screen.sh"),
-            "s": ("Study Mode", "~/.local/bin/study-mode"),
-            "p": ("Panic Mode", "~/.local/bin/panic-mode"),
-            "o": ("Screen OCR Text Capture", "screencapture -i -c"),
-        },
         "Hyper Sublayer T (Tabs Navigation)": {
             "h": ("Previous Tab", ""),
             "l": ("Next Tab", ""),
@@ -197,12 +158,6 @@ def get_karabiner_shortcuts():
             "r": ("Hard Reload Tab", ""),
             "u": ("Reopen Closed Tab", ""),
             "d": ("Toggle Developer Tools", ""),
-        },
-        "Hyper Sublayer C (Scratchpads & Tools)": {
-            "t": ("Ghostty Todo Scratchpad", 'open -na Ghostty --args --title="Quick Terminal" -e "zsh -l -c todo"'),
-            "c": ("Calculator Scratchpad", "open -a Calculator"),
-            "f": ("Fuzzy Finder (fv)", "~/.local/bin/fv.sh"),
-            "semicolon": ("Control Center", "bash ~/.config/skhd/control_center.sh"),
         }
     }
 
@@ -239,23 +194,71 @@ def get_karabiner_shortcuts():
         {"keys": "Hyper + ← / →", "action": "AeroSpace Workspace Prev / Next", "category": "Hyper: Direct", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace workspace prev", "source": "shell"},
         {"keys": "Hyper + Q", "action": "AeroSpace Close Window", "category": "Hyper: Direct", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace close", "source": "shell"},
         {"keys": "Hyper + ?", "action": "Open Shortcut Hub (This Dashboard)", "category": "Hyper: Direct", "app": "Karabiner", "command": "/Users/aaravshah2975/.config/cheatsheet/show-cheatsheet.sh", "source": "shell"},
+        {"keys": "Hyper + Space", "action": "Open App Kando Menu (Ctrl+Space)", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
+        {"keys": "Hyper + NumLock", "action": "Keybee Cockpit", "category": "Hyper: Direct", "app": "Karabiner", "command": "~/.local/bin/keybee-status", "source": "shell"},
+        {"keys": "Hyper + Insert", "action": "Open Shortcut Hub", "category": "Hyper: Direct", "app": "Karabiner", "command": "/Users/aaravshah2975/.config/cheatsheet/show-cheatsheet.sh", "source": "shell"},
     ])
 
-    # Pebble Hardware Keys
+    # Keybee Hardware Keys & Mouse Buttons
     items.extend([
-        {"keys": "Pebble F11", "action": "Lock Screen (Ctrl+Cmd+Q)", "category": "Pebble Keys", "app": "Karabiner", "command": "~/.local/bin/lock-screen.sh", "source": "shell"},
-        {"keys": "Pebble PrintScreen", "action": "Screenshot (Cmd+Shift+5)", "category": "Pebble Keys", "app": "Karabiner", "command": "screencapture -i", "source": "shell"},
-        {"keys": "Pebble ScrollLock", "action": "Toggle Do Not Disturb", "category": "Pebble Keys", "app": "Karabiner", "command": "~/.local/bin/toggle_dnd.sh", "source": "shell"},
-        {"keys": "Pebble Pause", "action": "Panic Mode", "category": "Pebble Keys", "app": "Karabiner", "command": "~/.local/bin/panic-mode", "source": "shell"},
-        {"keys": "Pebble App + A", "action": "Toggle AirDrop", "category": "Pebble Keys", "app": "Karabiner", "command": "~/.local/bin/toggle-airdrop", "source": "shell"},
-        {"keys": "Pebble App + L", "action": "Toggle LocalSend", "category": "Pebble Keys", "app": "Karabiner", "command": "~/.local/bin/toggle-localsend", "source": "shell"},
-        {"keys": "Pebble App + N", "action": "Toggle NearDrop", "category": "Pebble Keys", "app": "Karabiner", "command": "~/.local/bin/toggle-neardrop", "source": "shell"},
-        {"keys": "Pebble NumLock", "action": "Keybee Cockpit", "category": "Pebble Keys", "app": "Karabiner", "command": "~/.local/bin/keybee-status", "source": "shell"},
-        {"keys": "Pebble Insert", "action": "Open Shortcut Hub", "category": "Pebble Keys", "app": "Karabiner", "command": "/Users/aaravshah2975/.config/cheatsheet/show-cheatsheet.sh", "source": "shell"},
-        {"keys": "Mouse Middle Click", "action": "Tap: Escape | Hold: Mission Control", "category": "Mouse Buttons", "app": "Karabiner", "command": "", "source": "shell"},
-        {"keys": "Mouse Button 4", "action": "Tap: Back | Hold: Previous Space", "category": "Mouse Buttons", "app": "Karabiner", "command": "", "source": "shell"},
-        {"keys": "Mouse Button 5", "action": "Tap: Forward | Hold: Next Space", "category": "Mouse Buttons", "app": "Karabiner", "command": "", "source": "shell"},
+        {"keys": "Keybee F11", "action": "Lock Screen (Ctrl+Cmd+Q)", "category": "Keybee Keys", "app": "Karabiner", "command": "~/.local/bin/lock-screen.sh", "source": "shell"},
+        {"keys": "Keybee PrintScreen", "action": "Screenshot (Cmd+Shift+5)", "category": "Keybee Keys", "app": "Karabiner", "command": "screencapture -i", "source": "shell"},
+        {"keys": "Keybee ScrollLock", "action": "Toggle Do Not Disturb", "category": "Keybee Keys", "app": "Karabiner", "command": "~/.local/bin/toggle_dnd.sh", "source": "shell"},
+        {"keys": "Keybee Pause", "action": "Panic Mode", "category": "Keybee Keys", "app": "Karabiner", "command": "~/.local/bin/panic-mode", "source": "shell"},
+        {"keys": "Keybee App + A", "action": "Toggle AirDrop", "category": "Keybee Keys", "app": "Karabiner", "command": "~/.local/bin/toggle-airdrop", "source": "shell"},
+        {"keys": "Keybee App + L", "action": "Toggle LocalSend", "category": "Keybee Keys", "app": "Karabiner", "command": "~/.local/bin/toggle-localsend", "source": "shell"},
+        {"keys": "Keybee App + N", "action": "Toggle NearDrop", "category": "Keybee Keys", "app": "Karabiner", "command": "~/.local/bin/toggle-neardrop", "source": "shell"},
+        {"keys": "Mouse Middle Click", "action": "Tap: Escape (New Tab in Helium/Phi) | Hold: Main Kando (Ctrl+Shift+Space)", "category": "Mouse Buttons", "app": "Karabiner", "command": "", "source": "shell"},
+        {"keys": "Mouse Button 4", "action": "Tap: Back (Ctrl+- in Code) | Hold: AeroSpace Prev Space", "category": "Mouse Buttons", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace workspace prev", "source": "shell"},
+        {"keys": "Mouse Button 5", "action": "Tap: Forward (Ctrl+Shift+- in Code) | Hold: AeroSpace Next Space", "category": "Mouse Buttons", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace workspace next", "source": "shell"},
+        {"keys": "Mouse Button 4 + 5", "action": "Spotify Play / Pause", "category": "Mouse Buttons", "app": "Karabiner", "command": "osascript -e 'tell application \"Spotify\" to playpause'", "source": "shell"},
+        {"keys": "Hyper + Mouse Middle", "action": "AeroSpace Toggle Fullscreen", "category": "Mouse Buttons", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace fullscreen", "source": "shell"},
+        {"keys": "Hyper + Mouse Button 4 / 5", "action": "Move Window to Prev / Next Space", "category": "Mouse Buttons", "app": "Karabiner", "command": "", "source": "shell"},
     ])
+
+    return items
+
+KANDO_PATH = Path("/Users/aaravshah2975/.config/kando/menus.json")
+
+def get_kando_shortcuts():
+    items = []
+    if not KANDO_PATH.exists():
+        return items
+
+    with open(KANDO_PATH) as f:
+        data = json.load(f)
+
+    def walk(node, prefix, menu_name):
+        for child in node.get("children", []):
+            name = child.get("name", "")
+            ctype = child.get("type", "")
+            if ctype == "submenu":
+                qk = child.get("openWorkflow", {}).get("quickSelectKey", "")
+                next_prefix = f"{prefix} > {qk}" if qk else prefix
+                walk(child, next_prefix, menu_name)
+            elif ctype == "button":
+                wf = child.get("selectWorkflow", {})
+                qk = wf.get("quickSelectKey", "")
+                keys = f"{prefix} > {qk}" if qk else prefix
+                cmd = ""
+                for act in wf.get("actions", []):
+                    if act.get("type") == "execute-command":
+                        cmd = act.get("command", "")
+                        break
+                items.append({
+                    "keys": keys,
+                    "action": name,
+                    "category": f"Kando: {menu_name}",
+                    "app": "Kando",
+                    "command": cmd,
+                    "source": "shell"
+                })
+
+    for menu in data.get("menus", []):
+        root = menu.get("root", {})
+        menu_name = root.get("name", menu.get("shortcutID", "Menu"))
+        shortcut = menu.get("shortcut", "Ctrl+Space").replace("Control+", "Ctrl+")
+        walk(root, shortcut, menu_name)
 
     return items
 
@@ -518,6 +521,7 @@ def get_cached_shortcuts(force=False):
 def build_all(force=True):
     aero = get_aero_shortcuts()
     karabiner = get_karabiner_shortcuts()
+    kando = get_kando_shortcuts()
     tmux = get_tmux_shortcuts()
     yazi = get_yazi_shortcuts()
     ghostty = get_ghostty_shortcuts()
@@ -528,8 +532,8 @@ def build_all(force=True):
     mpv = get_mpv_shortcuts()
     books = get_books_shortcuts()
 
-    all_shortcuts = aero + karabiner + tmux + yazi + ghostty + nvim + helium + spotify + vlc + mpv + books
-    print(f"Loaded {len(aero)} AeroSpace, {len(karabiner)} Karabiner, {len(tmux)} Tmux, {len(yazi)} Yazi, {len(ghostty)} Ghostty, {len(nvim)} Neovim, {len(helium)} Helium, {len(spotify)} Spotify, {len(vlc)} VLC, {len(mpv)} MPV, {len(books)} Books ({len(all_shortcuts)} total).")
+    all_shortcuts = aero + karabiner + kando + tmux + yazi + ghostty + nvim + helium + spotify + vlc + mpv + books
+    print(f"Loaded {len(aero)} AeroSpace, {len(karabiner)} Karabiner, {len(kando)} Kando, {len(tmux)} Tmux, {len(yazi)} Yazi, {len(ghostty)} Ghostty, {len(nvim)} Neovim, {len(helium)} Helium, {len(spotify)} Spotify, {len(vlc)} VLC, {len(mpv)} MPV, {len(books)} Books ({len(all_shortcuts)} total).")
     try:
         with open(CACHE_PATH, "w", encoding="utf-8") as f:
             json.dump(all_shortcuts, f, indent=2)

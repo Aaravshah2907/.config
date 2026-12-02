@@ -2,17 +2,11 @@ const fs = require('fs');
 
 const orig = JSON.parse(fs.readFileSync('/Users/aaravshah2975/.config/karabiner/karabiner.json', 'utf8'));
 
-// Identify rules to preserve
+// Identify rules to preserve (mouse & extra keys are now managed explicitly below)
 const preservedRuleDescs = [
   "Toggle AeroSpace (Option + ')",
   "Keybee device-specific mappings",
-  "Application key shortcuts for toggle apps",
-  "NumLock -> Keybee Cockpit",
-  "Insert -> Cheat Sheet",
-  "Middle button: Escape / Kando Pie Menu",
-  "Middle button: Escape / Mission Control",
-  "Button4: Back / Previous Space",
-  "Button5: Forward / Next Space"
+  "Application key shortcuts for toggle apps"
 ];
 
 const seenDescs = new Set();
@@ -296,6 +290,19 @@ const directHyperNav = {
       from: { key_code: "slash", modifiers: { optional: ["any"] } },
       to: [{ shell_command: "/Users/aaravshah2975/.config/cheatsheet/show-cheatsheet.sh" }]
     },
+    // Extra keys gated behind Hyper so normal NumLock / Insert work on Pebble
+    {
+      type: "basic",
+      conditions: [{ type: "variable_if", name: "hyper_mode", value: 1 }],
+      from: { key_code: "keypad_num_lock", modifiers: { optional: ["any"] } },
+      to: [{ shell_command: "~/.local/bin/keybee-status" }]
+    },
+    {
+      type: "basic",
+      conditions: [{ type: "variable_if", name: "hyper_mode", value: 1 }],
+      from: { key_code: "insert", modifiers: { optional: ["any"] } },
+      to: [{ shell_command: "/Users/aaravshah2975/.config/cheatsheet/show-cheatsheet.sh" }]
+    },
     // Open Kando Pie Menu (Hyper + Space)
     {
       type: "basic",
@@ -306,13 +313,109 @@ const directHyperNav = {
   ]
 };
 
+// 4. Mouse Rules (5-button mouse + Hyper + App-specific overrides)
+const mouseRules = {
+  description: "Mouse: Kando, AeroSpace, Hyper Window Move & App Overrides",
+  manipulators: [
+    // Hyper + Mouse Buttons
+    {
+      type: "basic",
+      conditions: [{ type: "variable_if", name: "hyper_mode", value: 1 }],
+      from: { pointing_button: "button3", modifiers: { optional: ["any"] } },
+      to: [{ shell_command: "/opt/homebrew/bin/aerospace fullscreen" }]
+    },
+    {
+      type: "basic",
+      conditions: [{ type: "variable_if", name: "hyper_mode", value: 1 }],
+      from: { pointing_button: "button4", modifiers: { optional: ["any"] } },
+      to: [{ shell_command: "/opt/homebrew/bin/aerospace move-node-to-workspace prev" }]
+    },
+    {
+      type: "basic",
+      conditions: [{ type: "variable_if", name: "hyper_mode", value: 1 }],
+      from: { pointing_button: "button5", modifiers: { optional: ["any"] } },
+      to: [{ shell_command: "/opt/homebrew/bin/aerospace move-node-to-workspace next" }]
+    },
+    // Button4 + Button5 chord -> Spotify Play/Pause
+    {
+      type: "basic",
+      from: {
+        simultaneous: [
+          { pointing_button: "button4" },
+          { pointing_button: "button5" }
+        ]
+      },
+      to: [{ shell_command: "osascript -e 'tell application \"Spotify\" to playpause'" }]
+    },
+    // Middle button in Helium/Phi: Tap = native middle-click (new tab), Hold = Kando
+    {
+      type: "basic",
+      conditions: [
+        {
+          type: "frontmost_application_if",
+          bundle_identifiers: ["^com\\.helium\\.browser$", "^app\\.zen-browser\\.", "^com\\.phi\\."]
+        }
+      ],
+      from: { pointing_button: "button3" },
+      to_if_alone: [{ pointing_button: "button3" }],
+      to_if_held_down: [{ key_code: "spacebar", modifiers: ["control"] }]
+    },
+    // Middle button everywhere else: Tap = Escape, Hold = Kando
+    {
+      type: "basic",
+      from: { pointing_button: "button3" },
+      to_if_alone: [{ key_code: "escape" }],
+      to_if_held_down: [{ key_code: "spacebar", modifiers: ["control"] }]
+    },
+    // Button4/5 in VS Code & Cursor: Tap = Navigate Back/Forward, Hold = AeroSpace Prev/Next
+    {
+      type: "basic",
+      conditions: [
+        {
+          type: "frontmost_application_if",
+          bundle_identifiers: ["^com\\.microsoft\\.VSCode$", "^com\\.todesktop\\.230313mzl4w4u92$"]
+        }
+      ],
+      from: { pointing_button: "button4" },
+      to_if_alone: [{ key_code: "hyphen", modifiers: ["left_control"] }],
+      to_if_held_down: [{ shell_command: "/opt/homebrew/bin/aerospace workspace prev" }]
+    },
+    {
+      type: "basic",
+      conditions: [
+        {
+          type: "frontmost_application_if",
+          bundle_identifiers: ["^com\\.microsoft\\.VSCode$", "^com\\.todesktop\\.230313mzl4w4u92$"]
+        }
+      ],
+      from: { pointing_button: "button5" },
+      to_if_alone: [{ key_code: "hyphen", modifiers: ["left_control", "left_shift"] }],
+      to_if_held_down: [{ shell_command: "/opt/homebrew/bin/aerospace workspace next" }]
+    },
+    // Button4/5 everywhere else: Tap = Cmd+[/], Hold = AeroSpace Prev/Next
+    {
+      type: "basic",
+      from: { pointing_button: "button4" },
+      to_if_alone: [{ key_code: "open_bracket", modifiers: ["command"] }],
+      to_if_held_down: [{ shell_command: "/opt/homebrew/bin/aerospace workspace prev" }]
+    },
+    {
+      type: "basic",
+      from: { pointing_button: "button5" },
+      to_if_alone: [{ key_code: "close_bracket", modifiers: ["command"] }],
+      to_if_held_down: [{ shell_command: "/opt/homebrew/bin/aerospace workspace next" }]
+    }
+  ]
+};
+
 // Combine all rules
 const newRules = [
   ...preservedRules,
   ...hyperSources,
   cancelSublayers,
   sublayerT,
-  directHyperNav
+  directHyperNav,
+  mouseRules
 ];
 
 orig.profiles[0].complex_modifications.rules = newRules;

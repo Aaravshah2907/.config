@@ -71,6 +71,7 @@
             "9":          SwitchToTab("Lyrics"),
             "e":          ExternalCommand(command: ["sh", "-c", "SEL_TMP=$(mktemp); printf '%s\\n' \"$SELECTED_SONGS\" > \"$SEL_TMP\"; open -na Ghostty --args -e /Users/aaravshah2975/yt_downloader/edit_metadata.sh --selected-file \"$SEL_TMP\""]),
             "L":          ExternalCommand(command: ["sh", "-c", "SEL=$(printf '%s' \"$SELECTED_SONGS\" | head -n 1); python3 /Users/aaravshah2975/yt_downloader/sync_lyrics.py --file \"$SEL\""]),
+            "m":          ExternalCommand(command: ["sh", "-c", "G=$(rmpc song 2>/dev/null | jq -r '.metadata.genre // empty'); [ -n \"$G\" ] && rmpc load \"$G\" >/dev/null 2>&1"]),
             "<C-u>":      Update,
             "<C-U>":      Rescan,
             "u":          Update,

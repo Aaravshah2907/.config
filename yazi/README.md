@@ -12,7 +12,7 @@ My custom configuration for [Yazi](https://github.com/sxyazi/yazi), a blazing fa
 ## Features
 
 - **Cosmere Theme**: Immersive styling using a custom `cosmere` flavor — drawn from Brandon Sanderson's Roshar (Stormlight), Scadrial (Mistborn), and Spren color palettes.
-- **Radiant Player Integration**: Custom opener rules to instantly send audio files (`.mp3`, `.flac`, etc.) or `.spot`/`.spotify` pointer files directly to the `radiant-player` queue.
+- **`rmpc` / MPD Integration**: Custom opener rules (`scripts/rmpc_play.sh`) and `m *` keybindings to play, queue, control, or load local audio files (`.mp3`, `.opus`, `.m4a`, `.flac`, etc.) and `.m3u` playlists directly in `rmpc`, plus `m c` to re-download cover art via `pyytdl --redownload-cover`.
 - **Enhanced Previews**: Rich file previews for images, videos, audio, and git repositories directly in the terminal.
 - **Custom Keybindings**: Highly customized `keymap.toml` for efficient navigation and file manipulation.
 
@@ -48,4 +48,4 @@ brew install yazi ffmpegthumbnailer imagemagick poppler exiftool
 ## Integrations
 
 - **VLC**: Video files (`.mp4`, `.mkv`) are configured to open in VLC via macOS `open -a "VLC"`.
-- **Radiant Player**: Pressing enter on an audio file or `.m3u` playlist will automatically hand off the playback to the `radiant-player` backend.
+- **`rmpc` / MPD**: Pressing enter on an audio file or `.m3u` playlist hands off playback to `rmpc` via `scripts/rmpc_play.sh` (and triggers Sketchybar `media_change`). Use `m q` to open `rmpc`, `m a a` / `m +` to queue, `m R` to replace queue, `m p`/`n`/`b`/`r` for playback/loop controls, and `m c` to re-download cover art with `pyytdl`.

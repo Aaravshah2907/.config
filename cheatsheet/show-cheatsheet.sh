@@ -16,3 +16,15 @@ else
 fi
 
 nohup "$PYTHON_BIN" /Users/aaravshah2975/.config/cheatsheet/show_window.py </dev/null >/tmp/cheatsheet.log 2>&1 &
+
+# PyWebView may set the window title after creation; ensure Shortcut Hub floats
+(
+  for _ in 1 2 3 4 5; do
+    sleep 0.2
+    WID=$(/opt/homebrew/bin/aerospace list-windows --all --format '%{window-id}|%{window-title}' </dev/null 2>/dev/null | awk -F'|' '/Shortcut Hub/ {print $1; exit}')
+    if [ -n "$WID" ]; then
+      /opt/homebrew/bin/aerospace layout --window-id "$WID" floating </dev/null >/dev/null 2>&1
+      break
+    fi
+  done
+) </dev/null >/dev/null 2>&1 &

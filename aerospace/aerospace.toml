@@ -271,5 +271,5 @@ if.app-name-regex-substring = 'System Settings|Karabiner-Elements|QuickTime Play
 run = 'layout floating'
 
 [[on-window-detected]]
-if.window-title-regex-substring = '⌨️ Shortcut Hub|Picture-in-Picture|PIP'
+if.window-title-regex-substring = 'Shortcut Hub|Picture-in-Picture|PIP'
 run = 'layout floating'

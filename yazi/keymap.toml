@@ -101,6 +101,7 @@ keymap = [
 	{ on = ["m", "n"], run = 'shell "/Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh next"', desc = "Next Track (rmpc)" },
 	{ on = ["m", "b"], run = 'shell "/Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh prev"', desc = "Previous Track (rmpc)" },
 	{ on = ["m", "r"], run = 'shell "/Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh loop"', desc = "Toggle Repeat (rmpc)" },
+	{ on = ["m", "c"], run = 'shell --block "/opt/homebrew/bin/python3.14 /Users/aaravshah2975/yt_downloader/Songs.Downloader.Youtube.py --redownload-cover --path %0"', desc = "Redownload cover art (pyytdl)" },
 
 	
 	# Copy

@@ -263,6 +263,38 @@
             gap: 18px;
         }
 
+        .category-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .category-chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 191, 255, 0.16);
+            color: var(--text-muted);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .category-chip:hover {
+            color: var(--text-main);
+            border-color: var(--accent-color);
+            background: rgba(0, 191, 255, 0.1);
+        }
+
+        .category-chip.active {
+            color: #060d18;
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            font-weight: 700;
+        }
+
         /* Cards and Items */
         .card {
             background: var(--card-bg);
@@ -560,6 +592,9 @@
                 </div>
             </div>
 
+            <!-- Category Filter Chips -->
+            <div class="category-chips" id="category-chips"></div>
+
             <!-- Shortcuts Cards Grid -->
             <div class="grid-layout" id="shortcuts-grid">
                 <!-- Dynamically generated cards -->
@@ -573,6 +608,7 @@
         const activeApp = "{{ACTIVE_APP}}";
         
         let currentTab = 'all';
+        let activeCategory = 'ALL';
         let searchQuery = '';
         let selectedIndex = -1;
         let visibleItems = [];
@@ -795,9 +831,10 @@
                 dropdown.value = tabName;
             }
 
-            // Clear search when switching tabs
+            // Clear search & category filter when switching tabs
             document.getElementById('search-box').value = '';
             searchQuery = '';
+            activeCategory = 'ALL';
 
             renderContent();
         }
@@ -861,13 +898,41 @@
                 return;
             }
 
-            // Group by category
-            const grouped = {};
+            // Group by category for chip bar
+            const allGrouped = {};
             filtered.forEach(item => {
                 const category = item.category || '💻 Misc';
-                if (!grouped[category]) grouped[category] = [];
-                grouped[category].push(item);
+                if (!allGrouped[category]) allGrouped[category] = [];
+                allGrouped[category].push(item);
             });
+
+            const cats = Object.keys(allGrouped);
+            if (activeCategory !== 'ALL' && !allGrouped[activeCategory]) {
+                activeCategory = 'ALL';
+            }
+
+            const chipsEl = document.getElementById('category-chips');
+            if (chipsEl) {
+                chipsEl.innerHTML = '';
+                if (cats.length > 1) {
+                    const makeChip = (label, value, count) => {
+                        const btn = document.createElement('button');
+                        btn.className = 'category-chip' + (activeCategory === value ? ' active' : '');
+                        btn.textContent = `${label} (${count})`;
+                        btn.onclick = () => {
+                            activeCategory = value;
+                            renderContent();
+                        };
+                        return btn;
+                    };
+                    chipsEl.appendChild(makeChip('All', 'ALL', filtered.length));
+                    cats.forEach(c => chipsEl.appendChild(makeChip(c, c, allGrouped[c].length)));
+                }
+            }
+
+            const grouped = activeCategory === 'ALL'
+                ? allGrouped
+                : { [activeCategory]: allGrouped[activeCategory] };
 
             // Build cards
             Object.keys(grouped).forEach(category => {

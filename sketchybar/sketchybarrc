@@ -18,6 +18,7 @@ sketchybar --add event window_focus \
            --add event space_windows_change \
            --add event aerospace_workspace_change \
            --add event aerospace_layout_change \
+           --add event aerospace_mode_changed \
            --add event hyper_mode_change \
            --add event hyper_sublayer_change
 
@@ -202,9 +203,25 @@ sketchybar --add item hyper_mode left \
                             background.corner_radius=12 \
                             background.height=28 \
                             background.drawing=on \
+                            popup.align=left \
+                            popup.background.color=$BAR_COLOR \
+                            popup.background.border_color=$SYL_CYAN_T \
+                            popup.background.border_width=1 \
+                            popup.background.corner_radius=10 \
+                            popup.background.drawing=on \
                             script="$PLUGIN_DIR/hyper_mode.sh" \
-                            click_script="sketchybar --set hyper_mode drawing=off" \
-           --subscribe hyper_mode hyper_mode_change hyper_sublayer_change
+                            click_script="sketchybar --set hyper_mode drawing=off popup.drawing=off" \
+           --subscribe hyper_mode hyper_mode_change hyper_sublayer_change aerospace_mode_changed \
+  \
+           --add item hyper_mode.hint popup.hyper_mode \
+           --set hyper_mode.hint icon.drawing=off \
+                                 label="" \
+                                 label.font="JetBrainsMono Nerd Font:Medium:11.0" \
+                                 label.color=$WHITE \
+                                 padding_left=10 \
+                                 padding_right=10 \
+                                 background.height=26 \
+                                 background.drawing=off
 
 # Workspaces (Workflow Order: Terminal, Code, Browser, Chat, Spotify, Media, Study, AI, Preview)
 AEROSPACE_WORKSPACES="T C B M S V E A P"

@@ -6,12 +6,15 @@ MODE="${AEROSPACE_MODE:-main}"
 
 case "$MODE" in
     resize)
-        sketchybar --animate tanh 15 --bar color="${RADIANT_PURPLE:-0xff8989ff}"
+        sketchybar --animate tanh 15 --bar color="${RADIANT_PURPLE:-0xff8989ff}" \
+                   --trigger aerospace_mode_changed MODE=resize
         ;;
     service)
-        sketchybar --animate tanh 15 --bar color="${HONOR_GOLD:-0xffFFD700}"
+        sketchybar --animate tanh 15 --bar color="${HONOR_GOLD:-0xffFFD700}" \
+                   --trigger aerospace_mode_changed MODE=service
         ;;
     *)
-        sketchybar --animate tanh 15 --bar color="${BAR_COLOR:-0xcc001a33}"
+        sketchybar --animate tanh 15 --bar color="${BAR_COLOR:-0xcc001a33}" \
+                   --trigger aerospace_mode_changed MODE=main
         ;;
 esac

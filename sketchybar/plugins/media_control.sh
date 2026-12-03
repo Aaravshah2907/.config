@@ -74,6 +74,12 @@ elif [ "$ACTION" = "switch" ] && [ -n "$TARGET" ]; then
   sketchybar --set music popup.drawing=off
 else
   ACTIVE=$(cat "$ACTIVE_FILE" 2>/dev/null)
+  if [ -z "$ACTIVE" ] && command -v rmpc >/dev/null 2>&1; then
+    MPD_ST=$(rmpc status 2>/dev/null | jq -r '.state // "Stop"')
+    if [ "$MPD_ST" = "Play" ] || [ "$MPD_ST" = "Pause" ]; then
+      ACTIVE="mpd"
+    fi
+  fi
   if [ -n "$ACTIVE" ]; then
     control_player "$ACTIVE" "$ACTION" "$TARGET"
   else

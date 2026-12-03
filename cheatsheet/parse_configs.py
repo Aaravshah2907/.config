@@ -140,16 +140,35 @@ def get_karabiner_shortcuts():
     
     # 1. Dual Role Keys
     items.append({
-        "keys": "Right ⌥ / Right Alt (Built-in & Pebble)",
-        "action": "Tap: Right Option | Hold: Hyper Mode",
+        "keys": "Caps Lock (All Keyboards)",
+        "action": "Tap (<150ms): Caps Lock | Hold (≥150ms) or Chord: Latched Hyper Mode | Exit: Esc or Caps Lock",
         "category": "Hyper: Dual-Role",
         "app": "Karabiner",
         "command": "",
         "source": "shell"
     })
 
-    # Sublayers definitions with descriptions (one-shot sublayers O/B/S/C moved to Kando)
+    # Sublayers definitions with descriptions
     sublayer_defs = {
+        "Hyper Sublayer V (Sticky Vim Motions)": {
+            "h": ("Move Left (Shift+H: Select Left)", ""),
+            "j": ("Move Down (Shift+J: Select Down)", ""),
+            "k": ("Move Up (Shift+K: Select Up)", ""),
+            "l": ("Move Right (Shift+L: Select Right)", ""),
+            "w": ("Word Forward (Shift+W: Select Word)", ""),
+            "b": ("Word Backward (Shift+B: Select Word)", ""),
+            "e": ("End of Word", ""),
+            "0": ("Line Start", ""),
+            "4": ("Line End ($)", ""),
+            "g": ("Top of Document (Shift+G: Bottom)", ""),
+            "x": ("Delete Forward", ""),
+            "d": ("Delete Word (Shift+D: Kill to EOL)", ""),
+            "y": ("Copy (Cmd+C)", ""),
+            "p": ("Paste (Cmd+V)", ""),
+            "u": ("Undo (Cmd+Z)", ""),
+            "r": ("Redo (Ctrl+R -> Cmd+Shift+Z)", ""),
+            "i": ("Exit Vim Sublayer", ""),
+        },
         "Hyper Sublayer T (Tabs Navigation)": {
             "h": ("Previous Tab", ""),
             "l": ("Next Tab", ""),
@@ -158,10 +177,43 @@ def get_karabiner_shortcuts():
             "r": ("Hard Reload Tab", ""),
             "u": ("Reopen Closed Tab", ""),
             "d": ("Toggle Developer Tools", ""),
-        }
+        },
+        "Hyper Sublayer W (Window & Layout)": {
+            "h": ("Join Window Left", "/opt/homebrew/bin/aerospace join-with left"),
+            "j": ("Join Window Down", "/opt/homebrew/bin/aerospace join-with down"),
+            "k": ("Join Window Up", "/opt/homebrew/bin/aerospace join-with up"),
+            "l": ("Join Window Right", "/opt/homebrew/bin/aerospace join-with right"),
+            "f": ("Toggle Fullscreen", "/opt/homebrew/bin/aerospace fullscreen"),
+            "t": ("Toggle Float / Tile", "/opt/homebrew/bin/aerospace layout floating tiling"),
+            "b": ("Balance Sizes", "/opt/homebrew/bin/aerospace balance-sizes"),
+            "s": ("Horizontal Split", "/opt/homebrew/bin/aerospace layout horizontal"),
+            "v": ("Vertical Split", "/opt/homebrew/bin/aerospace layout vertical"),
+            "q": ("Close Window", "/opt/homebrew/bin/aerospace close"),
+            "hyphen": ("Resize Smart -50", "/opt/homebrew/bin/aerospace resize smart -50"),
+            "equal_sign": ("Resize Smart +50", "/opt/homebrew/bin/aerospace resize smart +50"),
+        },
+        "Hyper Sublayer M (Media & Audio)": {
+            "spacebar": ("Play / Pause (mpd/Spotify/VLC)", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh toggle"),
+            "p": ("Play / Pause (mpd/Spotify/VLC)", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh toggle"),
+            "n": ("Next Track", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh next"),
+            "l": ("Next Track", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh next"),
+            "b": ("Previous Track", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh prev"),
+            "h": ("Previous Track", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh prev"),
+            "k": ("Volume Up", ""),
+            "j": ("Volume Down", ""),
+            "m": ("Mute Toggle", ""),
+            "r": ("MPD Random Toggle", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh random"),
+            "1": ("Switch Active Player: MPD", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh switch mpd"),
+            "2": ("Switch Active Player: Spotify", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh switch spotify"),
+            "3": ("Switch Active Player: VLC", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh switch vlc"),
+        },
+        "Hyper Sublayer C (Capture)": {
+            "3": ("Vorssaint Fullscreen Screenshot (F13)", ""),
+            "4": ("Vorssaint Area Screenshot (F14)", ""),
+            "h": ("Vorssaint Recent Captures (F15)", ""),
+            "r": ("macOS Screen Record (Cmd+Shift+5)", ""),
+        },
     }
-
-    sublayer_letters = {"O": "O", "B": "B", "S": "S", "T": "T", "C": "C"}
 
     for rule in rules:
         desc = rule.get("description", "")
@@ -169,11 +221,13 @@ def get_karabiner_shortcuts():
             if sname in desc:
                 letter = desc.split()[2]
                 cat = f"Hyper Sublayer {letter}"
+                seen_keys = set()
                 for manip in rule.get("manipulators", []):
                     k = manip.get("from", {}).get("key_code", "")
-                    if k in mappings:
+                    if k in mappings and k not in seen_keys:
+                        seen_keys.add(k)
                         action_name, cmd = mappings[k]
-                        disp_k = ";" if k == "semicolon" else k.upper()
+                        disp_k = {"spacebar": "Space", "hyphen": "-", "equal_sign": "="}.get(k, k.upper())
                         items.append({
                             "keys": f"Hyper + {letter} > {disp_k}",
                             "action": action_name,
@@ -183,19 +237,27 @@ def get_karabiner_shortcuts():
                             "source": "shell"
                         })
 
+    # App-Aware Sublayer (Hyper + Space)
+    items.extend([
+        {"keys": "Hyper + Space > S / V / N / K", "action": "Terminal: Split Right / Down / New Tab / Clear", "category": "Hyper Sublayer Space (App)", "app": "Ghostty", "command": "", "source": "shell"},
+        {"keys": "Hyper + Space > U / R / P / D / 0", "action": "Browser: Reopen / Hard Reload / Private / DevTools / Reset Zoom", "category": "Hyper Sublayer Space (App)", "app": "Helium", "command": "", "source": "shell"},
+        {"keys": "Hyper + Space > F / P / O / G / T / B", "action": "Code: Format / Palette / Quick Open / Find / Terminal / Sidebar", "category": "Hyper Sublayer Space (App)", "app": "VS Code", "command": "", "source": "shell"},
+        {"keys": "Hyper + Space > F / H / L / [ / ] / S", "action": "VLC: Fullscreen / Jump ±10s / Speed ± / Subtitles", "category": "Hyper Sublayer Space (App)", "app": "VLC", "command": "", "source": "shell"},
+        {"keys": "Hyper + Space > B / H / F / T", "action": "Reader: Bookmark / Highlight / Fit / TOC", "category": "Hyper Sublayer Space (App)", "app": "Books", "command": "", "source": "shell"},
+        {"keys": "Hyper + Space > Space", "action": "Open Vorssaint Cockpit (F16)", "category": "Hyper Sublayer Space (App)", "app": "Karabiner", "command": "", "source": "shell"},
+    ])
+
     # Direct Hyper Nav
     items.extend([
-        {"keys": "Hyper + H / J / K / L", "action": "Vim Cursor Navigation (← ↓ ↑ →)", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
+        {"keys": "Hyper + H / J / K / L", "action": "Cursor Navigation (← ↓ ↑ →, keeps Hyper latched)", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
         {"keys": "Hyper + Y / P", "action": "Word Jump Left / Right", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
         {"keys": "Hyper + 0 / $", "action": "Line Start / End", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
         {"keys": "Hyper + I / .", "action": "Delete Word Backward / Forward", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
-        {"keys": "Hyper + M", "action": "Kill Line Forward (Ctrl+K)", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
-        {"keys": "Hyper + Shift + M", "action": "Delete Line Backward (Cmd+Backspace)", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
         {"keys": "Hyper + ← / →", "action": "AeroSpace Workspace Prev / Next", "category": "Hyper: Direct", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace workspace prev", "source": "shell"},
         {"keys": "Hyper + Q", "action": "AeroSpace Close Window", "category": "Hyper: Direct", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace close", "source": "shell"},
-        {"keys": "Hyper + ?", "action": "Open Shortcut Hub (This Dashboard)", "category": "Hyper: Direct", "app": "Karabiner", "command": "/Users/aaravshah2975/.config/cheatsheet/show-cheatsheet.sh", "source": "shell"},
-        {"keys": "Hyper + Space", "action": "Open App Kando Menu (Ctrl+Space)", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
-        {"keys": "Hyper + R", "action": "Open Vorssaint System & Media Wheel", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
+        {"keys": "Hyper + 3 / 4", "action": "Vorssaint Fullscreen / Area Screenshot (F13 / F14)", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
+        {"keys": "Hyper + R", "action": "Open Vorssaint System & Media Wheel (F17)", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
+        {"keys": "Hyper + ? (or /)", "action": "Open Shortcut Hub (This Dashboard)", "category": "Hyper: Direct", "app": "Karabiner", "command": "/Users/aaravshah2975/.config/cheatsheet/show-cheatsheet.sh", "source": "shell"},
         {"keys": "Hyper + NumLock", "action": "Keybee Cockpit", "category": "Hyper: Direct", "app": "Karabiner", "command": "~/.local/bin/keybee-status", "source": "shell"},
         {"keys": "Hyper + Insert", "action": "Open Shortcut Hub", "category": "Hyper: Direct", "app": "Karabiner", "command": "/Users/aaravshah2975/.config/cheatsheet/show-cheatsheet.sh", "source": "shell"},
     ])
@@ -209,10 +271,10 @@ def get_karabiner_shortcuts():
         {"keys": "Keybee App + A", "action": "Toggle AirDrop", "category": "Keybee Keys", "app": "Karabiner", "command": "~/.local/bin/toggle-airdrop", "source": "shell"},
         {"keys": "Keybee App + L", "action": "Toggle LocalSend", "category": "Keybee Keys", "app": "Karabiner", "command": "~/.local/bin/toggle-localsend", "source": "shell"},
         {"keys": "Keybee App + N", "action": "Toggle NearDrop", "category": "Keybee Keys", "app": "Karabiner", "command": "~/.local/bin/toggle-neardrop", "source": "shell"},
-        {"keys": "Mouse Middle Click", "action": "Tap: Escape (New Tab in Helium/Phi) | Hold: Main Kando (Ctrl+Shift+Space)", "category": "Mouse Buttons", "app": "Karabiner", "command": "", "source": "shell"},
+        {"keys": "Mouse Middle Click", "action": "Tap: Escape (New Tab in Helium/Phi) | Hold: Vorssaint Cockpit (F16)", "category": "Mouse Buttons", "app": "Karabiner", "command": "", "source": "shell"},
         {"keys": "Mouse Button 4", "action": "Tap: Back (Ctrl+- in Code) | Hold: AeroSpace Prev Space", "category": "Mouse Buttons", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace workspace prev", "source": "shell"},
         {"keys": "Mouse Button 5", "action": "Tap: Forward (Ctrl+Shift+- in Code) | Hold: AeroSpace Next Space", "category": "Mouse Buttons", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace workspace next", "source": "shell"},
-        {"keys": "Mouse Button 4 + 5", "action": "Spotify Play / Pause", "category": "Mouse Buttons", "app": "Karabiner", "command": "osascript -e 'tell application \"Spotify\" to playpause'", "source": "shell"},
+        {"keys": "Mouse Button 4 + 5", "action": "Media Play / Pause (mpd/Spotify/VLC)", "category": "Mouse Buttons", "app": "Karabiner", "command": "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh toggle", "source": "shell"},
         {"keys": "Hyper + Mouse Middle", "action": "AeroSpace Toggle Fullscreen", "category": "Mouse Buttons", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace fullscreen", "source": "shell"},
         {"keys": "Hyper + Mouse Button 4 / 5", "action": "Move Window to Prev / Next Space", "category": "Mouse Buttons", "app": "Karabiner", "command": "", "source": "shell"},
     ])
@@ -282,9 +344,17 @@ def get_vorssaint_shortcuts():
     profiles = json.loads(raw.decode("utf-8")) if isinstance(raw, bytes) else json.loads(raw)
 
     shortcut_labels = {
-        "control+shift:49": "Ctrl+Shift+Space",
-        "control+option+shift:15": "Hyper+R (Ctrl+Opt+Shift+R)",
+        "control+option+shift+command:106": "Mouse3 Hold / Hyper+Space > Space (Cockpit)",
+        "control+option+shift+command:64": "Hyper+R (System & Media)",
     }
+
+    items.extend([
+        {"keys": "Opt + Space", "action": "Vorssaint Command Bar", "category": "Vorssaint: Global", "app": "Vorssaint", "command": "", "source": "shell"},
+        {"keys": "Cmd + Tab", "action": "Vorssaint App Switcher", "category": "Vorssaint: Global", "app": "Vorssaint", "command": "", "source": "shell"},
+        {"keys": "Hyper + 3 (F13)", "action": "Vorssaint Fullscreen Screenshot", "category": "Vorssaint: Capture", "app": "Vorssaint", "command": "", "source": "shell"},
+        {"keys": "Hyper + 4 (F14)", "action": "Vorssaint Area Screenshot", "category": "Vorssaint: Capture", "app": "Vorssaint", "command": "", "source": "shell"},
+        {"keys": "Hyper + C > H (F15)", "action": "Vorssaint Recent Captures", "category": "Vorssaint: Capture", "app": "Vorssaint", "command": "", "source": "shell"},
+    ])
 
     def walk(children, prefix, profile_name):
         for child in children:
@@ -581,8 +651,8 @@ def build_all(force=True):
     mpv = get_mpv_shortcuts()
     books = get_books_shortcuts()
 
-    all_shortcuts = aero + karabiner + vorssaint + kando + tmux + yazi + ghostty + nvim + helium + spotify + vlc + mpv + books
-    print(f"Loaded {len(aero)} AeroSpace, {len(karabiner)} Karabiner, {len(vorssaint)} Vorssaint, {len(kando)} Kando, {len(tmux)} Tmux, {len(yazi)} Yazi, {len(ghostty)} Ghostty, {len(nvim)} Neovim, {len(helium)} Helium, {len(spotify)} Spotify, {len(vlc)} VLC, {len(mpv)} MPV, {len(books)} Books ({len(all_shortcuts)} total).")
+    all_shortcuts = aero + karabiner + vorssaint + tmux + yazi + ghostty + nvim + helium + spotify + vlc + mpv + books
+    print(f"Loaded {len(aero)} AeroSpace, {len(karabiner)} Karabiner, {len(vorssaint)} Vorssaint, {len(tmux)} Tmux, {len(yazi)} Yazi, {len(ghostty)} Ghostty, {len(nvim)} Neovim, {len(helium)} Helium, {len(spotify)} Spotify, {len(vlc)} VLC, {len(mpv)} MPV, {len(books)} Books ({len(all_shortcuts)} total).")
     try:
         with open(CACHE_PATH, "w", encoding="utf-8") as f:
             json.dump(all_shortcuts, f, indent=2)

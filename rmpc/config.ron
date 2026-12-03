@@ -13,6 +13,7 @@
     volume_step: 5,
     max_fps: 60,
     scrolloff: 2,
+    // Move from the last list item to the first, and vice versa.
     wrap_navigation: true,
     enable_mouse: true,
     scroll_amount: 1,

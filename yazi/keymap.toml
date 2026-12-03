@@ -102,6 +102,8 @@ keymap = [
 	{ on = ["m", "b"], run = 'shell "/Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh prev"', desc = "Previous Track (rmpc)" },
 	{ on = ["m", "r"], run = 'shell "/Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh loop"', desc = "Toggle Repeat (rmpc)" },
 	{ on = ["m", "c"], run = 'shell --block "/opt/homebrew/bin/python3.14 /Users/aaravshah2975/yt_downloader/Songs.Downloader.Youtube.py --redownload-cover --path %0"', desc = "Redownload cover art (pyytdl)" },
+	{ on = ["m", "C"], run = 'shell --block "printf \"Timestamp (e.g. 01:23): \"; read ts && /opt/homebrew/bin/python3.14 /Users/aaravshah2975/yt_downloader/Songs.Downloader.Youtube.py --redownload-cover --timestamp \"$ts\" --path %0"', desc = "Cover from video timestamp (pyytdl)" },
+	{ on = ["m", "e"], run = 'shell --block "/opt/homebrew/bin/python3.14 /Users/aaravshah2975/yt_downloader/Songs.Downloader.Youtube.py --edit-metadata %0"', desc = "Edit metadata (pyytdl)" },
 
 	
 	# Copy

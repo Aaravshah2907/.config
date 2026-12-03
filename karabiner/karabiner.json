@@ -2169,6 +2169,35 @@
                                     }
                                 ],
                                 "from": {
+                                    "key_code": "slash",
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "/Users/aaravshah2975/.config/cheatsheet/show-cheatsheet.sh ; /opt/homebrew/bin/sketchybar --trigger hyper_sublayer_change SUBLAYER=OFF"
+                                    },
+                                    {
+                                        "set_variable": {
+                                            "name": "hyper_sublayer_v",
+                                            "value": 0
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "variable_if",
+                                        "name": "hyper_sublayer_v",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
                                     "key_code": "i",
                                     "modifiers": {
                                         "optional": [

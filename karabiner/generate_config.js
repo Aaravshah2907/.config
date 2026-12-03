@@ -38,7 +38,7 @@ function buildToList(action, persistent, isExitAction = false) {
   const toList = [];
   if (action.shell_command) {
     let cmd = action.shell_command;
-    if (!persistent) {
+    if (!persistent || isExitAction) {
       cmd += ` ; ${SKETCHYBAR_BIN} --trigger hyper_sublayer_change SUBLAYER=OFF`;
     }
     toList.push({ shell_command: cmd });
@@ -222,6 +222,7 @@ const sublayerV = createSublayer("v", "v", "VIM", "Hyper Sublayer V (Sticky Vim 
     { from_modifiers: { mandatory: ["control"], optional: ["any"] }, key_code: "z", modifiers: ["left_command", "left_shift"] },
     { key_code: "vk_none" }
   ],
+  slash: { shell_command: CHEATSHEET_SCRIPT, exit: true },
   i: { exit: true },
   // Swallow unmapped keys in Vim sublayer so stray letters don't type into prompts
   ...Object.fromEntries(

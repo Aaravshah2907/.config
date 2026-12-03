@@ -61,6 +61,22 @@ format_secs() {
   printf "%d:%02d" $((s / 60)) $((s % 60))
 }
 
+render_progress_bar() {
+  local cur="${1:-0}" dur="${2:-0}" width=10
+  if [ "$dur" -le 0 ] 2>/dev/null; then
+    return
+  fi
+  [ "$cur" -gt "$dur" ] && cur="$dur"
+  [ "$cur" -lt 0 ] && cur=0
+  local pos=$((cur * width / dur))
+  [ "$pos" -ge "$width" ] && pos=$((width - 1))
+  local left="" right="" i=0
+  while [ "$i" -lt "$pos" ]; do left="${left}━"; i=$((i + 1)); done
+  i=$((pos + 1))
+  while [ "$i" -lt "$width" ]; do right="${right}─"; i=$((i + 1)); done
+  printf "%s✦%s %s/%s" "$left" "$right" "$(format_secs "$cur")" "$(format_secs "$dur")"
+}
+
 # 0. Yazi radiant-player (only for local mpv/vlc streams; Spotify is handled by multi-source below)
 YAZI_SCRIPT="/Users/aaravshah2975/.config/radiant-player/queue.py"
 MPV_STATUS=$(python3 "$YAZI_SCRIPT" status_json 2>/dev/null)
@@ -132,8 +148,9 @@ if command -v rmpc >/dev/null 2>&1; then
 
       ELAPSED=$(echo "$MPD_STATUS" | jq -r '.elapsed.secs // 0')
       DURATION=$(echo "$MPD_STATUS" | jq -r '.duration.secs // 0')
-      MPD_INFO="$(format_secs "$ELAPSED") / $(format_secs "$DURATION")"
-      [ -n "$MPD_ALBUM" ] && MPD_INFO="$MPD_ALBUM • $MPD_INFO"
+      MPD_BAR=$(render_progress_bar "$ELAPSED" "$DURATION")
+      MPD_INFO="${MPD_BAR:-$(format_secs "$ELAPSED") / $(format_secs "$DURATION")}"
+      [ -n "$MPD_ALBUM" ] && [ -z "$MPD_BAR" ] && MPD_INFO="$MPD_ALBUM • $MPD_INFO"
 
       [ "$(echo "$MPD_STATUS" | jq -r '.repeat // false')" = "true" ] && MPD_LICON="󰑖 "
       [ "$(echo "$MPD_STATUS" | jq -r '.random // false')" = "true" ] && MPD_LICON="${MPD_LICON}󰒟 "
@@ -148,6 +165,12 @@ if pgrep -x "Spotify" >/dev/null 2>&1; then
     SPOT_STATE="$S_STATE"
     S_TRACK=$(osascript -e 'tell application "Spotify" to get name of current track' 2>/dev/null)
     S_ARTIST=$(osascript -e 'tell application "Spotify" to get artist of current track' 2>/dev/null)
+    S_POS=$(osascript -e 'tell application "Spotify" to get player position as integer' 2>/dev/null)
+    S_DUR_MS=$(osascript -e 'tell application "Spotify" to get duration of current track' 2>/dev/null)
+    SPOT_INFO="Spotify"
+    if [[ "$S_POS" =~ ^[0-9]+$ ]] && [[ "$S_DUR_MS" =~ ^[0-9]+$ ]] && [ "$S_DUR_MS" -gt 0 ]; then
+      SPOT_INFO=$(render_progress_bar "$S_POS" "$((S_DUR_MS / 1000))")
+    fi
     SPOT_LABEL="${S_TRACK:-Spotify}"
     [ -n "$S_ARTIST" ] && SPOT_LABEL="$SPOT_LABEL — $S_ARTIST"
   fi
@@ -163,7 +186,7 @@ if pgrep -x "VLC" >/dev/null 2>&1; then
     V_ELAPSED=$(osascript -e 'tell application "VLC" to get current time' 2>/dev/null)
     V_DUR=$(osascript -e 'tell application "VLC" to get duration of current item' 2>/dev/null)
     if [[ "$V_ELAPSED" =~ ^[0-9]+$ ]] && [[ "$V_DUR" =~ ^[0-9]+$ ]] && [ "$V_DUR" -gt 0 ]; then
-      VLC_INFO="Audiobook • $(format_secs "$V_ELAPSED") / $(format_secs "$V_DUR")"
+      VLC_INFO=$(render_progress_bar "$V_ELAPSED" "$V_DUR")
     else
       VLC_INFO="VLC Audiobook"
     fi
@@ -220,7 +243,7 @@ case "$ACTIVE" in
     ;;
   spotify)
     ICON=""; ICON_COLOR="$SPREN_CULTIVATION"; BORDER_COLOR="$SPREN_CULTIVATION_T"
-    LABEL="$SPOT_LABEL"; INFO_TEXT="Spotify"
+    LABEL="$SPOT_LABEL"; INFO_TEXT="${SPOT_INFO:-Spotify}"
     HEADER_ICON=""; HEADER_LABEL="SPOTIFY"; HEADER_COLOR="$SPREN_CULTIVATION"
     ;;
   vlc)

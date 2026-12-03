@@ -23,21 +23,30 @@ esac
 sketchybar --set volume_icon icon="$ICON" icon.color="$COLOR"
 sketchybar --animate sin 10 --set volume slider.percentage="$VOLUME"
 
-# Briefly show slider + icon as a volume HUD on volume_change, debouncing rapid key presses
+# Briefly open chevron drawer (collapsing music/spaces) + show volume slider on volume_change, debouncing rapid key presses
 if [ "$SENDER" = "volume_change" ]; then
   STAMP_FILE="/tmp/sketchybar_volume_hud_stamp"
+  AUTO_DRAWER_FLAG="/tmp/sketchybar_volume_drawer_auto"
+  DRAWER_SCRIPT="/Users/aaravshah2975/.config/sketchybar/plugins/drawer.sh"
   STAMP="$$.$(date +%s)"
   echo "$STAMP" > "$STAMP_FILE"
+
+  if [ ! -f /tmp/sketchybar_drawer_open ]; then
+    touch "$AUTO_DRAWER_FLAG"
+    "$DRAWER_SCRIPT"
+  fi
+
   sketchybar --set volume_icon drawing=on \
              --animate tanh 10 --set volume slider.width=100
   (
     sleep 1.5
     if [ "$(cat "$STAMP_FILE" 2>/dev/null)" = "$STAMP" ]; then
-      if [ ! -f /tmp/sketchybar_drawer_open ]; then
-        sketchybar --animate tanh 15 --set volume slider.width=0 \
-                   --set volume_icon drawing=off
-      else
-        sketchybar --animate tanh 15 --set volume slider.width=0
+      sketchybar --animate tanh 15 --set volume slider.width=0
+      if [ -f "$AUTO_DRAWER_FLAG" ]; then
+        rm -f "$AUTO_DRAWER_FLAG"
+        if [ -f /tmp/sketchybar_drawer_open ]; then
+          "$DRAWER_SCRIPT"
+        fi
       fi
     fi
   ) >/dev/null 2>&1 &

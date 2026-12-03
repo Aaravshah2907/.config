@@ -3,7 +3,7 @@
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 
 export CHEATSHEET_FRONT_APP="$(
-  /opt/homebrew/bin/aerospace list-windows --focused --format '%{app-name}' 2>/dev/null
+  /opt/homebrew/bin/aerospace list-windows --focused --format '%{app-name}' </dev/null 2>/dev/null
 )"
 
 # Find python binary with webview module available
@@ -15,4 +15,4 @@ else
     PYTHON_BIN="python3"
 fi
 
-$PYTHON_BIN /Users/aaravshah2975/.config/cheatsheet/show_window.py
+nohup "$PYTHON_BIN" /Users/aaravshah2975/.config/cheatsheet/show_window.py </dev/null >/tmp/cheatsheet.log 2>&1 &

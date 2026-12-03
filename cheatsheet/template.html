@@ -5,17 +5,18 @@
     <title>⌨️ Shortcut Hub</title>
     <style>
         :root {
-            --bg-color: #0b0b0e;
-            --sidebar-bg: rgba(20, 20, 25, 0.6);
-            --content-bg: rgba(15, 15, 20, 0.4);
-            --card-bg: rgba(28, 28, 35, 0.45);
-            --card-border: rgba(255, 255, 255, 0.06);
-            --card-hover-border: rgba(122, 183, 255, 0.3);
-            --text-main: #f3f3f7;
-            --text-muted: #9898a6;
-            --accent-color: #5da0ff;
-            --accent-gradient: linear-gradient(135deg, #5da0ff 0%, #a272ff 100%);
-            --sidebar-width: 250px;
+            --bg-color: #060d18;
+            --sidebar-bg: rgba(10, 22, 40, 0.78);
+            --content-bg: rgba(8, 17, 32, 0.55);
+            --card-bg: rgba(13, 27, 48, 0.62);
+            --card-border: rgba(0, 191, 255, 0.12);
+            --card-hover-border: rgba(0, 191, 255, 0.35);
+            --text-main: #eef4ff;
+            --text-muted: #8aa0c2;
+            --accent-color: #00bfff;
+            --accent-gold: #ffd700;
+            --accent-gradient: linear-gradient(135deg, #00bfff 0%, #7c8cff 100%);
+            --sidebar-width: 244px;
         }
 
         * {
@@ -27,8 +28,8 @@
         body {
             background-color: var(--bg-color);
             background-image: 
-                radial-gradient(circle at 10% 20%, rgba(93, 160, 255, 0.05) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(162, 114, 255, 0.05) 0%, transparent 40%);
+                radial-gradient(circle at 12% 18%, rgba(0, 191, 255, 0.09) 0%, transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(255, 215, 0, 0.05) 0%, transparent 40%);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             color: var(--text-main);
             height: 100vh;
@@ -286,37 +287,39 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 10px;
-            margin: 4px -6px;
+            gap: 12px;
+            padding: 9px 10px;
+            margin: 3px -6px;
             border-radius: 10px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background 0.18s ease, border-color 0.18s ease;
+            border: 1px solid transparent;
             position: relative;
         }
 
         .shortcut-item:hover {
-            background: rgba(255, 255, 255, 0.04);
+            background: rgba(0, 191, 255, 0.07);
+            border-color: rgba(0, 191, 255, 0.18);
         }
 
         .shortcut-item.selected {
-            background: rgba(93, 160, 255, 0.08);
-            outline: 1px solid rgba(93, 160, 255, 0.2);
+            background: rgba(0, 191, 255, 0.12);
+            border-color: rgba(0, 191, 255, 0.35);
         }
 
         .shortcut-info {
             display: flex;
             flex-direction: column;
             gap: 2px;
-            max-width: 65%;
+            flex: 1;
+            min-width: 0;
         }
 
         .shortcut-action {
             font-size: 13px;
             font-weight: 500;
             color: var(--text-main);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            line-height: 1.35;
         }
 
         .shortcut-category {
@@ -331,16 +334,18 @@
         }
 
         .shortcut-key-cap {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
-            padding: 4px 8px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(0, 191, 255, 0.22);
+            box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.25);
+            padding: 3px 8px;
             border-radius: 6px;
+            font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
             font-size: 11px;
             font-weight: 600;
-            color: #7ab7ff;
+            color: #7ee0ff;
             min-width: 24px;
             text-align: center;
+            white-space: nowrap;
         }
 
         .shortcut-key-cap.fn-key {
@@ -376,27 +381,9 @@
             color: #5dc0ff;
         }
 
-        /* Hover action trigger */
+        /* Hover action trigger (subtle pill, keeps keycaps readable) */
         .execute-trigger {
-            opacity: 0;
-            position: absolute;
-            right: 12px;
-            background: var(--accent-gradient);
-            color: white;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 11px;
-            font-weight: 600;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 10px rgba(93, 160, 255, 0.3);
-        }
-
-        .shortcut-item:hover .execute-trigger {
-            opacity: 1;
-        }
-
-        .shortcut-item:hover .shortcut-keys {
-            opacity: 0.1;
+            display: none;
         }
 
         /* Scrollbar styling */

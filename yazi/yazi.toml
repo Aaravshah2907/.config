@@ -32,10 +32,9 @@ edit = [
     { run = 'code -w %s', desc = "code (block)", for = "windows", block = true },
 ]
 play = [
-    { run = '/opt/homebrew/bin/python3 /Users/aaravshah2975/.config/radiant-player/queue.py replace %s', desc = "Play / Enqueue", for = "macos", orphan = true },
-    { run = '/opt/homebrew/bin/python3 /Users/aaravshah2975/.config/radiant-player/queue.py play %s', desc = "Add to Queue", for = "macos", orphan = true },
-    { run = '/opt/homebrew/bin/python3 /Users/aaravshah2975/.config/radiant-player/queue.py force_replace %s', desc = "Force Replace Queue", for = "macos", orphan = true },
-    { run = '/Users/aaravshah2975/.config/radiant-player/fzf-interface.sh', desc = "Edit Queue", for = "macos", block = true },
+    { run = '/bin/bash /Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh replace %s', desc = "Play in rmpc (Replace Queue)", for = "macos", orphan = true },
+    { run = '/bin/bash /Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh play %s', desc = "Add to rmpc Queue", for = "macos", orphan = true },
+    { run = 'open -na Ghostty --args -e /opt/homebrew/bin/rmpc', desc = "Open rmpc", for = "macos", orphan = true },
     { run = 'xdg-open %s1', desc = "Play", for = "linux", orphan = true },
     { run = 'start "" %s1', desc = "Play", for = "windows", orphan = true },
     { run = 'termux-open %s1', desc = "Play", for = "android" },
@@ -70,7 +69,7 @@ vlc = [
     { run = '/bin/bash /Users/aaravshah2975/.config/yazi/scripts/vlc_playlist.sh %s', desc = "Open in VLC Playlist", for = "macos", orphan = true },
 ]
 playlist = [
-    { run = '/opt/homebrew/bin/python3 /Users/aaravshah2975/.config/radiant-player/queue.py load %s', desc = "Load Playlist", for = "macos", orphan = true },
+    { run = '/bin/bash /Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh load %s', desc = "Load Playlist in rmpc", for = "macos", orphan = true },
 ]
 spotify_add = [
     { run = '/bin/zsh -lc "uri=$(awk \"NF{print; exit}\" \"%s1\"); /opt/homebrew/bin/python3 /Users/aaravshah2975/.config/radiant-player/queue.py add_spotify \"$uri\""', desc = "Add Spotify URI to queue", for = "macos", orphan = true },

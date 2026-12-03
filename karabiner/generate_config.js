@@ -218,8 +218,15 @@ const sublayerV = createSublayer("v", "v", "VIM", "Hyper Sublayer V (Sticky Vim 
   y: { key_code: "c", modifiers: ["left_command"] },
   p: { key_code: "v", modifiers: ["left_command"] },
   u: { key_code: "z", modifiers: ["left_command"] },
-  r: { from_modifiers: { mandatory: ["control"], optional: ["any"] }, key_code: "z", modifiers: ["left_command", "left_shift"] },
-  i: { exit: true }
+  r: [
+    { from_modifiers: { mandatory: ["control"], optional: ["any"] }, key_code: "z", modifiers: ["left_command", "left_shift"] },
+    { key_code: "vk_none" }
+  ],
+  i: { exit: true },
+  // Swallow unmapped keys in Vim sublayer so stray letters don't type into prompts
+  ...Object.fromEntries(
+    "acfmnoqstvz12356789".split("").map(k => [k, { key_code: "vk_none" }])
+  )
 }, true);
 
 // 4. Persistent Sublayer T: Tabs & Browser Navigation

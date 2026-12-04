@@ -937,29 +937,7 @@
   },
   {
     "keys": "Hyper + C > 3",
-<<<<<<< Updated upstream
-    "action": "Vorssaint Fullscreen Screenshot (F13)",
-||||||| Stash base
-    "action": "Send ⌃⌥⌘S",
-    "category": "Hyper Sublayer C",
-    "app": "Karabiner",
-    "command": "",
-    "source": "shell"
-  },
-  {
-    "keys": "Hyper + C > W",
-    "action": "Send ⌃⌥⌘W",
-=======
-    "action": "Send \u2303\u2325\u2318S",
-    "category": "Hyper Sublayer C",
-    "app": "Karabiner",
-    "command": "",
-    "source": "shell"
-  },
-  {
-    "keys": "Hyper + C > W",
-    "action": "Send \u2303\u2325\u2318W",
->>>>>>> Stashed changes
+    "action": "Vorssaint Fullscreen Screenshot",
     "category": "Hyper Sublayer C",
     "app": "Karabiner",
     "command": "",
@@ -967,13 +945,7 @@
   },
   {
     "keys": "Hyper + C > 4",
-<<<<<<< Updated upstream
-    "action": "Vorssaint Area Screenshot (F14)",
-||||||| Stash base
-    "action": "Send ⌃⌥⌘A",
-=======
-    "action": "Send \u2303\u2325\u2318A",
->>>>>>> Stashed changes
+    "action": "Vorssaint Area Screenshot",
     "category": "Hyper Sublayer C",
     "app": "Karabiner",
     "command": "",
@@ -981,45 +953,7 @@
   },
   {
     "keys": "Hyper + C > H",
-<<<<<<< Updated upstream
-    "action": "Vorssaint Recent Captures (F15)",
-||||||| Stash base
-    "action": "Send ⌃⌥⌘D",
-=======
-    "action": "Send \u2303\u2325\u2318D",
->>>>>>> Stashed changes
-    "category": "Hyper Sublayer C",
-    "app": "Karabiner",
-    "command": "",
-    "source": "shell"
-  },
-  {
-<<<<<<< Updated upstream
-    "keys": "Hyper + C > R",
-    "action": "macOS Screen Record (Cmd+Shift+5)",
-||||||| Stash base
-    "keys": "Hyper + C > 5",
-    "action": "Send ⌃⌥⌘5",
-    "category": "Hyper Sublayer C",
-    "app": "Karabiner",
-    "command": "",
-    "source": "shell"
-  },
-  {
-    "keys": "Hyper + C > C",
-    "action": "Send ⌃⌥⌘C",
-=======
-    "keys": "Hyper + C > 5",
-    "action": "Send \u2303\u2325\u23185",
-    "category": "Hyper Sublayer C",
-    "app": "Karabiner",
-    "command": "",
-    "source": "shell"
-  },
-  {
-    "keys": "Hyper + C > C",
-    "action": "Send \u2303\u2325\u2318C",
->>>>>>> Stashed changes
+    "action": "Vorssaint Recent Captures",
     "category": "Hyper Sublayer C",
     "app": "Karabiner",
     "command": "",
@@ -3259,42 +3193,34 @@
   },
   {
     "keys": "m q",
-    "action": "Enter the Highstorm Dashboard",
+    "action": "Open rmpc Player",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "shell --block \"/Users/aaravshah2975/.config/radiant-player/dashboard.sh\"",
+    "command": "shell --block \"/opt/homebrew/bin/rmpc\"",
     "source": "app"
   },
   {
     "keys": "m a a",
-    "action": "Add selected track(s) to queue",
+    "action": "Add selected track(s) to rmpc queue",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "shell \"/opt/homebrew/bin/python3 /Users/aaravshah2975/.config/radiant-player/queue.py play %s\"",
+    "command": "shell \"/Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh play %s\"",
     "source": "app"
   },
   {
     "keys": "m +",
-    "action": "Add to Queue",
+    "action": "Add to rmpc Queue",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "shell \"/opt/homebrew/bin/python3 /Users/aaravshah2975/.config/radiant-player/queue.py play %s\"",
-    "source": "app"
-  },
-  {
-    "keys": "m a s",
-    "action": "Add Spotify URI to queue",
-    "category": "Yazi File Manager",
-    "app": "yazi",
-    "command": "shell --block \"/Users/aaravshah2975/.config/radiant-player/add_spotify_prompt.sh\"",
+    "command": "shell \"/Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh play %s\"",
     "source": "app"
   },
   {
     "keys": "m R",
-    "action": "Force Replace Queue",
+    "action": "Play in rmpc (Replace Queue)",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "shell \"/opt/homebrew/bin/python3 /Users/aaravshah2975/.config/radiant-player/queue.py force_replace %s\"",
+    "command": "shell \"/Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh replace %s\"",
     "source": "app"
   },
   {
@@ -3307,34 +3233,66 @@
   },
   {
     "keys": "m p",
-    "action": "Infuse/Extinguish Stormlight",
+    "action": "Play/Pause rmpc",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "shell \"/Users/aaravshah2975/.config/radiant-player/control.sh toggle\"",
+    "command": "shell \"/Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh toggle\"",
     "source": "app"
   },
   {
     "keys": "m n",
-    "action": "Lash Forward",
+    "action": "Next Track (rmpc)",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "shell \"/Users/aaravshah2975/.config/radiant-player/control.sh next\"",
+    "command": "shell \"/Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh next\"",
     "source": "app"
   },
   {
     "keys": "m b",
-    "action": "Lash Backward",
+    "action": "Previous Track (rmpc)",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "shell \"/Users/aaravshah2975/.config/radiant-player/control.sh prev\"",
+    "command": "shell \"/Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh prev\"",
     "source": "app"
   },
   {
     "keys": "m r",
-    "action": "Swear New Loop Oath",
+    "action": "Toggle Repeat (rmpc)",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "shell \"/Users/aaravshah2975/.config/radiant-player/queue.py loop\"",
+    "command": "shell \"/Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh loop\"",
+    "source": "app"
+  },
+  {
+    "keys": "m c",
+    "action": "Redownload cover art (pyytdl)",
+    "category": "Yazi File Manager",
+    "app": "yazi",
+    "command": "shell --block \"/opt/homebrew/bin/python3.14 /Users/aaravshah2975/yt_downloader/Songs.Downloader.Youtube.py --redownload-cover --path %0\"",
+    "source": "app"
+  },
+  {
+    "keys": "m C",
+    "action": "Cover from video timestamp (pyytdl)",
+    "category": "Yazi File Manager",
+    "app": "yazi",
+    "command": "shell --block \"printf \\\"Timestamp (e.g. 01:23): \\\"; read ts && /opt/homebrew/bin/python3.14 /Users/aaravshah2975/yt_downloader/Songs.Downloader.Youtube.py --redownload-cover --timestamp \\\"$ts\\\" --path %0\"",
+    "source": "app"
+  },
+  {
+    "keys": "m e",
+    "action": "Edit metadata (pyytdl)",
+    "category": "Yazi File Manager",
+    "app": "yazi",
+    "command": "shell --block \"/opt/homebrew/bin/python3.14 /Users/aaravshah2975/yt_downloader/Songs.Downloader.Youtube.py --edit-metadata %0\"",
+    "source": "app"
+  },
+  {
+    "keys": "m u",
+    "action": "Update MPD & playlists",
+    "category": "Yazi File Manager",
+    "app": "yazi",
+    "command": "shell \"rmpc update && /opt/homebrew/bin/python3.14 /Users/aaravshah2975/yt_downloader/generate_playlists.py\"",
     "source": "app"
   },
   {

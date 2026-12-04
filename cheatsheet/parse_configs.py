@@ -148,27 +148,6 @@ def get_karabiner_shortcuts():
         "source": "shell"
     })
 
-    # Sublayer descriptions are still curated, but the trigger keys and outputs
-    # are read from Karabiner itself. Capture has been intentionally left out of
-    # the static table because its mappings change more often.
-    def describe_output(manip):
-        mods = []
-        mod_labels = {
-            "control": "⌃", "left_control": "⌃", "right_control": "⌃",
-            "option": "⌥", "left_option": "⌥", "right_option": "⌥",
-            "shift": "⇧", "left_shift": "⇧", "right_shift": "⇧",
-            "command": "⌘", "left_command": "⌘", "right_command": "⌘",
-        }
-        for item in manip.get("to", []):
-            if "key_code" in item:
-                mods = [mod_labels[x] for x in item.get("modifiers", []) if x in mod_labels]
-                key = item["key_code"]
-                key = {"spacebar": "Space", "period": ".", "comma": ","}.get(key, key.upper() if len(key) == 1 else key.upper())
-                return "".join(mods) + key
-            if "shell_command" in item:
-                return "Runs a shell command"
-        return "No key output"
-
     # Sublayers definitions with descriptions
     sublayer_defs = {
         "Hyper Sublayer V (Sticky Vim Motions)": {
@@ -228,6 +207,12 @@ def get_karabiner_shortcuts():
             "2": ("Switch Active Player: Spotify", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh switch spotify"),
             "3": ("Switch Active Player: VLC", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh switch vlc"),
         },
+        "Hyper Sublayer C (Capture)": {
+            "3": ("Vorssaint Fullscreen Screenshot (F13)", ""),
+            "4": ("Vorssaint Area Screenshot (F14)", ""),
+            "h": ("Vorssaint Recent Captures (F15)", ""),
+            "r": ("macOS Screen Record (Cmd+Shift+5)", ""),
+        },
     }
 
     for rule in rules:
@@ -252,26 +237,6 @@ def get_karabiner_shortcuts():
                             "source": "shell"
                         })
 
-        # Capture mappings are dynamic: show the actual output configured in
-        # karabiner.json, rather than stale F-key labels copied into Python.
-        if "Hyper Sublayer C (Capture)" in desc:
-            for manip in rule.get("manipulators", []):
-                conditions = manip.get("conditions", [])
-                if not any(c.get("type") == "variable_if" and c.get("name") == "hyper_sublayer_c" and c.get("value") == 1 for c in conditions):
-                    continue  # excludes the C leader, which enters this sublayer
-                key = manip.get("from", {}).get("key_code")
-                if not key:
-                    continue
-                display_key = {"spacebar": "Space", "hyphen": "-", "equal_sign": "="}.get(key, key.upper())
-                items.append({
-                    "keys": f"Hyper + C > {display_key}",
-                    "action": f"Send {describe_output(manip)}",
-                    "category": "Hyper Sublayer C",
-                    "app": "Karabiner",
-                    "command": "",
-                    "source": "shell",
-                })
-
     # App-Aware Sublayer (Hyper + Space)
     items.extend([
         {"keys": "Hyper + Space > S / V / N / K", "action": "Terminal: Split Right / Down / New Tab / Clear", "category": "Hyper Sublayer Space (App)", "app": "Ghostty", "command": "", "source": "shell"},
@@ -290,6 +255,7 @@ def get_karabiner_shortcuts():
         {"keys": "Hyper + I / .", "action": "Delete Word Backward / Forward", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
         {"keys": "Hyper + ← / →", "action": "AeroSpace Workspace Prev / Next", "category": "Hyper: Direct", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace workspace prev", "source": "shell"},
         {"keys": "Hyper + Q", "action": "AeroSpace Close Window", "category": "Hyper: Direct", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace close", "source": "shell"},
+        {"keys": "Hyper + 3 / 4", "action": "Vorssaint Fullscreen / Area Screenshot (F13 / F14)", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
         {"keys": "Hyper + R", "action": "Open Vorssaint System & Media Wheel (F17)", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
         {"keys": "Hyper + ? (or /)", "action": "Open Shortcut Hub (This Dashboard)", "category": "Hyper: Direct", "app": "Karabiner", "command": "/Users/aaravshah2975/.config/cheatsheet/show-cheatsheet.sh", "source": "shell"},
         {"keys": "Hyper + NumLock", "action": "Keybee Cockpit", "category": "Hyper: Direct", "app": "Karabiner", "command": "~/.local/bin/keybee-status", "source": "shell"},
@@ -385,6 +351,9 @@ def get_vorssaint_shortcuts():
     items.extend([
         {"keys": "Opt + Space", "action": "Vorssaint Command Bar", "category": "Vorssaint: Global", "app": "Vorssaint", "command": "", "source": "shell"},
         {"keys": "Cmd + Tab", "action": "Vorssaint App Switcher", "category": "Vorssaint: Global", "app": "Vorssaint", "command": "", "source": "shell"},
+        {"keys": "Hyper + 3 (F13)", "action": "Vorssaint Fullscreen Screenshot", "category": "Vorssaint: Capture", "app": "Vorssaint", "command": "", "source": "shell"},
+        {"keys": "Hyper + 4 (F14)", "action": "Vorssaint Area Screenshot", "category": "Vorssaint: Capture", "app": "Vorssaint", "command": "", "source": "shell"},
+        {"keys": "Hyper + C > H (F15)", "action": "Vorssaint Recent Captures", "category": "Vorssaint: Capture", "app": "Vorssaint", "command": "", "source": "shell"},
     ])
 
     def walk(children, prefix, profile_name):

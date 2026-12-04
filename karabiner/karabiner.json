@@ -3421,14 +3421,14 @@
                   }
                 ],
                 "from": {
-                  "key_code": "r",
+                  "key_code": "c",
                   "modifiers": {
                     "optional": ["any"]
                   }
                 },
                 "to": [
                   {
-                    "key_code": "5",
+                    "key_code": "c",
                     "modifiers": ["left_control", "left_option", "left_command"]
                   },
                   {

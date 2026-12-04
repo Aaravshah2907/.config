@@ -937,7 +937,29 @@
   },
   {
     "keys": "Hyper + C > 3",
+<<<<<<< Updated upstream
     "action": "Vorssaint Fullscreen Screenshot (F13)",
+||||||| Stash base
+    "action": "Send ⌃⌥⌘S",
+    "category": "Hyper Sublayer C",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + C > W",
+    "action": "Send ⌃⌥⌘W",
+=======
+    "action": "Send \u2303\u2325\u2318S",
+    "category": "Hyper Sublayer C",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + C > W",
+    "action": "Send \u2303\u2325\u2318W",
+>>>>>>> Stashed changes
     "category": "Hyper Sublayer C",
     "app": "Karabiner",
     "command": "",
@@ -945,7 +967,13 @@
   },
   {
     "keys": "Hyper + C > 4",
+<<<<<<< Updated upstream
     "action": "Vorssaint Area Screenshot (F14)",
+||||||| Stash base
+    "action": "Send ⌃⌥⌘A",
+=======
+    "action": "Send \u2303\u2325\u2318A",
+>>>>>>> Stashed changes
     "category": "Hyper Sublayer C",
     "app": "Karabiner",
     "command": "",
@@ -953,15 +981,45 @@
   },
   {
     "keys": "Hyper + C > H",
+<<<<<<< Updated upstream
     "action": "Vorssaint Recent Captures (F15)",
+||||||| Stash base
+    "action": "Send ⌃⌥⌘D",
+=======
+    "action": "Send \u2303\u2325\u2318D",
+>>>>>>> Stashed changes
     "category": "Hyper Sublayer C",
     "app": "Karabiner",
     "command": "",
     "source": "shell"
   },
   {
+<<<<<<< Updated upstream
     "keys": "Hyper + C > R",
     "action": "macOS Screen Record (Cmd+Shift+5)",
+||||||| Stash base
+    "keys": "Hyper + C > 5",
+    "action": "Send ⌃⌥⌘5",
+    "category": "Hyper Sublayer C",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + C > C",
+    "action": "Send ⌃⌥⌘C",
+=======
+    "keys": "Hyper + C > 5",
+    "action": "Send \u2303\u2325\u23185",
+    "category": "Hyper Sublayer C",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + C > C",
+    "action": "Send \u2303\u2325\u2318C",
+>>>>>>> Stashed changes
     "category": "Hyper Sublayer C",
     "app": "Karabiner",
     "command": "",

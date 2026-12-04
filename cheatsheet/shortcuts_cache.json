@@ -1,6 +1,6 @@
 [
   {
-    "keys": "\u2325 \u21b5",
+    "keys": "⌥ ↵",
     "action": "Launch Ghostty (New Window)",
     "category": "Apps & Launchers",
     "app": "AeroSpace",
@@ -8,7 +8,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 Q",
+    "keys": "⌥ Q",
     "action": "Close Window",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -16,7 +16,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 /",
+    "keys": "⌥ /",
     "action": "Toggle Split (Horizontal / Vertical)",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -24,7 +24,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 ,",
+    "keys": "⌥ ,",
     "action": "Toggle Accordion Layout",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -32,7 +32,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 .",
+    "keys": "⌥ .",
     "action": "Toggle Tiles / Accordion",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -40,7 +40,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2303 \u2325 B",
+    "keys": "⌃ ⌥ B",
     "action": "Explicit Horizontal Split",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -48,7 +48,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2303 \u2325 V",
+    "keys": "⌃ ⌥ V",
     "action": "Explicit Vertical Split",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -56,7 +56,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 H",
+    "keys": "⌥ H",
     "action": "Focus Window Left",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -64,7 +64,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 J",
+    "keys": "⌥ J",
     "action": "Focus Window Down",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -72,7 +72,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 K",
+    "keys": "⌥ K",
     "action": "Focus Window Up",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -80,7 +80,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 L",
+    "keys": "⌥ L",
     "action": "Focus Window Right",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -88,7 +88,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e7 H",
+    "keys": "⌥ ⇧ H",
     "action": "Move Window Left",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -96,7 +96,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e7 J",
+    "keys": "⌥ ⇧ J",
     "action": "Move Window Down",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -104,7 +104,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e7 K",
+    "keys": "⌥ ⇧ K",
     "action": "Move Window Up",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -112,7 +112,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e7 L",
+    "keys": "⌥ ⇧ L",
     "action": "Move Window Right",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -120,7 +120,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 -",
+    "keys": "⌥ -",
     "action": "resize smart -10",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -128,7 +128,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 =",
+    "keys": "⌥ =",
     "action": "resize smart +10",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -136,7 +136,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2303 \u2325 H",
+    "keys": "⌃ ⌥ H",
     "action": "Join Window Left (Warp)",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -144,7 +144,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2303 \u2325 J",
+    "keys": "⌃ ⌥ J",
     "action": "Join Window Down (Warp)",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -152,7 +152,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2303 \u2325 K",
+    "keys": "⌃ ⌥ K",
     "action": "Join Window Up (Warp)",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -160,7 +160,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2303 \u2325 L",
+    "keys": "⌃ ⌥ L",
     "action": "Join Window Right (Warp)",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -168,7 +168,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e5",
+    "keys": "⌥ ⇥",
     "action": "Workspace Back and Forth",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -176,7 +176,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e7 \u21e5",
+    "keys": "⌥ ⇧ ⇥",
     "action": "Move Workspace to Next Monitor",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -184,7 +184,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2303 \u2325 P",
+    "keys": "⌃ ⌥ P",
     "action": "Move Window to Workspace prev",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -192,7 +192,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2303 \u2325 N",
+    "keys": "⌃ ⌥ N",
     "action": "Move Window to Workspace next",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -200,7 +200,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2303 \u2325 S",
+    "keys": "⌃ ⌥ S",
     "action": "move-node-to-monitor left",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -208,7 +208,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2303 \u2325 G",
+    "keys": "⌃ ⌥ G",
     "action": "move-node-to-monitor right",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -216,7 +216,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2303 \u2325 F",
+    "keys": "⌃ ⌥ F",
     "action": "Toggle Fullscreen",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -224,7 +224,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2303 \u2325 T",
+    "keys": "⌃ ⌥ T",
     "action": "Toggle Floating / Tiling",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -232,7 +232,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2303 \u2325 E",
+    "keys": "⌃ ⌥ E",
     "action": "Balance Window Sizes",
     "category": "AeroSpace: Windows",
     "app": "AeroSpace",
@@ -240,7 +240,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 T",
+    "keys": "⌥ T",
     "action": "Switch to Workspace T",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -248,7 +248,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 C",
+    "keys": "⌥ C",
     "action": "Switch to Workspace C",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -256,7 +256,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 B",
+    "keys": "⌥ B",
     "action": "Switch to Workspace B",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -264,7 +264,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 M",
+    "keys": "⌥ M",
     "action": "Switch to Workspace M",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -272,7 +272,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 S",
+    "keys": "⌥ S",
     "action": "Switch to Workspace S",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -280,7 +280,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 V",
+    "keys": "⌥ V",
     "action": "Switch to Workspace V",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -288,7 +288,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 E",
+    "keys": "⌥ E",
     "action": "Switch to Workspace E",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -296,7 +296,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 A",
+    "keys": "⌥ A",
     "action": "Switch to Workspace A",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -304,7 +304,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 P",
+    "keys": "⌥ P",
     "action": "Switch to Workspace P",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -312,7 +312,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e7 T",
+    "keys": "⌥ ⇧ T",
     "action": "Move Window to Workspace T",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -320,7 +320,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e7 C",
+    "keys": "⌥ ⇧ C",
     "action": "Move Window to Workspace C",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -328,7 +328,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e7 B",
+    "keys": "⌥ ⇧ B",
     "action": "Move Window to Workspace B",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -336,7 +336,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e7 M",
+    "keys": "⌥ ⇧ M",
     "action": "Move Window to Workspace M",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -344,7 +344,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e7 S",
+    "keys": "⌥ ⇧ S",
     "action": "Move Window to Workspace S",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -352,7 +352,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e7 V",
+    "keys": "⌥ ⇧ V",
     "action": "Move Window to Workspace V",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -360,7 +360,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e7 E",
+    "keys": "⌥ ⇧ E",
     "action": "Move Window to Workspace E",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -368,7 +368,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e7 A",
+    "keys": "⌥ ⇧ A",
     "action": "Move Window to Workspace A",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -376,7 +376,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e7 P",
+    "keys": "⌥ ⇧ P",
     "action": "Move Window to Workspace P",
     "category": "AeroSpace: Workspaces",
     "app": "AeroSpace",
@@ -384,7 +384,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 R",
+    "keys": "⌥ R",
     "action": "Enter Resize Mode",
     "category": "AeroSpace: Modes",
     "app": "AeroSpace",
@@ -392,7 +392,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e7 ;",
+    "keys": "⌥ ⇧ ;",
     "action": "Enter Service Mode",
     "category": "AeroSpace: Modes",
     "app": "AeroSpace",
@@ -456,7 +456,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u238b",
+    "keys": "⎋",
     "action": "[Resize] Exit to Main Mode",
     "category": "AeroSpace: Modes",
     "app": "AeroSpace",
@@ -464,7 +464,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u21b5",
+    "keys": "↵",
     "action": "[Resize] Exit to Main Mode",
     "category": "AeroSpace: Modes",
     "app": "AeroSpace",
@@ -472,7 +472,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u238b",
+    "keys": "⎋",
     "action": "[Service] Reload AeroSpace Config",
     "category": "AeroSpace: Modes",
     "app": "AeroSpace",
@@ -496,7 +496,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u232b",
+    "keys": "⌫",
     "action": "[Service] Close All Other Windows",
     "category": "AeroSpace: Modes",
     "app": "AeroSpace",
@@ -504,7 +504,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e7 H",
+    "keys": "⌥ ⇧ H",
     "action": "[Service] Join Window Left (Warp)",
     "category": "AeroSpace: Modes",
     "app": "AeroSpace",
@@ -512,7 +512,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e7 J",
+    "keys": "⌥ ⇧ J",
     "action": "[Service] Join Window Down (Warp)",
     "category": "AeroSpace: Modes",
     "app": "AeroSpace",
@@ -520,7 +520,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e7 K",
+    "keys": "⌥ ⇧ K",
     "action": "[Service] Join Window Up (Warp)",
     "category": "AeroSpace: Modes",
     "app": "AeroSpace",
@@ -528,7 +528,7 @@
     "source": "shell"
   },
   {
-    "keys": "\u2325 \u21e7 L",
+    "keys": "⌥ ⇧ L",
     "action": "[Service] Join Window Right (Warp)",
     "category": "AeroSpace: Modes",
     "app": "AeroSpace",
@@ -536,8 +536,48 @@
     "source": "shell"
   },
   {
+    "keys": "Hyper + Space > S / V / N / K",
+    "action": "Terminal: Split Right / Down / New Tab / Clear",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "Ghostty",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > U / R / P / D / 0",
+    "action": "Browser: Reopen / Hard Reload / Private / DevTools / Reset Zoom",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "Helium",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > F / P / O / G / T / B",
+    "action": "Code: Format / Palette / Quick Open / Find / Terminal / Sidebar",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "VS Code",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > F / H / L / [ / ] / S",
+    "action": "VLC: Fullscreen / Jump ±10s / Speed ± / Subtitles",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "VLC",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > B / H / F / T",
+    "action": "Reader: Bookmark / Highlight / Fit / TOC",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "Books",
+    "command": "",
+    "source": "shell"
+  },
+  {
     "keys": "Caps Lock (All Keyboards)",
-    "action": "Tap (<150ms): Caps Lock | Hold (\u2265150ms) or Chord: Latched Hyper Mode | Exit: Esc or Caps Lock",
+    "action": "Tap (<150ms): Caps Lock | Hold (≥150ms) or Chord: Latched Hyper Mode | Exit: Esc or Caps Lock",
     "category": "Hyper: Dual-Role",
     "app": "Karabiner",
     "command": "",
@@ -937,7 +977,15 @@
   },
   {
     "keys": "Hyper + C > 3",
-    "action": "Vorssaint Fullscreen Screenshot (F13)",
+    "action": "Send ⌃⌥⌘S",
+    "category": "Hyper Sublayer C",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + C > W",
+    "action": "Send ⌃⌥⌘W",
     "category": "Hyper Sublayer C",
     "app": "Karabiner",
     "command": "",
@@ -945,7 +993,7 @@
   },
   {
     "keys": "Hyper + C > 4",
-    "action": "Vorssaint Area Screenshot (F14)",
+    "action": "Send ⌃⌥⌘A",
     "category": "Hyper Sublayer C",
     "app": "Karabiner",
     "command": "",
@@ -953,15 +1001,23 @@
   },
   {
     "keys": "Hyper + C > H",
-    "action": "Vorssaint Recent Captures (F15)",
+    "action": "Send ⌃⌥⌘D",
     "category": "Hyper Sublayer C",
     "app": "Karabiner",
     "command": "",
     "source": "shell"
   },
   {
-    "keys": "Hyper + C > R",
-    "action": "macOS Screen Record (Cmd+Shift+5)",
+    "keys": "Hyper + C > 5",
+    "action": "Send ⌃⌥⌘5",
+    "category": "Hyper Sublayer C",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + C > C",
+    "action": "Send ⌃⌥⌘C",
     "category": "Hyper Sublayer C",
     "app": "Karabiner",
     "command": "",
@@ -993,7 +1049,7 @@
   },
   {
     "keys": "Hyper + Space > F / H / L / [ / ] / S",
-    "action": "VLC: Fullscreen / Jump \u00b110s / Speed \u00b1 / Subtitles",
+    "action": "VLC: Fullscreen / Jump ±10s / Speed ± / Subtitles",
     "category": "Hyper Sublayer Space (App)",
     "app": "VLC",
     "command": "",
@@ -1017,7 +1073,7 @@
   },
   {
     "keys": "Hyper + H / J / K / L",
-    "action": "Cursor Navigation (\u2190 \u2193 \u2191 \u2192, keeps Hyper latched)",
+    "action": "Cursor Navigation (← ↓ ↑ →, keeps Hyper latched)",
     "category": "Hyper: Direct",
     "app": "Karabiner",
     "command": "",
@@ -1048,7 +1104,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper + \u2190 / \u2192",
+    "keys": "Hyper + ← / →",
     "action": "AeroSpace Workspace Prev / Next",
     "category": "Hyper: Direct",
     "app": "Karabiner",
@@ -1061,14 +1117,6 @@
     "category": "Hyper: Direct",
     "app": "Karabiner",
     "command": "/opt/homebrew/bin/aerospace close",
-    "source": "shell"
-  },
-  {
-    "keys": "Hyper + 3 / 4",
-    "action": "Vorssaint Fullscreen / Area Screenshot (F13 / F14)",
-    "category": "Hyper: Direct",
-    "app": "Karabiner",
-    "command": "",
     "source": "shell"
   },
   {
@@ -1219,30 +1267,6 @@
     "keys": "Cmd + Tab",
     "action": "Vorssaint App Switcher",
     "category": "Vorssaint: Global",
-    "app": "Vorssaint",
-    "command": "",
-    "source": "shell"
-  },
-  {
-    "keys": "Hyper + 3 (F13)",
-    "action": "Vorssaint Fullscreen Screenshot",
-    "category": "Vorssaint: Capture",
-    "app": "Vorssaint",
-    "command": "",
-    "source": "shell"
-  },
-  {
-    "keys": "Hyper + 4 (F14)",
-    "action": "Vorssaint Area Screenshot",
-    "category": "Vorssaint: Capture",
-    "app": "Vorssaint",
-    "command": "",
-    "source": "shell"
-  },
-  {
-    "keys": "Hyper + C > H (F15)",
-    "action": "Vorssaint Recent Captures",
-    "category": "Vorssaint: Capture",
     "app": "Vorssaint",
     "command": "",
     "source": "shell"
@@ -2328,7 +2352,7 @@
     "source": "tmux"
   },
   {
-    "keys": "Prefix + \u2191 / \u2193 / \u2190 / \u2192",
+    "keys": "Prefix + ↑ / ↓ / ← / →",
     "action": "Select pane in specified direction",
     "category": "Tmux: Pane Management (Splits)",
     "app": "tmux",
@@ -2336,7 +2360,7 @@
     "source": "tmux"
   },
   {
-    "keys": "Prefix + Alt + \u2191 / \u2193 / \u2190 / \u2192",
+    "keys": "Prefix + Alt + ↑ / ↓ / ← / →",
     "action": "Resize active pane in steps of 5 cells",
     "category": "Tmux: Pane Management (Splits)",
     "app": "tmux",
@@ -2344,7 +2368,7 @@
     "source": "tmux"
   },
   {
-    "keys": "Prefix + Ctrl + \u2191 / \u2193 / \u2190 / \u2192",
+    "keys": "Prefix + Ctrl + ↑ / ↓ / ← / →",
     "action": "Resize active pane in steps of 1 cell",
     "category": "Tmux: Pane Management (Splits)",
     "app": "tmux",
@@ -2378,7 +2402,7 @@
   {
     "keys": "Ctrl + h",
     "action": "Focus Left (pane / vim split)",
-    "category": "Tmux: Seamless Neovim \u2194 Tmux Navigation",
+    "category": "Tmux: Seamless Neovim ↔ Tmux Navigation",
     "app": "tmux",
     "command": "",
     "source": "tmux"
@@ -2386,7 +2410,7 @@
   {
     "keys": "Ctrl + j",
     "action": "Focus Down (pane / vim split)",
-    "category": "Tmux: Seamless Neovim \u2194 Tmux Navigation",
+    "category": "Tmux: Seamless Neovim ↔ Tmux Navigation",
     "app": "tmux",
     "command": "",
     "source": "tmux"
@@ -2394,7 +2418,7 @@
   {
     "keys": "Ctrl + k",
     "action": "Focus Up (pane / vim split)",
-    "category": "Tmux: Seamless Neovim \u2194 Tmux Navigation",
+    "category": "Tmux: Seamless Neovim ↔ Tmux Navigation",
     "app": "tmux",
     "command": "",
     "source": "tmux"
@@ -2402,7 +2426,7 @@
   {
     "keys": "Ctrl + l",
     "action": "Focus Right (pane / vim split)",
-    "category": "Tmux: Seamless Neovim \u2194 Tmux Navigation",
+    "category": "Tmux: Seamless Neovim ↔ Tmux Navigation",
     "app": "tmux",
     "command": "",
     "source": "tmux"
@@ -2680,7 +2704,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2303 [",
+    "keys": "⌃ [",
     "action": "Exit visual mode, clear selection, or cancel search",
     "category": "Yazi File Manager",
     "app": "yazi",
@@ -2704,7 +2728,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2303 c",
+    "keys": "⌃ c",
     "action": "Close the current tab, or quit if it's last",
     "category": "Yazi File Manager",
     "app": "yazi",
@@ -2712,7 +2736,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2303 z",
+    "keys": "⌃ z",
     "action": "Suspend the process",
     "category": "Yazi File Manager",
     "app": "yazi",
@@ -2752,7 +2776,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2303 u",
+    "keys": "⌃ u",
     "action": "Move cursor up half page",
     "category": "Yazi File Manager",
     "app": "yazi",
@@ -2760,7 +2784,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2303 d",
+    "keys": "⌃ d",
     "action": "Move cursor down half page",
     "category": "Yazi File Manager",
     "app": "yazi",
@@ -2768,7 +2792,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2303 b",
+    "keys": "⌃ b",
     "action": "Move cursor up one page",
     "category": "Yazi File Manager",
     "app": "yazi",
@@ -2776,7 +2800,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2303 f",
+    "keys": "⌃ f",
     "action": "Move cursor down one page",
     "category": "Yazi File Manager",
     "app": "yazi",
@@ -2784,7 +2808,7 @@
     "source": "app"
   },
   {
-    "keys": "\u21e7 PageUp",
+    "keys": "⇧ PageUp",
     "action": "Move cursor up half page",
     "category": "Yazi File Manager",
     "app": "yazi",
@@ -2792,7 +2816,7 @@
     "source": "app"
   },
   {
-    "keys": "\u21e7 PageDown",
+    "keys": "⇧ PageDown",
     "action": "Move cursor down half page",
     "category": "Yazi File Manager",
     "app": "yazi",
@@ -2888,7 +2912,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2303 a",
+    "keys": "⌃ a",
     "action": "Select all files",
     "category": "Yazi File Manager",
     "app": "yazi",
@@ -2896,7 +2920,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2303 r",
+    "keys": "⌃ r",
     "action": "Invert selection of all files",
     "category": "Yazi File Manager",
     "app": "yazi",
@@ -2960,7 +2984,7 @@
     "source": "app"
   },
   {
-    "keys": "\u21b5",
+    "keys": "↵",
     "action": "Enter child directory or open file",
     "category": "Yazi File Manager",
     "app": "yazi",
@@ -2968,7 +2992,7 @@
     "source": "app"
   },
   {
-    "keys": "\u21e7 Enter",
+    "keys": "⇧ Enter",
     "action": "Open selected files interactively",
     "category": "Yazi File Manager",
     "app": "yazi",
@@ -2980,7 +3004,7 @@
     "action": "Yank selected files (copy)",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "yank; plugin syl-notify -- \"custom\" \"\udb80\udf35 Sylphrena\" \"I'll keep this pattern safe for you.\"",
+    "command": "yank; plugin syl-notify -- \"custom\" \"󰌵 Sylphrena\" \"I'll keep this pattern safe for you.\"",
     "source": "app"
   },
   {
@@ -2988,7 +3012,7 @@
     "action": "Yank selected files (cut)",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "yank --cut; plugin syl-notify -- \"custom\" \"\udb80\udf35 Sylphrena\" \"I've gathered these for moving!\"",
+    "command": "yank --cut; plugin syl-notify -- \"custom\" \"󰌵 Sylphrena\" \"I've gathered these for moving!\"",
     "source": "app"
   },
   {
@@ -2996,7 +3020,7 @@
     "action": "Paste yanked files",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "paste; plugin syl-notify -- \"custom\" \"\udb80\udf35 Sylphrena\" \"Pattern reconstructed!\"",
+    "command": "paste; plugin syl-notify -- \"custom\" \"󰌵 Sylphrena\" \"Pattern reconstructed!\"",
     "source": "app"
   },
   {
@@ -3004,7 +3028,7 @@
     "action": "Paste yanked files (overwrite if the destination exists)",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "paste --force; plugin syl-notify -- \"custom\" \"\udb80\udf35 Sylphrena\" \"Overwriting the old patterns!\"",
+    "command": "paste --force; plugin syl-notify -- \"custom\" \"󰌵 Sylphrena\" \"Overwriting the old patterns!\"",
     "source": "app"
   },
   {
@@ -3024,7 +3048,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2303 -",
+    "keys": "⌃ -",
     "action": "Hardlink yanked files",
     "category": "Yazi File Manager",
     "app": "yazi",
@@ -3052,7 +3076,7 @@
     "action": "Trash selected files",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "remove; plugin syl-notify -- \"custom\" \"\udb80\udf35 Sylphrena\" \"Gone! Like ash in a highstorm.\"",
+    "command": "remove; plugin syl-notify -- \"custom\" \"󰌵 Sylphrena\" \"Gone! Like ash in a highstorm.\"",
     "source": "app"
   },
   {
@@ -3128,7 +3152,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2303 s",
+    "keys": "⌃ s",
     "action": "Cancel the ongoing search",
     "category": "Yazi File Manager",
     "app": "yazi",
@@ -3201,42 +3225,34 @@
   },
   {
     "keys": "m q",
-    "action": "Enter the Highstorm Dashboard",
+    "action": "Open rmpc Player",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "shell --block \"/Users/aaravshah2975/.config/radiant-player/dashboard.sh\"",
+    "command": "shell --block \"/opt/homebrew/bin/rmpc\"",
     "source": "app"
   },
   {
     "keys": "m a a",
-    "action": "Add selected track(s) to queue",
+    "action": "Add selected track(s) to rmpc queue",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "shell \"/opt/homebrew/bin/python3 /Users/aaravshah2975/.config/radiant-player/queue.py play %s\"",
+    "command": "shell \"/Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh play %s\"",
     "source": "app"
   },
   {
     "keys": "m +",
-    "action": "Add to Queue",
+    "action": "Add to rmpc Queue",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "shell \"/opt/homebrew/bin/python3 /Users/aaravshah2975/.config/radiant-player/queue.py play %s\"",
-    "source": "app"
-  },
-  {
-    "keys": "m a s",
-    "action": "Add Spotify URI to queue",
-    "category": "Yazi File Manager",
-    "app": "yazi",
-    "command": "shell --block \"/Users/aaravshah2975/.config/radiant-player/add_spotify_prompt.sh\"",
+    "command": "shell \"/Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh play %s\"",
     "source": "app"
   },
   {
     "keys": "m R",
-    "action": "Force Replace Queue",
+    "action": "Play in rmpc (Replace Queue)",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "shell \"/opt/homebrew/bin/python3 /Users/aaravshah2975/.config/radiant-player/queue.py force_replace %s\"",
+    "command": "shell \"/Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh replace %s\"",
     "source": "app"
   },
   {
@@ -3249,34 +3265,66 @@
   },
   {
     "keys": "m p",
-    "action": "Infuse/Extinguish Stormlight",
+    "action": "Play/Pause rmpc",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "shell \"/Users/aaravshah2975/.config/radiant-player/control.sh toggle\"",
+    "command": "shell \"/Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh toggle\"",
     "source": "app"
   },
   {
     "keys": "m n",
-    "action": "Lash Forward",
+    "action": "Next Track (rmpc)",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "shell \"/Users/aaravshah2975/.config/radiant-player/control.sh next\"",
+    "command": "shell \"/Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh next\"",
     "source": "app"
   },
   {
     "keys": "m b",
-    "action": "Lash Backward",
+    "action": "Previous Track (rmpc)",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "shell \"/Users/aaravshah2975/.config/radiant-player/control.sh prev\"",
+    "command": "shell \"/Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh prev\"",
     "source": "app"
   },
   {
     "keys": "m r",
-    "action": "Swear New Loop Oath",
+    "action": "Toggle Repeat (rmpc)",
     "category": "Yazi File Manager",
     "app": "yazi",
-    "command": "shell \"/Users/aaravshah2975/.config/radiant-player/queue.py loop\"",
+    "command": "shell \"/Users/aaravshah2975/.config/yazi/scripts/rmpc_play.sh loop\"",
+    "source": "app"
+  },
+  {
+    "keys": "m c",
+    "action": "Redownload cover art (pyytdl)",
+    "category": "Yazi File Manager",
+    "app": "yazi",
+    "command": "shell --block \"/opt/homebrew/bin/python3.14 /Users/aaravshah2975/yt_downloader/Songs.Downloader.Youtube.py --redownload-cover --path %0\"",
+    "source": "app"
+  },
+  {
+    "keys": "m C",
+    "action": "Cover from video timestamp (pyytdl)",
+    "category": "Yazi File Manager",
+    "app": "yazi",
+    "command": "shell --block \"printf \\\"Timestamp (e.g. 01:23): \\\"; read ts && /opt/homebrew/bin/python3.14 /Users/aaravshah2975/yt_downloader/Songs.Downloader.Youtube.py --redownload-cover --timestamp \\\"$ts\\\" --path %0\"",
+    "source": "app"
+  },
+  {
+    "keys": "m e",
+    "action": "Edit metadata (pyytdl)",
+    "category": "Yazi File Manager",
+    "app": "yazi",
+    "command": "shell --block \"/opt/homebrew/bin/python3.14 /Users/aaravshah2975/yt_downloader/Songs.Downloader.Youtube.py --edit-metadata %0\"",
+    "source": "app"
+  },
+  {
+    "keys": "m u",
+    "action": "Update MPD & playlists",
+    "category": "Yazi File Manager",
+    "app": "yazi",
+    "command": "shell \"rmpc update && /opt/homebrew/bin/python3.14 /Users/aaravshah2975/yt_downloader/generate_playlists.py\"",
     "source": "app"
   },
   {
@@ -3336,7 +3384,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2303 f",
+    "keys": "⌃ f",
     "action": "Filter files",
     "category": "Yazi File Manager",
     "app": "yazi",
@@ -3944,7 +3992,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 T",
+    "keys": "⌘ T",
     "action": "New Tab",
     "category": "Ghostty: Tabs & Windows",
     "app": "Ghostty",
@@ -3952,7 +4000,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 W",
+    "keys": "⌘ W",
     "action": "Close Surface / Tab",
     "category": "Ghostty: Tabs & Windows",
     "app": "Ghostty",
@@ -3960,7 +4008,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 D",
+    "keys": "⌘ D",
     "action": "Split Right",
     "category": "Ghostty: Splits",
     "app": "Ghostty",
@@ -3968,7 +4016,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u21e7 D",
+    "keys": "⌘ ⇧ D",
     "action": "Split Down",
     "category": "Ghostty: Splits",
     "app": "Ghostty",
@@ -3976,7 +4024,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 [ / \u2318 ]",
+    "keys": "⌘ [ / ⌘ ]",
     "action": "Previous / Next Split",
     "category": "Ghostty: Splits",
     "app": "Ghostty",
@@ -3984,7 +4032,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u21e7 \u21b5",
+    "keys": "⌘ ⇧ ↵",
     "action": "Toggle Split Zoom",
     "category": "Ghostty: Splits",
     "app": "Ghostty",
@@ -3992,7 +4040,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 + / \u2318 -",
+    "keys": "⌘ + / ⌘ -",
     "action": "Increase / Decrease Font Size",
     "category": "Ghostty: View",
     "app": "Ghostty",
@@ -4000,7 +4048,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 0",
+    "keys": "⌘ 0",
     "action": "Reset Font Size",
     "category": "Ghostty: View",
     "app": "Ghostty",
@@ -4008,7 +4056,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2325 I",
+    "keys": "⌘ ⌥ I",
     "action": "Toggle Terminal Inspector",
     "category": "Ghostty: Tools",
     "app": "Ghostty",
@@ -4016,7 +4064,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u21e7 ,",
+    "keys": "⌘ ⇧ ,",
     "action": "Reload Configuration",
     "category": "Ghostty: Tools",
     "app": "Ghostty",
@@ -4048,7 +4096,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2303 W h / j / k / l",
+    "keys": "⌃ W h / j / k / l",
     "action": "Navigate Window Splits",
     "category": "Neovim: Windows",
     "app": "nvim",
@@ -4056,7 +4104,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2303 W s / v",
+    "keys": "⌃ W s / v",
     "action": "Split Horizontal / Vertical",
     "category": "Neovim: Windows",
     "app": "nvim",
@@ -4136,7 +4184,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 T",
+    "keys": "⌘ T",
     "action": "New Tab",
     "category": "Helium: Tabs",
     "app": "helium",
@@ -4144,7 +4192,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 W",
+    "keys": "⌘ W",
     "action": "Close Tab",
     "category": "Helium: Tabs",
     "app": "helium",
@@ -4152,7 +4200,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u21e7 T",
+    "keys": "⌘ ⇧ T",
     "action": "Reopen Last Closed Tab",
     "category": "Helium: Tabs",
     "app": "helium",
@@ -4160,7 +4208,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 L",
+    "keys": "⌘ L",
     "action": "Focus Address Bar / URL Search",
     "category": "Helium: Navigation",
     "app": "helium",
@@ -4168,7 +4216,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 R",
+    "keys": "⌘ R",
     "action": "Reload Current Page",
     "category": "Helium: Navigation",
     "app": "helium",
@@ -4176,7 +4224,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u21e7 R",
+    "keys": "⌘ ⇧ R",
     "action": "Hard Reload (Ignore Cache)",
     "category": "Helium: Navigation",
     "app": "helium",
@@ -4184,7 +4232,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 [ / \u2318 ]",
+    "keys": "⌘ [ / ⌘ ]",
     "action": "Navigate Back / Forward in History",
     "category": "Helium: Navigation",
     "app": "helium",
@@ -4192,7 +4240,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2325 \u2190 / \u2192",
+    "keys": "⌘ ⌥ ← / →",
     "action": "Switch to Previous / Next Tab",
     "category": "Helium: Tabs",
     "app": "helium",
@@ -4200,7 +4248,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 1 .. 9",
+    "keys": "⌘ 1 .. 9",
     "action": "Jump Directly to Tab 1 through 9",
     "category": "Helium: Tabs",
     "app": "helium",
@@ -4208,7 +4256,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 + / \u2318 -",
+    "keys": "⌘ + / ⌘ -",
     "action": "Zoom In / Out",
     "category": "Helium: View",
     "app": "helium",
@@ -4216,7 +4264,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 0",
+    "keys": "⌘ 0",
     "action": "Reset Zoom to 100%",
     "category": "Helium: View",
     "app": "helium",
@@ -4224,7 +4272,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 F",
+    "keys": "⌘ F",
     "action": "Find in Page",
     "category": "Helium: Navigation",
     "app": "helium",
@@ -4232,7 +4280,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2325 I",
+    "keys": "⌘ ⌥ I",
     "action": "Toggle Web Developer Tools / Inspector",
     "category": "Helium: Tools",
     "app": "helium",
@@ -4240,7 +4288,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u21e7 B",
+    "keys": "⌘ ⇧ B",
     "action": "Toggle Bookmarks Bar",
     "category": "Helium: View",
     "app": "helium",
@@ -4248,7 +4296,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u21e7 N",
+    "keys": "⌘ ⇧ N",
     "action": "New Private / Incognito Window",
     "category": "Helium: Tabs",
     "app": "helium",
@@ -4264,7 +4312,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2192",
+    "keys": "⌘ →",
     "action": "Next Track",
     "category": "Spotify: Playback",
     "app": "spotify",
@@ -4272,7 +4320,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2190",
+    "keys": "⌘ ←",
     "action": "Previous Track",
     "category": "Spotify: Playback",
     "app": "spotify",
@@ -4280,7 +4328,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2191 / \u2318 \u2193",
+    "keys": "⌘ ↑ / ⌘ ↓",
     "action": "Volume Up / Volume Down",
     "category": "Spotify: Playback",
     "app": "spotify",
@@ -4288,7 +4336,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u21e7 \u2193",
+    "keys": "⌘ ⇧ ↓",
     "action": "Mute Volume",
     "category": "Spotify: Playback",
     "app": "spotify",
@@ -4296,7 +4344,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u21e7 \u2191",
+    "keys": "⌘ ⇧ ↑",
     "action": "Set Maximum Volume",
     "category": "Spotify: Playback",
     "app": "spotify",
@@ -4304,7 +4352,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 L",
+    "keys": "⌘ L",
     "action": "Focus Search Field",
     "category": "Spotify: Navigation",
     "app": "spotify",
@@ -4312,7 +4360,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u21e7 S",
+    "keys": "⌘ ⇧ S",
     "action": "Toggle Shuffle On / Off",
     "category": "Spotify: Playback",
     "app": "spotify",
@@ -4320,7 +4368,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u21e7 R",
+    "keys": "⌘ ⇧ R",
     "action": "Toggle Repeat Mode",
     "category": "Spotify: Playback",
     "app": "spotify",
@@ -4328,7 +4376,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 N",
+    "keys": "⌘ N",
     "action": "Create New Playlist",
     "category": "Spotify: Library",
     "app": "spotify",
@@ -4336,7 +4384,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2325 1",
+    "keys": "⌘ ⌥ 1",
     "action": "Go to Your Library",
     "category": "Spotify: Navigation",
     "app": "spotify",
@@ -4344,7 +4392,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2325 2",
+    "keys": "⌘ ⌥ 2",
     "action": "Go to Home View",
     "category": "Spotify: Navigation",
     "app": "spotify",
@@ -4352,7 +4400,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2325 3",
+    "keys": "⌘ ⌥ 3",
     "action": "Go to Search View",
     "category": "Spotify: Navigation",
     "app": "spotify",
@@ -4360,7 +4408,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u21e7 F",
+    "keys": "⌘ ⇧ F",
     "action": "Toggle Full Screen Now Playing",
     "category": "Spotify: View",
     "app": "spotify",
@@ -4376,7 +4424,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2192 / \u2318 \u2190",
+    "keys": "⌘ → / ⌘ ←",
     "action": "Short Jump Forward / Backward (10s)",
     "category": "VLC: Navigation",
     "app": "vlc",
@@ -4384,7 +4432,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2325 \u2192 / \u2318 \u2325 \u2190",
+    "keys": "⌘ ⌥ → / ⌘ ⌥ ←",
     "action": "Medium Jump Forward / Backward (1m)",
     "category": "VLC: Navigation",
     "app": "vlc",
@@ -4392,7 +4440,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2303 \u2192 / \u2318 \u2303 \u2190",
+    "keys": "⌘ ⌃ → / ⌘ ⌃ ←",
     "action": "Long Jump Forward / Backward (5m)",
     "category": "VLC: Navigation",
     "app": "vlc",
@@ -4400,7 +4448,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2191 / \u2318 \u2193",
+    "keys": "⌘ ↑ / ⌘ ↓",
     "action": "Volume Up / Volume Down",
     "category": "VLC: Audio",
     "app": "vlc",
@@ -4408,7 +4456,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2325 M",
+    "keys": "⌘ ⌥ M",
     "action": "Mute Audio",
     "category": "VLC: Audio",
     "app": "vlc",
@@ -4416,7 +4464,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 F",
+    "keys": "⌘ F",
     "action": "Toggle Fullscreen",
     "category": "VLC: View",
     "app": "vlc",
@@ -4456,7 +4504,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u21e7 O",
+    "keys": "⌘ ⇧ O",
     "action": "Open Media File Dialog",
     "category": "VLC: Media",
     "app": "vlc",
@@ -4464,7 +4512,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 D",
+    "keys": "⌘ D",
     "action": "Open Disc Source",
     "category": "VLC: Media",
     "app": "vlc",
@@ -4472,7 +4520,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 N",
+    "keys": "⌘ N",
     "action": "Open Network Stream",
     "category": "VLC: Media",
     "app": "vlc",
@@ -4480,7 +4528,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2325 V",
+    "keys": "⌘ ⌥ V",
     "action": "Cycle Subtitle Tracks",
     "category": "VLC: Subtitles",
     "app": "vlc",
@@ -4488,7 +4536,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2325 A",
+    "keys": "⌘ ⌥ A",
     "action": "Cycle Audio Tracks",
     "category": "VLC: Audio",
     "app": "vlc",
@@ -4512,7 +4560,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2192 / \u2190",
+    "keys": "→ / ←",
     "action": "Seek 5 Seconds Forward / Backward",
     "category": "MPV: Navigation",
     "app": "mpv",
@@ -4520,7 +4568,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2191 / \u2193",
+    "keys": "↑ / ↓",
     "action": "Seek 60 Seconds Forward / Backward",
     "category": "MPV: Navigation",
     "app": "mpv",
@@ -4528,7 +4576,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2303 \u2192 / \u2303 \u2190",
+    "keys": "⌃ → / ⌃ ←",
     "action": "Seek Exact 1 Second Forward / Backward",
     "category": "MPV: Navigation",
     "app": "mpv",
@@ -4592,7 +4640,7 @@
     "source": "app"
   },
   {
-    "keys": "\u21e7 S",
+    "keys": "⇧ S",
     "action": "Take Screenshot Without Subtitles",
     "category": "MPV: Media",
     "app": "mpv",
@@ -4608,7 +4656,7 @@
     "source": "app"
   },
   {
-    "keys": "j / \u21e7 J",
+    "keys": "j / ⇧ J",
     "action": "Cycle Subtitle Tracks Forward / Backward",
     "category": "MPV: Subtitles",
     "app": "mpv",
@@ -4640,7 +4688,7 @@
     "source": "app"
   },
   {
-    "keys": "\u21e7 Q",
+    "keys": "⇧ Q",
     "action": "Quit Immediately Without Saving Position",
     "category": "MPV: General",
     "app": "mpv",
@@ -4648,7 +4696,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2192 / \u2190",
+    "keys": "→ / ←",
     "action": "Next / Previous Page",
     "category": "Books: Reading",
     "app": "books",
@@ -4656,7 +4704,7 @@
     "source": "app"
   },
   {
-    "keys": "Space / \u21e7 Space",
+    "keys": "Space / ⇧ Space",
     "action": "Scroll Down / Scroll Up",
     "category": "Books: Reading",
     "app": "books",
@@ -4664,7 +4712,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 + / \u2318 -",
+    "keys": "⌘ + / ⌘ -",
     "action": "Increase / Decrease Text Size",
     "category": "Books: Appearance",
     "app": "books",
@@ -4672,7 +4720,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 0",
+    "keys": "⌘ 0",
     "action": "Reset to Default Font Size",
     "category": "Books: Appearance",
     "app": "books",
@@ -4680,7 +4728,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 F",
+    "keys": "⌘ F",
     "action": "Search within Book",
     "category": "Books: Navigation",
     "app": "books",
@@ -4688,7 +4736,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 D",
+    "keys": "⌘ D",
     "action": "Add / Remove Bookmark on Page",
     "category": "Books: Navigation",
     "app": "books",
@@ -4696,7 +4744,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2325 B",
+    "keys": "⌘ ⌥ B",
     "action": "Show / Hide Bookmarks Panel",
     "category": "Books: Navigation",
     "app": "books",
@@ -4704,7 +4752,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 T",
+    "keys": "⌘ T",
     "action": "Show Table of Contents",
     "category": "Books: Navigation",
     "app": "books",
@@ -4712,7 +4760,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2325 N",
+    "keys": "⌘ ⌥ N",
     "action": "Show Notes & Highlights Panel",
     "category": "Books: Navigation",
     "app": "books",
@@ -4720,7 +4768,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2325 T",
+    "keys": "⌘ ⌥ T",
     "action": "Change Theme (Light, Sepia, Gray, Night)",
     "category": "Books: Appearance",
     "app": "books",
@@ -4728,7 +4776,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2325 1",
+    "keys": "⌘ ⌥ 1",
     "action": "Switch to Single Page View",
     "category": "Books: Layout",
     "app": "books",
@@ -4736,7 +4784,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 \u2325 2",
+    "keys": "⌘ ⌥ 2",
     "action": "Switch to Two-Page Spread View",
     "category": "Books: Layout",
     "app": "books",
@@ -4744,7 +4792,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2303 \u2318 F",
+    "keys": "⌃ ⌘ F",
     "action": "Enter / Exit Full Screen Mode",
     "category": "Books: Layout",
     "app": "books",
@@ -4752,7 +4800,7 @@
     "source": "app"
   },
   {
-    "keys": "\u2318 W",
+    "keys": "⌘ W",
     "action": "Close Current Book",
     "category": "Books: General",
     "app": "books",

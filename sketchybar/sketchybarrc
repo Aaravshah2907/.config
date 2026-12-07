@@ -221,7 +221,17 @@ sketchybar --add item hyper_mode left \
                                  padding_left=10 \
                                  padding_right=10 \
                                  background.height=26 \
-                                 background.drawing=off
+                                 background.drawing=off \
+           --add item hyper_mode.hint2 popup.hyper_mode \
+           --set hyper_mode.hint2 drawing=off \
+                                  icon.drawing=off \
+                                  label="" \
+                                  label.font="JetBrainsMono Nerd Font:Medium:11.0" \
+                                  label.color=$WHITE \
+                                  padding_left=10 \
+                                  padding_right=10 \
+                                  background.height=24 \
+                                  background.drawing=off
 
 # Workspaces (Workflow Order: Terminal, Code, Browser, Chat, Spotify, Media, Study, AI, Preview)
 AEROSPACE_WORKSPACES="T C B M S V E A P"

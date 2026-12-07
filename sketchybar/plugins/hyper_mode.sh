@@ -6,15 +6,23 @@ show_pill() {
     local label="$2"
     local color="$3"
     local hint="$4"
+    local hint2="$5"
 
     if [ -n "$hint" ]; then
-        sketchybar --set hyper_mode.hint label="$hint" \
-            --animate tanh 8 \
+        if [ -n "$hint2" ]; then
+            sketchybar --set hyper_mode.hint label="$hint" \
+                --set hyper_mode.hint2 drawing=on label="$hint2"
+        else
+            sketchybar --set hyper_mode.hint label="$hint" \
+                --set hyper_mode.hint2 drawing=off label=""
+        fi
+        sketchybar --animate tanh 8 \
             --set "$NAME" drawing=on popup.drawing=on icon="$icon" label="$label" \
             icon.color="$color" label.color="$color" background.border_color="$color" \
             popup.background.border_color="$color"
     else
-        sketchybar --animate tanh 8 \
+        sketchybar --set hyper_mode.hint2 drawing=off label="" \
+            --animate tanh 8 \
             --set "$NAME" drawing=on popup.drawing=off icon="$icon" label="$label" \
             icon.color="$color" label.color="$color" background.border_color="$color"
     fi
@@ -70,7 +78,7 @@ case "$SENDER" in
         ;;
     "CAP")
         show_pill "󰄀" "CAP" "$SPREN_HONOR" \
-            "3: fullscreen · 4: area · 5: record · c: color picker · h: history · w: window"
+            "3: fullscreen · 4: scrolling · w: area · h: recent · 5/c: ⌃⌥⌘5/C · Esc: exit"
         ;;
     "OFF" | "")
         hide_pill
@@ -79,7 +87,9 @@ case "$SENDER" in
     ;;
 "hyper_mode_change")
     if [ "$HYPER" = "ON" ]; then
-        show_pill "󰌌" "HYPER" "$SYL_CYAN" ""
+        show_pill "󰌌" "HYPER" "$SYL_CYAN" \
+            "Sublayers: v: vim · t: tabs · w: win · m: media · c: cap · Space: app" \
+            "Direct: hjkl: arrows · y/p: word · 0: home · i/.: del · ←/→: space · q: close · r: wheel · /: hub"
     else
         hide_pill
     fi

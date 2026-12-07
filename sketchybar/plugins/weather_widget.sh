@@ -231,6 +231,8 @@ fetch_weather() {
 
 if [ "${1:-}" = "pick_location" ]; then
   pick_location
+elif [ "${1:-}" = "refresh" ]; then
+  rm -f "$CACHE_FILE"
 fi
 
 # Fetch synchronously if cache doesn't exist yet or is corrupt/invalid
@@ -303,12 +305,15 @@ sketchybar --set weather \
 # Parse short location (just the first part before comma)
 SHORT_LOC=$(echo "$LOCATION" | awk -F, '{print $1}')
 
+UPDATED_AT=$(date -r "$(stat -f %m "$CACHE_FILE" 2>/dev/null || date +%s)" "+%H:%M" 2>/dev/null || date "+%H:%M")
+
 sketchybar --set weather.location label="$SHORT_LOC" \
            --set weather.condition label="$CONDITION" icon="$CONDITION_ICON" icon.color="$COLOR" label.color="$COLOR" \
            --set weather.feels label="Feels like $FEELS_LIKE" \
            --set weather.humidity label="$HUMIDITY Humidity" \
            --set weather.wind label="$WIND Wind" \
-           --set weather.moon label="Phase: $MOON"
+           --set weather.moon label="Phase: $MOON" \
+           --set weather.updated label="Updated: $UPDATED_AT (Refresh)"
 
 # Notify Yazi and WhatsApp on extreme weather (Storm, Rain, Snow, Blizzard)
 if echo "$LOWER" | grep -iqE "storm|rain|snow|blizzard"; then

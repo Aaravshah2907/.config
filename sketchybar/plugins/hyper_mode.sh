@@ -34,6 +34,9 @@ hide_pill() {
 }
 
 case "$SENDER" in
+"mouse.exited.global")
+    hide_pill
+    ;;
 "hyper_sublayer_change")
     case "$SUBLAYER" in
     "VIM")

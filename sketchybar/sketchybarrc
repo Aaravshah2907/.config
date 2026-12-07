@@ -41,7 +41,6 @@ sketchybar --add item notch1 center \
                        label.padding_left=8 \
                        label.padding_right=8 \
                        y_offset=-50 \
-                       topmost=window \
                        shadow=on
 
 # Dynamic Notch 2
@@ -61,7 +60,6 @@ sketchybar --add item notch2 center \
                        label.padding_left=8 \
                        label.padding_right=8 \
                        y_offset=-50 \
-                       topmost=window \
                        shadow=on
 
 
@@ -214,7 +212,7 @@ sketchybar --add item hyper_mode left \
                             popup.background.drawing=on \
                             script="$PLUGIN_DIR/hyper_mode.sh" \
                             click_script="sketchybar --set hyper_mode drawing=off popup.drawing=off" \
-           --subscribe hyper_mode hyper_mode_change hyper_sublayer_change aerospace_mode_changed \
+           --subscribe hyper_mode hyper_mode_change hyper_sublayer_change aerospace_mode_changed mouse.exited.global \
   \
            --add item hyper_mode.hint popup.hyper_mode \
            --set hyper_mode.hint icon.drawing=off \
@@ -264,9 +262,6 @@ sketchybar --add item app_switcher_sep left \
                                   label.drawing=off \
                                   padding_left=2 \
                                   padding_right=2 \
-  \
-           --add bracket app_switcher '/app\.switcher\..*/' \
-           --set app_switcher background.drawing=off \
   \
            --add item app_switcher_trigger left \
            --set app_switcher_trigger drawing=off \
@@ -703,7 +698,10 @@ sketchybar --add item weather right \
            --set weather.wind icon=󰖝 icon.color=$SYL_MINT width=240 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
   \
            --add item weather.moon popup.weather \
-           --set weather.moon icon=󰽥 icon.color=$KHOLIN_ADOLIN width=240 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on
+           --set weather.moon icon=󰽥 icon.color=$KHOLIN_ADOLIN width=240 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
+  \
+           --add item weather.updated popup.weather \
+           --set weather.updated icon=󰑐 icon.color=$SYL_CYAN width=240 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on label="Updated: --" label.color=$PRES_SILVER click_script="$PLUGIN_DIR/weather_widget.sh refresh"
 
 sketchybar --add bracket weather.pill weather \
            --set weather.pill background.color=$BAR_COLOR \
@@ -714,9 +712,8 @@ sketchybar --add bracket weather.pill weather \
 
 # Clock: Chronicles
 sketchybar --add item clock right \
-           --set clock update_freq=30 script="$PLUGIN_DIR/clock.sh" click_script="$PLUGIN_DIR/clock.sh" icon=󰃭 \
+           --set clock update_freq=30 script="$PLUGIN_DIR/clock.sh" click_script="$PLUGIN_DIR/clock.sh" icon=󰃭 popup.align=right \
            --subscribe clock mouse.clicked mouse.exited.global \
-           popup.align=right \
   \
   --add item clock.header popup.clock \
     --set clock.header icon=󰃤 label="CHRONICLES" width=260 align=center label.font="JetBrainsMono Nerd Font:Bold:13.0" label.color=$SYL_CYAN icon.color=$SYL_CYAN \

@@ -21,7 +21,125 @@ else
 fi
 
 CACHE_FILE="/tmp/sketchybar_weather_cache"
-GEO_CACHE_FILE="/tmp/sketchybar_weather_geo"
+LOCATIONS_CACHE_DIR="$HOME/.cache/sketchybar"
+LOCATIONS_CACHE_FILE="$LOCATIONS_CACHE_DIR/weather_locations.json"
+DIALOG="/usr/local/bin/dialog"
+JQ="/opt/homebrew/bin/jq"
+
+mkdir -p "$LOCATIONS_CACHE_DIR"
+[ -f "$LOCATIONS_CACHE_FILE" ] || echo '{}' > "$LOCATIONS_CACHE_FILE"
+
+# Look up a location key in persistent cache; prints "lat|lon|display_name"
+cache_get_location() {
+  local key="$1"
+  [ -z "$key" ] && return 1
+  "$JQ" -r --arg k "$key" '.[$k] // empty | "\(.latitude)|\(.longitude)|\(.display_name)"' "$LOCATIONS_CACHE_FILE" 2>/dev/null
+}
+
+# Save a resolved location into persistent cache
+cache_save_location() {
+  local key="$1" lat="$2" lon="$3" display="$4"
+  local tmp
+  tmp=$(mktemp)
+  if "$JQ" --arg k "$key" --arg lat "$lat" --arg lon "$lon" --arg d "$display" \
+    '.[$k] = {latitude: ($lat|tonumber), longitude: ($lon|tonumber), display_name: $d}' \
+    "$LOCATIONS_CACHE_FILE" > "$tmp" 2>/dev/null; then
+    mv "$tmp" "$LOCATIONS_CACHE_FILE"
+  else
+    rm -f "$tmp"
+  fi
+}
+
+# Interactive SwiftDialog location picker (writeup box + cached history)
+pick_location() {
+  sketchybar --set weather popup.drawing=off
+
+  local saved_list
+  saved_list=$("$JQ" -r 'keys[]' "$LOCATIONS_CACHE_FILE" 2>/dev/null | sort)
+
+  local dialog_args=(
+    --title "Weather Location"
+    --titlefont "size=16,weight=bold"
+    --appearance dark
+    --message "Type a city/place to search online, or pick a saved location below."
+    --hideicon
+    --textfield '{"title":"Location","name":"location","prompt":"e.g. Mumbai, London, Pilani"}'
+    --json
+    --button1text "Set Location"
+    --button2text "Cancel"
+    --width 500
+    --height 300
+    --ontop
+  )
+
+  if [ -n "$saved_list" ]; then
+    local select_cfg
+    select_cfg=$(printf '%s\n' "(Search typed location)" "$saved_list" | python3 -c 'import json,sys; vals=[l.rstrip("\n") for l in sys.stdin if l.strip()]; print(json.dumps({"title":"Saved locations","name":"saved","values":vals,"default":"(Search typed location)"}, ensure_ascii=False))')
+    dialog_args+=(--selectitem "$select_cfg")
+  fi
+
+  local input_json typed picked
+  input_json=$("$DIALOG" "${dialog_args[@]}" 2>/dev/null) || exit 0
+  typed=$(printf '%s' "$input_json" | "$JQ" -r '.location // empty' 2>/dev/null | xargs)
+  picked=$(printf '%s' "$input_json" | "$JQ" -r '.SelectedOption // .saved // empty' 2>/dev/null)
+
+  local target="$typed"
+  if [ -z "$target" ] && [ -n "$picked" ] && [ "$picked" != "(Search typed location)" ]; then
+    target="$picked"
+  fi
+  [ -z "$target" ] && exit 0
+
+  # Check persistent cache first
+  local cached
+  cached=$(cache_get_location "$target")
+  if [ -n "$cached" ] && [ "$cached" != "null|null|null" ]; then
+    printf '%s\n' "$target" > "$WEATHER_LOCATION_FILE"
+    rm -f "$CACHE_FILE"
+    WEATHER_LOCATION="$target"
+    fetch_weather
+    return 0
+  fi
+
+  # Query Open-Meteo geocoding database
+  local encoded_loc geo_json count
+  encoded_loc=$(python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$target" 2>/dev/null || printf '%s' "$target")
+  geo_json=$(curl -s -m 5 "https://geocoding-api.open-meteo.com/v1/search?name=${encoded_loc}&count=5" 2>/dev/null)
+  count=$(printf '%s' "$geo_json" | "$JQ" -r '.results | length // 0' 2>/dev/null)
+
+  if [ -z "$count" ] || [ "$count" -eq 0 ]; then
+    "$DIALOG" --notification --style pseudo-banner --title "Weather" --message "No location found for '$target'" >/dev/null 2>&1 || true
+    exit 1
+  fi
+
+  local idx=0
+  if [ "$count" -gt 1 ]; then
+    local options select_match match_json chosen
+    options=$(printf '%s' "$geo_json" | "$JQ" -r '.results | to_entries[] | "\(.key) | \(.value.name)\(if .value.admin1 then ", " + .value.admin1 else "" end)\(if .value.country then ", " + .value.country else "" end)"')
+    select_match=$(printf '%s\n' "$options" | python3 -c 'import json,sys; vals=[l.rstrip("\n") for l in sys.stdin if l.strip()]; print(json.dumps({"title":"Select matching location","name":"match","values":vals,"style":"list","required":True}, ensure_ascii=False))')
+    match_json=$("$DIALOG" --title "Weather Location" --titlefont "size=16,weight=bold" --appearance dark --message "" --hideicon --selectitem "$select_match" --json --button1text "Select" --button2text "Cancel" --width 560 --height 340 --ontop 2>/dev/null) || exit 0
+    chosen=$(printf '%s' "$match_json" | "$JQ" -r '.SelectedOption // .match // empty' 2>/dev/null)
+    idx="${chosen%% |*}"
+    [[ "$idx" =~ ^[0-9]+$ ]] || idx=0
+  fi
+
+  local lat lon name admin country display_name
+  lat=$(printf '%s' "$geo_json" | "$JQ" -r ".results[$idx].latitude // empty")
+  lon=$(printf '%s' "$geo_json" | "$JQ" -r ".results[$idx].longitude // empty")
+  name=$(printf '%s' "$geo_json" | "$JQ" -r ".results[$idx].name // empty")
+  admin=$(printf '%s' "$geo_json" | "$JQ" -r ".results[$idx].admin1 // empty")
+  country=$(printf '%s' "$geo_json" | "$JQ" -r ".results[$idx].country // empty")
+  display_name="$name"
+  [ -n "$admin" ] && display_name="$display_name, $admin"
+  [ -n "$country" ] && display_name="$display_name, $country"
+
+  if [ -n "$lat" ] && [ -n "$lon" ]; then
+    cache_save_location "$name" "$lat" "$lon" "$display_name"
+    printf '%s\n' "$name" > "$WEATHER_LOCATION_FILE"
+    rm -f "$CACHE_FILE"
+    WEATHER_LOCATION="$name"
+    fetch_weather
+  fi
+}
 
 # Compute approximate moon phase name from current date
 moon_phase_name() {
@@ -64,23 +182,24 @@ fetch_weather() {
   if [ -z "$loc" ]; then
     local ip_geo
     ip_geo=$(curl -s -m 4 "https://ipapi.co/json" 2>/dev/null)
-    lat=$(printf '%s' "$ip_geo" | jq -r '.latitude // empty' 2>/dev/null)
-    lon=$(printf '%s' "$ip_geo" | jq -r '.longitude // empty' 2>/dev/null)
-    resolved_name=$(printf '%s' "$ip_geo" | jq -r '.city // "Local"' 2>/dev/null)
-  elif [ -f "$GEO_CACHE_FILE" ] && [ "$(head -n 1 "$GEO_CACHE_FILE")" = "$loc" ]; then
-    lat=$(sed -n '2p' "$GEO_CACHE_FILE")
-    lon=$(sed -n '3p' "$GEO_CACHE_FILE")
-    resolved_name=$(sed -n '4p' "$GEO_CACHE_FILE")
+    lat=$(printf '%s' "$ip_geo" | "$JQ" -r '.latitude // empty' 2>/dev/null)
+    lon=$(printf '%s' "$ip_geo" | "$JQ" -r '.longitude // empty' 2>/dev/null)
+    resolved_name=$(printf '%s' "$ip_geo" | "$JQ" -r '.city // "Local"' 2>/dev/null)
   else
-    local encoded_loc
-    encoded_loc=$(python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$loc" 2>/dev/null || printf '%s' "$loc")
-    local geo_json
-    geo_json=$(curl -s -m 4 "https://geocoding-api.open-meteo.com/v1/search?name=${encoded_loc}&count=1" 2>/dev/null)
-    lat=$(printf '%s' "$geo_json" | jq -r '.results[0].latitude // empty' 2>/dev/null)
-    lon=$(printf '%s' "$geo_json" | jq -r '.results[0].longitude // empty' 2>/dev/null)
-    resolved_name=$(printf '%s' "$geo_json" | jq -r '.results[0].name // empty' 2>/dev/null)
-    if [ -n "$lat" ] && [ -n "$lon" ]; then
-      printf '%s\n%s\n%s\n%s\n' "$loc" "$lat" "$lon" "${resolved_name:-$loc}" > "$GEO_CACHE_FILE"
+    local cached
+    cached=$(cache_get_location "$loc")
+    if [ -n "$cached" ] && [ "$cached" != "null|null|null" ]; then
+      IFS='|' read -r lat lon resolved_name <<< "$cached"
+    else
+      local encoded_loc geo_json
+      encoded_loc=$(python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$loc" 2>/dev/null || printf '%s' "$loc")
+      geo_json=$(curl -s -m 4 "https://geocoding-api.open-meteo.com/v1/search?name=${encoded_loc}&count=1" 2>/dev/null)
+      lat=$(printf '%s' "$geo_json" | "$JQ" -r '.results[0].latitude // empty' 2>/dev/null)
+      lon=$(printf '%s' "$geo_json" | "$JQ" -r '.results[0].longitude // empty' 2>/dev/null)
+      resolved_name=$(printf '%s' "$geo_json" | "$JQ" -r '.results[0].name // empty' 2>/dev/null)
+      if [ -n "$lat" ] && [ -n "$lon" ]; then
+        cache_save_location "$loc" "$lat" "$lon" "${resolved_name:-$loc}"
+      fi
     fi
   fi
 
@@ -109,6 +228,10 @@ fetch_weather() {
     echo "$NEW_DATA" > "$CACHE_FILE"
   fi
 }
+
+if [ "${1:-}" = "pick_location" ]; then
+  pick_location
+fi
 
 # Fetch synchronously if cache doesn't exist yet or is corrupt/invalid
 if [ ! -f "$CACHE_FILE" ] || ! grep -q "|" "$CACHE_FILE" || grep -iqE "error|unknown|not found" "$CACHE_FILE"; then

@@ -208,10 +208,12 @@ def get_karabiner_shortcuts():
             "3": ("Switch Active Player: VLC", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh switch vlc"),
         },
         "Hyper Sublayer C (Capture)": {
-            "3": ("Vorssaint Fullscreen Screenshot (F13)", ""),
-            "4": ("Vorssaint Area Screenshot (F14)", ""),
-            "h": ("Vorssaint Recent Captures (F15)", ""),
-            "r": ("macOS Screen Record (Cmd+Shift+5)", ""),
+            "3": ("Vorssaint Fullscreen Screenshot (⌃⌥⌘S)", ""),
+            "4": ("Vorssaint Scrolling Screenshot (⌃⌥⌘A)", ""),
+            "w": ("Vorssaint Area Screenshot (⌃⌥⌘W)", ""),
+            "h": ("Vorssaint Recent Captures (⌃⌥⌘D)", ""),
+            "5": ("Send ⌃⌥⌘5", ""),
+            "c": ("Send ⌃⌥⌘C", ""),
         },
     }
 
@@ -255,7 +257,6 @@ def get_karabiner_shortcuts():
         {"keys": "Hyper + I / .", "action": "Delete Word Backward / Forward", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
         {"keys": "Hyper + ← / →", "action": "AeroSpace Workspace Prev / Next", "category": "Hyper: Direct", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace workspace prev", "source": "shell"},
         {"keys": "Hyper + Q", "action": "AeroSpace Close Window", "category": "Hyper: Direct", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace close", "source": "shell"},
-        {"keys": "Hyper + 3 / 4", "action": "Vorssaint Fullscreen / Area Screenshot (F13 / F14)", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
         {"keys": "Hyper + R", "action": "Open Vorssaint System & Media Wheel (F17)", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
         {"keys": "Hyper + ? (or /)", "action": "Open Shortcut Hub (This Dashboard)", "category": "Hyper: Direct", "app": "Karabiner", "command": "/Users/aaravshah2975/.config/cheatsheet/show-cheatsheet.sh", "source": "shell"},
         {"keys": "Hyper + NumLock", "action": "Keybee Cockpit", "category": "Hyper: Direct", "app": "Karabiner", "command": "~/.local/bin/keybee-status", "source": "shell"},
@@ -351,9 +352,13 @@ def get_vorssaint_shortcuts():
     items.extend([
         {"keys": "Opt + Space", "action": "Vorssaint Command Bar", "category": "Vorssaint: Global", "app": "Vorssaint", "command": "", "source": "shell"},
         {"keys": "Cmd + Tab", "action": "Vorssaint App Switcher", "category": "Vorssaint: Global", "app": "Vorssaint", "command": "", "source": "shell"},
-        {"keys": "Hyper + 3 (F13)", "action": "Vorssaint Fullscreen Screenshot", "category": "Vorssaint: Capture", "app": "Vorssaint", "command": "", "source": "shell"},
-        {"keys": "Hyper + 4 (F14)", "action": "Vorssaint Area Screenshot", "category": "Vorssaint: Capture", "app": "Vorssaint", "command": "", "source": "shell"},
-        {"keys": "Hyper + C > H (F15)", "action": "Vorssaint Recent Captures", "category": "Vorssaint: Capture", "app": "Vorssaint", "command": "", "source": "shell"},
+        {"keys": "Hyper + W (⌃⌥⇧⌘W)", "action": "Vorssaint Camera Preview", "category": "Vorssaint: Global", "app": "Vorssaint", "command": "", "source": "shell"},
+        {"keys": "Hyper + D (⌃⌥⇧⌘D)", "action": "Vorssaint Shelf", "category": "Vorssaint: Global", "app": "Vorssaint", "command": "", "source": "shell"},
+        {"keys": "Hyper + S (⌃⌥⇧⌘S)", "action": "Vorssaint Sound Output Switcher", "category": "Vorssaint: Global", "app": "Vorssaint", "command": "", "source": "shell"},
+        {"keys": "Hyper + C > 3 (⌃⌥⌘S)", "action": "Vorssaint Fullscreen Screenshot", "category": "Vorssaint: Capture", "app": "Vorssaint", "command": "", "source": "shell"},
+        {"keys": "Hyper + C > 4 (⌃⌥⌘A)", "action": "Vorssaint Scrolling Screenshot", "category": "Vorssaint: Capture", "app": "Vorssaint", "command": "", "source": "shell"},
+        {"keys": "Hyper + C > W (⌃⌥⌘W)", "action": "Vorssaint Area Screenshot", "category": "Vorssaint: Capture", "app": "Vorssaint", "command": "", "source": "shell"},
+        {"keys": "Hyper + C > H (⌃⌥⌘D)", "action": "Vorssaint Recent Captures", "category": "Vorssaint: Capture", "app": "Vorssaint", "command": "", "source": "shell"},
     ])
 
     def walk(children, prefix, profile_name):
@@ -655,7 +660,7 @@ def build_all(force=True):
     print(f"Loaded {len(aero)} AeroSpace, {len(karabiner)} Karabiner, {len(vorssaint)} Vorssaint, {len(tmux)} Tmux, {len(yazi)} Yazi, {len(ghostty)} Ghostty, {len(nvim)} Neovim, {len(helium)} Helium, {len(spotify)} Spotify, {len(vlc)} VLC, {len(mpv)} MPV, {len(books)} Books ({len(all_shortcuts)} total).")
     try:
         with open(CACHE_PATH, "w", encoding="utf-8") as f:
-            json.dump(all_shortcuts, f, indent=2)
+            json.dump(all_shortcuts, f, indent=2, ensure_ascii=False)
     except Exception as e:
         print(f"Error writing cache: {e}")
     return all_shortcuts

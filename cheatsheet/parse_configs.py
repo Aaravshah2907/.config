@@ -680,8 +680,18 @@ def get_yazi_shortcuts():
         print(f"Error parsing yazi shortcuts: {e}")
     return items
 
+GHOSTTY_CONFIG = Path("/Users/aaravshah2975/.config/ghostty/config")
+HYPER_HINTS_PATH = Path("/Users/aaravshah2975/.config/sketchybar/hyper_hints.sh")
+
+def _format_ghostty_keys(raw):
+    mod_map = {"cmd": "⌘", "super": "⌘", "ctrl": "⌃", "control": "⌃", "opt": "⌥", "alt": "⌥", "shift": "⇧"}
+    key_map = {"enter": "↵", "return": "↵", "space": "Space", "comma": ",", "period": ".", "plus": "+", "minus": "-"}
+    parts = [p.strip().lower() for p in raw.split("+") if p.strip()]
+    out = [mod_map.get(p, key_map.get(p, p.upper() if len(p) == 1 else p)) for p in parts]
+    return " ".join(out)
+
 def get_ghostty_shortcuts():
-    return [
+    items = [
         {"keys": "⌘ T", "action": "New Tab", "category": "Ghostty: Tabs & Windows", "app": "Ghostty", "command": "", "source": "app"},
         {"keys": "⌘ W", "action": "Close Surface / Tab", "category": "Ghostty: Tabs & Windows", "app": "Ghostty", "command": "", "source": "app"},
         {"keys": "⌘ D", "action": "Split Right", "category": "Ghostty: Splits", "app": "Ghostty", "command": "", "source": "app"},
@@ -693,6 +703,24 @@ def get_ghostty_shortcuts():
         {"keys": "⌘ ⌥ I", "action": "Toggle Terminal Inspector", "category": "Ghostty: Tools", "app": "Ghostty", "command": "", "source": "app"},
         {"keys": "⌘ ⇧ ,", "action": "Reload Configuration", "category": "Ghostty: Tools", "app": "Ghostty", "command": "", "source": "app"},
     ]
+    if not GHOSTTY_CONFIG.exists():
+        return items
+    by_keys = {it["keys"]: i for i, it in enumerate(items)}
+    for line in GHOSTTY_CONFIG.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or not line.startswith("keybind"):
+            continue
+        _, _, rhs = line.partition("=")
+        if "=" not in rhs:
+            continue
+        raw_keys, _, action = rhs.strip().partition("=")
+        keys = _format_ghostty_keys(raw_keys)
+        entry = {"keys": keys, "action": action.strip().replace("_", " "), "category": "Ghostty: Custom", "app": "Ghostty", "command": "", "source": "app"}
+        if keys in by_keys:
+            items[by_keys[keys]] = entry
+        else:
+            items.append(entry)
+    return items
 
 def get_neovim_shortcuts():
     return [
@@ -824,9 +852,53 @@ def get_cached_shortcuts(force=False):
     # Rebuild only when requested or missing
     return build_all()
 
+def _write_sketchybar_hyper_hints(karabiner_items):
+    """Sync sketchybar/hyper_hints.sh from parsed Karabiner items."""
+    sub_names = {"V": "vim", "T": "tabs", "W": "win", "M": "media", "C": "cap", "Space": "app"}
+    seen_subs = []
+    cap_parts = []
+    direct_parts = []
+    for it in karabiner_items:
+        cat = it.get("category", "")
+        keys = it.get("keys", "")
+        act = it.get("action", "")
+        if cat.startswith("Hyper Sublayer "):
+            sub = cat.replace("Hyper Sublayer ", "").replace(" (App)", "")
+            if sub in sub_names and sub not in seen_subs:
+                seen_subs.append(sub)
+        if cat == "Hyper Sublayer C" and " > " in keys:
+            k = keys.split(" > ", 1)[1].lower()
+            short = act.replace("Vorssaint ", "").replace(" Screenshot", "").replace(" Captures", "").split(" (")[0].lower()
+            cap_parts.append(f"{k}: {short}")
+        elif cat == "Hyper: Direct" and keys.startswith("Hyper + "):
+            k = keys.replace("Hyper + ", "")
+            short = act.replace("AeroSpace: ", "").replace("Open ", "").replace("Send ", "").split(" (")[0]
+            direct_parts.append(f"{k}: {short}")
+
+    sub_hint = "Sublayers: " + " · ".join(f"{'Space' if s == 'Space' else s.lower()}: {sub_names[s]}" for s in seen_subs)
+    cap_hint = " · ".join(cap_parts) + " · Esc: exit" if cap_parts else ""
+    direct_hint = "Direct: " + " · ".join(direct_parts) if direct_parts else ""
+
+    def _sh_escape(s):
+        return s.replace("'", "'\"'\"'")
+
+    lines = [
+        "# Auto-generated from karabiner.json by cheatsheet/parse_configs.py",
+        f"HYPER_SUBLAYERS_HINT='{_sh_escape(sub_hint)}'",
+        f"HYPER_DIRECT_HINT='{_sh_escape(direct_hint)}'",
+        f"HYPER_CAP_HINT='{_sh_escape(cap_hint)}'",
+        "",
+    ]
+    try:
+        HYPER_HINTS_PATH.write_text("\n".join(lines), encoding="utf-8")
+    except Exception as e:
+        print(f"Error writing hyper hints: {e}")
+
+
 def build_all(force=True):
     aero = get_aero_shortcuts()
     karabiner = get_karabiner_shortcuts()
+    _write_sketchybar_hyper_hints(karabiner)
     vorssaint = get_vorssaint_shortcuts()
     kando = get_kando_shortcuts()
     tmux = get_tmux_shortcuts()

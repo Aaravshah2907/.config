@@ -1,5 +1,6 @@
 #!/bin/bash
 source "$CONFIG_DIR/colors.sh"
+[ -f "$CONFIG_DIR/hyper_hints.sh" ] && source "$CONFIG_DIR/hyper_hints.sh"
 
 show_pill() {
     local icon="$1"
@@ -78,7 +79,7 @@ case "$SENDER" in
         ;;
     "CAP")
         show_pill "󰄀" "CAP" "$SPREN_HONOR" \
-            "3: fullscreen · 4: scrolling · w: area · h: recent · 5/c: ⌃⌥⌘5/C · Esc: exit"
+            "${HYPER_CAP_HINT:-3: fullscreen · 4: scrolling · w: area · h: recent · 5/c: ⌃⌥⌘5/C · Esc: exit}"
         ;;
     "OFF" | "")
         hide_pill
@@ -88,8 +89,8 @@ case "$SENDER" in
 "hyper_mode_change")
     if [ "$HYPER" = "ON" ]; then
         show_pill "󰌌" "HYPER" "$SYL_CYAN" \
-            "Sublayers: v: vim · t: tabs · w: win · m: media · c: cap · Space: app" \
-            "Direct: hjkl: arrows · y/p: word · 0: home · i/.: del · ←/→: space · q: close · r: wheel · /: hub"
+            "${HYPER_SUBLAYERS_HINT:-Sublayers: v: vim · t: tabs · w: win · m: media · c: cap · Space: app}" \
+            "${HYPER_DIRECT_HINT:-Direct: hjkl: arrows · y/p: word · 0: home · i/.: del · ←/→: space · q: close · r: wheel · /: hub}"
     else
         hide_pill
     fi

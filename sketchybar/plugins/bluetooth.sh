@@ -43,7 +43,7 @@ fi
 sketchybar --set "$NAME" icon="$ICON" icon.color="$COLOR" label="$LABEL" label.color="$COLOR" drawing="$DRAWING"
 
 # Clear popup
-sketchybar --remove '/bluetooth\.device\..*/'
+sketchybar --remove '/bluetooth\.device\..*/' 2>/dev/null
 
 # Add devices to popup
 if [ "$COUNT" -gt 0 ]; then

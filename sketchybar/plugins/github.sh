@@ -19,7 +19,7 @@ if [ "$SENDER" = "routine" ] || [ "$SENDER" = "forced" ]; then
     exit 0
   fi
   
-  NOTIFS=$(curl -s -H "Authorization: token $TOKEN" https://api.github.com/notifications | grep -c '"id":')
+  NOTIFS=$(curl -s -m 5 -H "Authorization: token $TOKEN" https://api.github.com/notifications | grep -c '"id":')
   PREV_COUNT=0
   [ -f /tmp/sketchybar_github_count ] && PREV_COUNT=$(cat /tmp/sketchybar_github_count)
   echo "$NOTIFS" > /tmp/sketchybar_github_count

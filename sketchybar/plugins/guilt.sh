@@ -5,7 +5,11 @@ source "$(dirname "$0")/battery_power.sh"
 
 STATE_FILE="/tmp/sketchybar_guilt.state"
 
-CURRENT_APP=$(osascript -e 'tell application "System Events" to get name of first application process whose frontmost is true' 2>/dev/null)
+if [ "$SENDER" = "front_app_switched" ] && [ -n "${INFO:-}" ]; then
+  CURRENT_APP="$INFO"
+else
+  CURRENT_APP=$(osascript -e 'tell application "System Events" to get name of first application process whose frontmost is true' 2>/dev/null)
+fi
 NOW=$(date +%s)
 
 # List of distracting apps (lowercase for easy matching)

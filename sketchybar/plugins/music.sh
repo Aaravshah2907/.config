@@ -158,15 +158,23 @@ if command -v rmpc >/dev/null 2>&1; then
   fi
 fi
 
-# 2. Spotify app
+# 2. Spotify app (single osascript call instead of 5 forks)
 if pgrep -x "Spotify" >/dev/null 2>&1; then
-  S_STATE=$(osascript -e 'tell application "Spotify" to get player state' 2>/dev/null)
+  S_RAW=$(osascript -e 'tell application "Spotify"
+    set st to player state as string
+    if st is "playing" or st is "paused" then
+      return st & "||" & (name of current track) & "||" & (artist of current track) & "||" & (player position as integer) & "||" & (duration of current track)
+    end if
+    return st
+  end tell' 2>/dev/null)
+  S_STATE="${S_RAW%%||*}"
   if [ "$S_STATE" = "playing" ] || [ "$S_STATE" = "paused" ]; then
     SPOT_STATE="$S_STATE"
-    S_TRACK=$(osascript -e 'tell application "Spotify" to get name of current track' 2>/dev/null)
-    S_ARTIST=$(osascript -e 'tell application "Spotify" to get artist of current track' 2>/dev/null)
-    S_POS=$(osascript -e 'tell application "Spotify" to get player position as integer' 2>/dev/null)
-    S_DUR_MS=$(osascript -e 'tell application "Spotify" to get duration of current track' 2>/dev/null)
+    S_REST="${S_RAW#*||}"
+    S_TRACK="${S_REST%%||*}"; S_REST="${S_REST#*||}"
+    S_ARTIST="${S_REST%%||*}"; S_REST="${S_REST#*||}"
+    S_POS="${S_REST%%||*}"
+    S_DUR_MS="${S_REST#*||}"
     SPOT_INFO="Spotify"
     if [[ "$S_POS" =~ ^[0-9]+$ ]] && [[ "$S_DUR_MS" =~ ^[0-9]+$ ]] && [ "$S_DUR_MS" -gt 0 ]; then
       SPOT_INFO=$(render_progress_bar "$S_POS" "$((S_DUR_MS / 1000))")
@@ -178,13 +186,19 @@ fi
 
 # 3. VLC (audiobooks / media)
 if pgrep -x "VLC" >/dev/null 2>&1; then
-  V_TITLE=$(osascript -e 'tell application "VLC" to get name of current item' 2>/dev/null)
+  V_RAW=$(osascript -e 'tell application "VLC"
+    set t to name of current item
+    if t is missing value then return ""
+    return (t as string) & "||" & (current time as integer) & "||" & (duration of current item as integer)
+  end tell' 2>/dev/null)
+  V_TITLE="${V_RAW%%||*}"
   if [ -n "$V_TITLE" ] && [ "$V_TITLE" != "missing value" ]; then
     V_PAUSED=$(osascript -e 'tell application "System Events" to tell process "VLC" to return (exists menu item "Pause" of menu "Playback" of menu bar 1)' 2>/dev/null)
     [ "$V_PAUSED" = "true" ] && VLC_STATE="playing" || VLC_STATE="paused"
     VLC_LABEL=$(echo "$V_TITLE" | sed 's/\.[^.]*$//')
-    V_ELAPSED=$(osascript -e 'tell application "VLC" to get current time' 2>/dev/null)
-    V_DUR=$(osascript -e 'tell application "VLC" to get duration of current item' 2>/dev/null)
+    V_REST="${V_RAW#*||}"
+    V_ELAPSED="${V_REST%%||*}"
+    V_DUR="${V_REST#*||}"
     if [[ "$V_ELAPSED" =~ ^[0-9]+$ ]] && [[ "$V_DUR" =~ ^[0-9]+$ ]] && [ "$V_DUR" -gt 0 ]; then
       VLC_INFO=$(render_progress_bar "$V_ELAPSED" "$V_DUR")
     else

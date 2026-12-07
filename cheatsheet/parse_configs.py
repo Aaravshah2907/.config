@@ -128,6 +128,139 @@ def get_aero_shortcuts():
             })
     return items
 
+MAC_KEYCODES = {
+    0: "A", 1: "S", 2: "D", 3: "F", 4: "H", 5: "G", 6: "Z", 7: "X", 8: "C", 9: "V",
+    11: "B", 12: "Q", 13: "W", 14: "E", 15: "R", 16: "Y", 17: "T", 18: "1", 19: "2",
+    20: "3", 21: "4", 22: "6", 23: "5", 24: "=", 25: "9", 26: "7", 27: "-", 28: "8",
+    29: "0", 30: "]", 31: "O", 32: "U", 33: "[", 34: "I", 35: "P", 37: "L", 38: "J",
+    39: "'", 40: "K", 41: ";", 42: "\\", 43: ",", 44: "/", 45: "N", 46: "M", 47: ".",
+    49: "Space", 50: "`", 51: "⌫", 53: "Esc", 64: "F17", 105: "F13", 106: "F16",
+    107: "F14", 113: "F15",
+}
+
+MOD_SYMBOLS = {
+    "control": "⌃", "left_control": "⌃", "right_control": "⌃",
+    "option": "⌥", "left_option": "⌥", "right_option": "⌥",
+    "shift": "⇧", "left_shift": "⇧", "right_shift": "⇧",
+    "command": "⌘", "left_command": "⌘", "right_command": "⌘",
+}
+
+KEY_LABELS = {
+    "spacebar": "Space", "hyphen": "-", "equal_sign": "=", "slash": "/",
+    "quote": "'", "period": ".", "comma": ",", "open_bracket": "[",
+    "close_bracket": "]", "grave_accent_and_tilde": "`",
+    "left_arrow": "←", "right_arrow": "→", "up_arrow": "↑", "down_arrow": "↓",
+    "delete_or_backspace": "⌫", "delete_forward": "⌦",
+    "keypad_num_lock": "NumLock", "print_screen": "PrintScreen",
+    "scroll_lock": "ScrollLock", "pause": "Pause", "insert": "Insert",
+    "application": "App", "button3": "Mouse Middle", "button4": "Mouse Button 4",
+    "button5": "Mouse Button 5",
+}
+
+
+def _format_mods(mods):
+    order = ["⌃", "⌥", "⇧", "⌘"]
+    seen = {MOD_SYMBOLS[m] for m in (mods or []) if m in MOD_SYMBOLS}
+    return "".join(s for s in order if s in seen)
+
+
+def _format_karabiner_key(key):
+    if not key:
+        return ""
+    return KEY_LABELS.get(key, key.upper() if len(key) == 1 else key.replace("_", " ").title())
+
+
+def _format_karabiner_combo(entry):
+    if "key_code" in entry:
+        return f"{_format_mods(entry.get('modifiers'))}{_format_karabiner_key(entry['key_code'])}"
+    if "pointing_button" in entry:
+        return _format_karabiner_key(entry["pointing_button"])
+    return ""
+
+
+def _format_plist_combo(raw):
+    if not raw or ":" not in raw:
+        return raw or ""
+    mods_str, code_str = raw.split(":", 1)
+    mods = _format_mods(mods_str.split("+"))
+    try:
+        key = MAC_KEYCODES.get(int(code_str), f"Key{code_str}")
+    except ValueError:
+        key = code_str
+    return f"{mods}{key}"
+
+
+def _read_vorssaint_combos():
+    """Return {combo: (action_name, category)} from com.vorssaint.utils.plist."""
+    combos = {}
+    if not VORSSAINT_PLIST.exists():
+        return combos
+    import plistlib
+    with open(VORSSAINT_PLIST, "rb") as f:
+        data = plistlib.load(f)
+
+    # shortcut: plist keys map (key_name, enabled_key, label, category)
+    plist_map = [
+        ("cameraPreviewShortcut", "featureAvailable.cameraPreview", "Vorssaint Camera Preview", "Vorssaint: Global"),
+        ("shelfShortcut", "shelfEnabled", "Vorssaint Shelf", "Vorssaint: Global"),
+        ("soundOutputSwitcherShortcut", "featureAvailable.soundOutputSwitcher", "Vorssaint Sound Output Switcher", "Vorssaint: Global"),
+        ("screenshotFullScreenShortcut", "screenshotFullScreenShortcutEnabled", "Vorssaint Fullscreen Screenshot", "Vorssaint: Capture"),
+        ("screenshotScrollingShortcut", "screenshotScrollingShortcutEnabled", "Vorssaint Scrolling Screenshot", "Vorssaint: Capture"),
+        ("screenshotShortcut", "screenshotShortcutEnabled", "Vorssaint Area Screenshot", "Vorssaint: Capture"),
+        ("recentCapturesShortcut", "recentCapturesShortcutEnabled", "Vorssaint Recent Captures", "Vorssaint: Capture"),
+    ]
+    for key, en_key, label, cat in plist_map:
+        if data.get(en_key, True) and data.get(key):
+            combos[_format_plist_combo(data[key])] = (label, cat)
+
+    raw_profiles = data.get("radialMenuProfiles")
+    if data.get("radialMenuEnabled", True) and raw_profiles:
+        profs = json.loads(raw_profiles.decode("utf-8") if isinstance(raw_profiles, bytes) else raw_profiles)
+        for prof in profs:
+            sc = prof.get("shortcut", "")
+            pname = prof.get("name") or "Radial"
+            if sc:
+                combos[_format_plist_combo(sc)] = (f"Open Vorssaint {pname}", "Vorssaint: Global")
+    return combos
+
+
+def _karabiner_trigger_map():
+    """Return {output_combo: [human_trigger, ...]} from karabiner.json."""
+    triggers = {}
+    if not KARABINER_PATH.exists():
+        return triggers
+    with open(KARABINER_PATH) as f:
+        rules = json.load(f).get("profiles", [{}])[0].get("complex_modifications", {}).get("rules", [])
+
+    for rule in rules:
+        desc = rule.get("description", "")
+        for manip in rule.get("manipulators", []):
+            conds = manip.get("conditions", [])
+            frm = manip.get("from", {})
+            key = _format_karabiner_key(frm.get("key_code") or frm.get("pointing_button"))
+            if not key:
+                continue
+
+            sub_var = next((c["name"] for c in conds if c.get("type") == "variable_if" and c.get("value") == 1), None)
+            if sub_var and sub_var.startswith("hyper_sublayer_"):
+                letter = "Space" if sub_var == "hyper_sublayer_app" else sub_var.split("_")[-1].upper()
+                trig = f"Hyper + {letter} > {key}"
+            elif sub_var == "hyper_mode":
+                trig = f"Hyper + {key}"
+            else:
+                trig = None
+
+            for entry in manip.get("to", []):
+                combo = _format_karabiner_combo(entry)
+                if combo and trig:
+                    triggers.setdefault(combo, []).append(trig)
+            for entry in manip.get("to_if_held_down", []):
+                combo = _format_karabiner_combo(entry)
+                if combo:
+                    triggers.setdefault(combo, []).append(f"{key} Hold")
+    return triggers
+
+
 def get_karabiner_shortcuts():
     items = []
     if not KARABINER_PATH.exists():
@@ -137,148 +270,232 @@ def get_karabiner_shortcuts():
         data = json.load(f)
 
     rules = data.get("profiles", [{}])[0].get("complex_modifications", {}).get("rules", [])
-    
-    # 1. Dual Role Keys
-    items.append({
-        "keys": "Caps Lock (All Keyboards)",
-        "action": "Tap (<150ms): Caps Lock | Hold (≥150ms) or Chord: Latched Hyper Mode | Exit: Esc or Caps Lock",
-        "category": "Hyper: Dual-Role",
-        "app": "Karabiner",
-        "command": "",
-        "source": "shell"
-    })
+    vorssaint_combos = _read_vorssaint_combos()
 
-    # Sublayers definitions with descriptions
-    sublayer_defs = {
-        "Hyper Sublayer V (Sticky Vim Motions)": {
-            "h": ("Move Left (Shift+H: Select Left)", ""),
-            "j": ("Move Down (Shift+J: Select Down)", ""),
-            "k": ("Move Up (Shift+K: Select Up)", ""),
-            "l": ("Move Right (Shift+L: Select Right)", ""),
-            "w": ("Word Forward (Shift+W: Select Word)", ""),
-            "b": ("Word Backward (Shift+B: Select Word)", ""),
-            "e": ("End of Word", ""),
-            "0": ("Line Start", ""),
-            "4": ("Line End ($)", ""),
-            "g": ("Top of Document (Shift+G: Bottom)", ""),
-            "x": ("Delete Forward", ""),
-            "d": ("Delete Word (Shift+D: Kill to EOL)", ""),
-            "y": ("Copy (Cmd+C)", ""),
-            "p": ("Paste (Cmd+V)", ""),
-            "u": ("Undo (Cmd+Z)", ""),
-            "r": ("Redo (Ctrl+R -> Cmd+Shift+Z)", ""),
-            "i": ("Exit Vim Sublayer", ""),
+    # Optional friendly descriptions for keys/commands; anything unlisted still renders dynamically
+    sublayer_descriptions = {
+        "V": {
+            "h": "Move Left (Shift+H: Select Left)", "j": "Move Down (Shift+J: Select Down)",
+            "k": "Move Up (Shift+K: Select Up)", "l": "Move Right (Shift+L: Select Right)",
+            "w": "Word Forward (Shift+W: Select Word)", "b": "Word Backward (Shift+B: Select Word)",
+            "e": "End of Word", "0": "Line Start", "4": "Line End ($)",
+            "g": "Top of Document (Shift+G: Bottom)", "x": "Delete Forward",
+            "d": "Delete Word (Shift+D: Kill to EOL)", "y": "Copy (Cmd+C)",
+            "p": "Paste (Cmd+V)", "u": "Undo (Cmd+Z)", "r": "Redo (Cmd+Shift+Z)",
+            "i": "Exit Vim Sublayer",
         },
-        "Hyper Sublayer T (Tabs Navigation)": {
-            "h": ("Previous Tab", ""),
-            "l": ("Next Tab", ""),
-            "w": ("Close Tab", ""),
-            "t": ("New Tab", ""),
-            "r": ("Hard Reload Tab", ""),
-            "u": ("Reopen Closed Tab", ""),
-            "d": ("Toggle Developer Tools", ""),
+        "T": {
+            "h": "Previous Tab", "l": "Next Tab", "w": "Close Tab", "t": "New Tab",
+            "r": "Hard Reload Tab", "u": "Reopen Closed Tab", "d": "Toggle Developer Tools",
         },
-        "Hyper Sublayer W (Window & Layout)": {
-            "h": ("Join Window Left", "/opt/homebrew/bin/aerospace join-with left"),
-            "j": ("Join Window Down", "/opt/homebrew/bin/aerospace join-with down"),
-            "k": ("Join Window Up", "/opt/homebrew/bin/aerospace join-with up"),
-            "l": ("Join Window Right", "/opt/homebrew/bin/aerospace join-with right"),
-            "f": ("Toggle Fullscreen", "/opt/homebrew/bin/aerospace fullscreen"),
-            "t": ("Toggle Float / Tile", "/opt/homebrew/bin/aerospace layout floating tiling"),
-            "b": ("Balance Sizes", "/opt/homebrew/bin/aerospace balance-sizes"),
-            "s": ("Horizontal Split", "/opt/homebrew/bin/aerospace layout horizontal"),
-            "v": ("Vertical Split", "/opt/homebrew/bin/aerospace layout vertical"),
-            "q": ("Close Window", "/opt/homebrew/bin/aerospace close"),
-            "hyphen": ("Resize Smart -50", "/opt/homebrew/bin/aerospace resize smart -50"),
-            "equal_sign": ("Resize Smart +50", "/opt/homebrew/bin/aerospace resize smart +50"),
+        "W": {
+            "h": "Join Window Left", "j": "Join Window Down", "k": "Join Window Up",
+            "l": "Join Window Right", "f": "Toggle Fullscreen", "t": "Toggle Float / Tile",
+            "b": "Balance Sizes", "s": "Horizontal Split", "v": "Vertical Split",
+            "q": "Close Window", "hyphen": "Resize Smart -50", "equal_sign": "Resize Smart +50",
         },
-        "Hyper Sublayer M (Media & Audio)": {
-            "spacebar": ("Play / Pause (mpd/Spotify/VLC)", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh toggle"),
-            "p": ("Play / Pause (mpd/Spotify/VLC)", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh toggle"),
-            "n": ("Next Track", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh next"),
-            "l": ("Next Track", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh next"),
-            "b": ("Previous Track", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh prev"),
-            "h": ("Previous Track", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh prev"),
-            "k": ("Volume Up", ""),
-            "j": ("Volume Down", ""),
-            "m": ("Mute Toggle", ""),
-            "r": ("MPD Random Toggle", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh random"),
-            "1": ("Switch Active Player: MPD", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh switch mpd"),
-            "2": ("Switch Active Player: Spotify", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh switch spotify"),
-            "3": ("Switch Active Player: VLC", "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh switch vlc"),
-        },
-        "Hyper Sublayer C (Capture)": {
-            "3": ("Vorssaint Fullscreen Screenshot (⌃⌥⌘S)", ""),
-            "4": ("Vorssaint Scrolling Screenshot (⌃⌥⌘A)", ""),
-            "w": ("Vorssaint Area Screenshot (⌃⌥⌘W)", ""),
-            "h": ("Vorssaint Recent Captures (⌃⌥⌘D)", ""),
-            "5": ("Send ⌃⌥⌘5", ""),
-            "c": ("Send ⌃⌥⌘C", ""),
+        "M": {
+            "spacebar": "Play / Pause (mpd/Spotify/VLC)", "p": "Play / Pause (mpd/Spotify/VLC)",
+            "n": "Next Track", "l": "Next Track", "b": "Previous Track", "h": "Previous Track",
+            "k": "Volume Up", "j": "Volume Down", "m": "Mute Toggle", "r": "MPD Random Toggle",
+            "1": "Switch Active Player: MPD", "2": "Switch Active Player: Spotify",
+            "3": "Switch Active Player: VLC",
         },
     }
 
+    app_bundle_names = [
+        ("ghostty", "Ghostty"), ("helium", "Helium"), ("VSCode", "VS Code"),
+        ("vlc", "VLC"), ("iBooksX", "Books"),
+    ]
+
+    def _extract_cmd(entries):
+        for entry in entries or []:
+            cmd = entry.get("shell_command", "")
+            if cmd and "sketchybar --trigger hyper_" not in cmd:
+                return cmd
+        return ""
+
+    def _describe_entries(entries):
+        cmd = _extract_cmd(entries)
+        if cmd:
+            if "aerospace_toggle.sh" in cmd:
+                return "Toggle AeroSpace (Exam Mode)", cmd
+            if "aerospace " in cmd:
+                sub = cmd.split("aerospace ", 1)[1].strip()
+                return f"AeroSpace: {sub}", cmd
+            if "media_control.sh " in cmd:
+                return f"Media: {cmd.split('media_control.sh ', 1)[1].strip()}", cmd
+            if "show-cheatsheet.sh" in cmd:
+                return "Open Shortcut Hub", cmd
+            if "osascript" in cmd and "output volume" in cmd:
+                return ("Volume Up" if "+ 6" in cmd or "+6" in cmd else "Volume Down"), cmd
+            return Path(cmd.split()[0]).stem.replace("-", " ").replace("_", " ").title(), cmd
+
+        for entry in entries or []:
+            combo = _format_karabiner_combo(entry)
+            if combo:
+                if combo in vorssaint_combos:
+                    return f"{vorssaint_combos[combo][0]} ({combo})", ""
+                return f"Send {combo}", ""
+        return "", ""
+
     for rule in rules:
         desc = rule.get("description", "")
-        for sname, mappings in sublayer_defs.items():
-            if sname in desc:
-                letter = desc.split()[2]
-                cat = f"Hyper Sublayer {letter}"
-                seen_keys = set()
-                for manip in rule.get("manipulators", []):
-                    k = manip.get("from", {}).get("key_code", "")
-                    if k in mappings and k not in seen_keys:
-                        seen_keys.add(k)
-                        action_name, cmd = mappings[k]
-                        disp_k = {"spacebar": "Space", "hyphen": "-", "equal_sign": "="}.get(k, k.upper())
-                        items.append({
-                            "keys": f"Hyper + {letter} > {disp_k}",
-                            "action": action_name,
-                            "category": cat,
-                            "app": "Karabiner",
-                            "command": cmd,
-                            "source": "shell"
-                        })
+        manips = rule.get("manipulators", [])
 
-    # App-Aware Sublayer (Hyper + Space)
-    items.extend([
-        {"keys": "Hyper + Space > S / V / N / K", "action": "Terminal: Split Right / Down / New Tab / Clear", "category": "Hyper Sublayer Space (App)", "app": "Ghostty", "command": "", "source": "shell"},
-        {"keys": "Hyper + Space > U / R / P / D / 0", "action": "Browser: Reopen / Hard Reload / Private / DevTools / Reset Zoom", "category": "Hyper Sublayer Space (App)", "app": "Helium", "command": "", "source": "shell"},
-        {"keys": "Hyper + Space > F / P / O / G / T / B", "action": "Code: Format / Palette / Quick Open / Find / Terminal / Sidebar", "category": "Hyper Sublayer Space (App)", "app": "VS Code", "command": "", "source": "shell"},
-        {"keys": "Hyper + Space > F / H / L / [ / ] / S", "action": "VLC: Fullscreen / Jump ±10s / Speed ± / Subtitles", "category": "Hyper Sublayer Space (App)", "app": "VLC", "command": "", "source": "shell"},
-        {"keys": "Hyper + Space > B / H / F / T", "action": "Reader: Bookmark / Highlight / Fit / TOC", "category": "Hyper Sublayer Space (App)", "app": "Books", "command": "", "source": "shell"},
-        {"keys": "Hyper + Space > Space", "action": "Open Vorssaint Cockpit (F16)", "category": "Hyper Sublayer Space (App)", "app": "Karabiner", "command": "", "source": "shell"},
-    ])
+        if "Exit Hyper" in desc or "Volume Up/Down" in desc:
+            continue
 
-    # Direct Hyper Nav
-    items.extend([
-        {"keys": "Hyper + H / J / K / L", "action": "Cursor Navigation (← ↓ ↑ →, keeps Hyper latched)", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
-        {"keys": "Hyper + Y / P", "action": "Word Jump Left / Right", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
-        {"keys": "Hyper + 0 / $", "action": "Line Start / End", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
-        {"keys": "Hyper + I / .", "action": "Delete Word Backward / Forward", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
-        {"keys": "Hyper + ← / →", "action": "AeroSpace Workspace Prev / Next", "category": "Hyper: Direct", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace workspace prev", "source": "shell"},
-        {"keys": "Hyper + Q", "action": "AeroSpace Close Window", "category": "Hyper: Direct", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace close", "source": "shell"},
-        {"keys": "Hyper + R", "action": "Open Vorssaint System & Media Wheel (F17)", "category": "Hyper: Direct", "app": "Karabiner", "command": "", "source": "shell"},
-        {"keys": "Hyper + ? (or /)", "action": "Open Shortcut Hub (This Dashboard)", "category": "Hyper: Direct", "app": "Karabiner", "command": "/Users/aaravshah2975/.config/cheatsheet/show-cheatsheet.sh", "source": "shell"},
-        {"keys": "Hyper + NumLock", "action": "Keybee Cockpit", "category": "Hyper: Direct", "app": "Karabiner", "command": "~/.local/bin/keybee-status", "source": "shell"},
-        {"keys": "Hyper + Insert", "action": "Open Shortcut Hub", "category": "Hyper: Direct", "app": "Karabiner", "command": "/Users/aaravshah2975/.config/cheatsheet/show-cheatsheet.sh", "source": "shell"},
-    ])
+        if "Hyper Key: Caps Lock" in desc:
+            items.append({
+                "keys": "Caps Lock (All Keyboards)",
+                "action": "Tap: Caps Lock | Hold or Chord: Latched Hyper Mode | Exit: Esc or Caps Lock",
+                "category": "Hyper: Dual-Role",
+                "app": "Karabiner",
+                "command": "",
+                "source": "shell",
+            })
+            continue
 
-    # Keybee Hardware Keys & Mouse Buttons
-    items.extend([
-        {"keys": "Keybee F11", "action": "Lock Screen (Ctrl+Cmd+Q)", "category": "Keybee Keys", "app": "Karabiner", "command": "~/.local/bin/lock-screen.sh", "source": "shell"},
-        {"keys": "Keybee PrintScreen", "action": "Screenshot (Cmd+Shift+5)", "category": "Keybee Keys", "app": "Karabiner", "command": "screencapture -i", "source": "shell"},
-        {"keys": "Keybee ScrollLock", "action": "Toggle Do Not Disturb", "category": "Keybee Keys", "app": "Karabiner", "command": "~/.local/bin/toggle_dnd.sh", "source": "shell"},
-        {"keys": "Keybee Pause", "action": "Panic Mode", "category": "Keybee Keys", "app": "Karabiner", "command": "~/.local/bin/panic-mode", "source": "shell"},
-        {"keys": "Keybee App + A", "action": "Toggle AirDrop", "category": "Keybee Keys", "app": "Karabiner", "command": "~/.local/bin/toggle-airdrop", "source": "shell"},
-        {"keys": "Keybee App + L", "action": "Toggle LocalSend", "category": "Keybee Keys", "app": "Karabiner", "command": "~/.local/bin/toggle-localsend", "source": "shell"},
-        {"keys": "Keybee App + N", "action": "Toggle NearDrop", "category": "Keybee Keys", "app": "Karabiner", "command": "~/.local/bin/toggle-neardrop", "source": "shell"},
-        {"keys": "Mouse Middle Click", "action": "Tap: Escape (New Tab in Helium/Phi) | Hold: Vorssaint Cockpit (F16)", "category": "Mouse Buttons", "app": "Karabiner", "command": "", "source": "shell"},
-        {"keys": "Mouse Button 4", "action": "Tap: Back (Ctrl+- in Code) | Hold: AeroSpace Prev Space", "category": "Mouse Buttons", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace workspace prev", "source": "shell"},
-        {"keys": "Mouse Button 5", "action": "Tap: Forward (Ctrl+Shift+- in Code) | Hold: AeroSpace Next Space", "category": "Mouse Buttons", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace workspace next", "source": "shell"},
-        {"keys": "Mouse Button 4 + 5", "action": "Media Play / Pause (mpd/Spotify/VLC)", "category": "Mouse Buttons", "app": "Karabiner", "command": "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh toggle", "source": "shell"},
-        {"keys": "Hyper + Mouse Middle", "action": "AeroSpace Toggle Fullscreen", "category": "Mouse Buttons", "app": "Karabiner", "command": "/opt/homebrew/bin/aerospace fullscreen", "source": "shell"},
-        {"keys": "Hyper + Mouse Button 4 / 5", "action": "Move Window to Prev / Next Space", "category": "Mouse Buttons", "app": "Karabiner", "command": "", "source": "shell"},
-    ])
+        if desc.startswith("Hyper Sublayer ") and "Space" not in desc:
+            letter = desc.split()[2]
+            var_name = f"hyper_sublayer_{letter.lower()}"
+            seen = set()
+            for manip in manips:
+                conds = manip.get("conditions", [])
+                if not any(c.get("type") == "variable_if" and c.get("name") == var_name and c.get("value") == 1 for c in conds):
+                    continue
+                frm = manip.get("from", {})
+                k = frm.get("key_code", "")
+                if not k or k in seen:
+                    continue
+                if letter == "V" and k in "12356789":
+                    continue
+                seen.add(k)
+                action, cmd = _describe_entries(manip.get("to"))
+                friendly = sublayer_descriptions.get(letter, {}).get(k)
+                if friendly:
+                    action = friendly
+                items.append({
+                    "keys": f"Hyper + {letter} > {_format_karabiner_key(k)}",
+                    "action": action,
+                    "category": f"Hyper Sublayer {letter}",
+                    "app": "Karabiner",
+                    "command": cmd,
+                    "source": "shell",
+                })
+            continue
+
+        if "Hyper Sublayer Space" in desc:
+            for manip in manips:
+                conds = manip.get("conditions", [])
+                if not any(c.get("type") == "variable_if" and c.get("name") == "hyper_sublayer_app" and c.get("value") == 1 for c in conds):
+                    continue
+                k = manip.get("from", {}).get("key_code", "")
+                if not k:
+                    continue
+                app_name = "Karabiner"
+                for c in conds:
+                    if c.get("type") == "frontmost_application_if":
+                        bundles = " ".join(c.get("bundle_identifiers", []))
+                        app_name = next((name for pat, name in app_bundle_names if pat in bundles), "App")
+                        break
+                action, cmd = _describe_entries(manip.get("to"))
+                items.append({
+                    "keys": f"Hyper + Space > {_format_karabiner_key(k)}",
+                    "action": action,
+                    "category": "Hyper Sublayer Space (App)",
+                    "app": app_name,
+                    "command": cmd,
+                    "source": "shell",
+                })
+            continue
+
+        if "Hyper Direct" in desc:
+            for manip in manips:
+                k = manip.get("from", {}).get("key_code", "")
+                if not k:
+                    continue
+                action, cmd = _describe_entries(manip.get("to"))
+                items.append({
+                    "keys": f"Hyper + {_format_karabiner_key(k)}",
+                    "action": action,
+                    "category": "Hyper: Direct",
+                    "app": "Karabiner",
+                    "command": cmd,
+                    "source": "shell",
+                })
+            continue
+
+        if "Keybee" in desc or "Application key shortcuts" in desc:
+            for manip in manips:
+                k = manip.get("from", {}).get("key_code", "")
+                if not k or k == "application":
+                    continue
+                conds = manip.get("conditions", [])
+                is_app = any(c.get("type") == "variable_if" and c.get("name") == "application_mode" for c in conds)
+                prefix = "Keybee App + " if is_app else "Keybee "
+                action, cmd = _describe_entries(manip.get("to"))
+                items.append({
+                    "keys": f"{prefix}{_format_karabiner_key(k)}",
+                    "action": action,
+                    "category": "Keybee Keys",
+                    "app": "Karabiner",
+                    "command": cmd,
+                    "source": "shell",
+                })
+            continue
+
+        if "Mouse:" in desc:
+            seen_mouse = set()
+            for manip in manips:
+                frm = manip.get("from", {})
+                conds = manip.get("conditions", [])
+                is_hyper = any(c.get("type") == "variable_if" and c.get("name") == "hyper_mode" for c in conds)
+                if "simultaneous" in frm:
+                    key_label = " + ".join(_format_karabiner_key(x.get("pointing_button")) for x in frm["simultaneous"])
+                else:
+                    btn = _format_karabiner_key(frm.get("pointing_button"))
+                    if not btn:
+                        continue
+                    key_label = f"Hyper + {btn}" if is_hyper else btn
+
+                if manip.get("to"):
+                    action, cmd = _describe_entries(manip.get("to"))
+                else:
+                    tap_act, tap_cmd = _describe_entries(manip.get("to_if_alone"))
+                    hold_act, hold_cmd = _describe_entries(manip.get("to_if_held_down"))
+                    action = f"Tap: {tap_act} | Hold: {hold_act}"
+                    cmd = hold_cmd or tap_cmd
+
+                sig = (key_label, action)
+                if sig in seen_mouse:
+                    continue
+                seen_mouse.add(sig)
+                items.append({
+                    "keys": key_label,
+                    "action": action,
+                    "category": "Mouse Buttons",
+                    "app": "Karabiner",
+                    "command": cmd,
+                    "source": "shell",
+                })
+            continue
+
+        if "Toggle AeroSpace" in desc:
+            for manip in manips:
+                frm = manip.get("from", {})
+                mods = _format_mods(frm.get("modifiers", {}).get("mandatory", []))
+                k = _format_karabiner_key(frm.get("key_code", ""))
+                action, cmd = _describe_entries(manip.get("to"))
+                items.append({
+                    "keys": f"{mods} {k}".strip(),
+                    "action": action,
+                    "category": "Hyper: Direct",
+                    "app": "Karabiner",
+                    "command": cmd,
+                    "source": "shell",
+                })
 
     return items
 
@@ -339,27 +556,36 @@ def get_vorssaint_shortcuts():
     import plistlib
     with open(VORSSAINT_PLIST, "rb") as f:
         data = plistlib.load(f)
+
+    triggers = _karabiner_trigger_map()
+    for combo, (label, cat) in _read_vorssaint_combos().items():
+        if cat == "Vorssaint: Global" and label.startswith("Open Vorssaint "):
+            continue  # Radial menu items below already expand this profile
+        trigs = triggers.get(combo)
+        if trigs:
+            keys = f"{' / '.join(dict.fromkeys(trigs))} ({combo})"
+        elif combo.startswith("⌃⌥⇧⌘"):
+            keys = f"Hyper + {combo[4:]} ({combo})"
+        else:
+            keys = combo
+        items.append({
+            "keys": keys,
+            "action": label,
+            "category": cat,
+            "app": "Vorssaint",
+            "command": "",
+            "source": "shell",
+        })
+
+    if data.get("commandBarShortcutEnabled", True):
+        items.append({"keys": "Opt + Space", "action": "Vorssaint Command Bar", "category": "Vorssaint: Global", "app": "Vorssaint", "command": "", "source": "shell"})
+    if data.get("featureAvailable.switcher", True):
+        items.append({"keys": "Cmd + Tab", "action": "Vorssaint App Switcher", "category": "Vorssaint: Global", "app": "Vorssaint", "command": "", "source": "shell"})
+
     raw = data.get("radialMenuProfiles")
-    if not raw:
+    if not raw or not data.get("radialMenuEnabled", True):
         return items
     profiles = json.loads(raw.decode("utf-8")) if isinstance(raw, bytes) else json.loads(raw)
-
-    shortcut_labels = {
-        "control+option+shift+command:106": "Mouse3 Hold / Hyper+Space > Space (Cockpit)",
-        "control+option+shift+command:64": "Hyper+R (System & Media)",
-    }
-
-    items.extend([
-        {"keys": "Opt + Space", "action": "Vorssaint Command Bar", "category": "Vorssaint: Global", "app": "Vorssaint", "command": "", "source": "shell"},
-        {"keys": "Cmd + Tab", "action": "Vorssaint App Switcher", "category": "Vorssaint: Global", "app": "Vorssaint", "command": "", "source": "shell"},
-        {"keys": "Hyper + W (⌃⌥⇧⌘W)", "action": "Vorssaint Camera Preview", "category": "Vorssaint: Global", "app": "Vorssaint", "command": "", "source": "shell"},
-        {"keys": "Hyper + D (⌃⌥⇧⌘D)", "action": "Vorssaint Shelf", "category": "Vorssaint: Global", "app": "Vorssaint", "command": "", "source": "shell"},
-        {"keys": "Hyper + S (⌃⌥⇧⌘S)", "action": "Vorssaint Sound Output Switcher", "category": "Vorssaint: Global", "app": "Vorssaint", "command": "", "source": "shell"},
-        {"keys": "Hyper + C > 3 (⌃⌥⌘S)", "action": "Vorssaint Fullscreen Screenshot", "category": "Vorssaint: Capture", "app": "Vorssaint", "command": "", "source": "shell"},
-        {"keys": "Hyper + C > 4 (⌃⌥⌘A)", "action": "Vorssaint Scrolling Screenshot", "category": "Vorssaint: Capture", "app": "Vorssaint", "command": "", "source": "shell"},
-        {"keys": "Hyper + C > W (⌃⌥⌘W)", "action": "Vorssaint Area Screenshot", "category": "Vorssaint: Capture", "app": "Vorssaint", "command": "", "source": "shell"},
-        {"keys": "Hyper + C > H (⌃⌥⌘D)", "action": "Vorssaint Recent Captures", "category": "Vorssaint: Capture", "app": "Vorssaint", "command": "", "source": "shell"},
-    ])
 
     def walk(children, prefix, profile_name):
         for child in children:
@@ -375,12 +601,14 @@ def get_vorssaint_shortcuts():
                     "category": f"Vorssaint: {profile_name}",
                     "app": "Vorssaint",
                     "command": cmd,
-                    "source": "shell"
+                    "source": "shell",
                 })
 
     for prof in profiles:
         pname = prof.get("name") or "Radial"
-        sc = shortcut_labels.get(prof.get("shortcut", ""), prof.get("shortcut", ""))
+        combo = _format_plist_combo(prof.get("shortcut", ""))
+        trigs = triggers.get(combo)
+        sc = f"{' / '.join(dict.fromkeys(trigs))} ({pname})" if trigs else f"{combo} ({pname})"
         walk(prof.get("items", []), sc, pname)
 
     return items

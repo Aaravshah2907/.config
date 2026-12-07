@@ -536,8 +536,72 @@
     "source": "shell"
   },
   {
+    "keys": "⌥ '",
+    "action": "Toggle AeroSpace (Exam Mode)",
+    "category": "Hyper: Direct",
+    "app": "Karabiner",
+    "command": "SENDER=mouse.clicked /Users/aaravshah2975/.config/sketchybar/plugins/aerospace_toggle.sh",
+    "source": "shell"
+  },
+  {
+    "keys": "Keybee F11",
+    "action": "Send ⌃⌘Q",
+    "category": "Keybee Keys",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Keybee PrintScreen",
+    "action": "Send ⇧⌘5",
+    "category": "Keybee Keys",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Keybee ScrollLock",
+    "action": "Toggle Dnd",
+    "category": "Keybee Keys",
+    "app": "Karabiner",
+    "command": "~/.local/bin/toggle_dnd.sh",
+    "source": "shell"
+  },
+  {
+    "keys": "Keybee Pause",
+    "action": "Panic Mode",
+    "category": "Keybee Keys",
+    "app": "Karabiner",
+    "command": "~/.local/bin/panic-mode",
+    "source": "shell"
+  },
+  {
+    "keys": "Keybee App + A",
+    "action": "Toggle Airdrop",
+    "category": "Keybee Keys",
+    "app": "Karabiner",
+    "command": "~/.local/bin/toggle-airdrop",
+    "source": "shell"
+  },
+  {
+    "keys": "Keybee App + L",
+    "action": "Toggle Localsend",
+    "category": "Keybee Keys",
+    "app": "Karabiner",
+    "command": "~/.local/bin/toggle-localsend",
+    "source": "shell"
+  },
+  {
+    "keys": "Keybee App + N",
+    "action": "Toggle Neardrop",
+    "category": "Keybee Keys",
+    "app": "Karabiner",
+    "command": "~/.local/bin/toggle-neardrop",
+    "source": "shell"
+  },
+  {
     "keys": "Caps Lock (All Keyboards)",
-    "action": "Tap (<150ms): Caps Lock | Hold (≥150ms) or Chord: Latched Hyper Mode | Exit: Esc or Caps Lock",
+    "action": "Tap: Caps Lock | Hold or Chord: Latched Hyper Mode | Exit: Esc or Caps Lock",
     "category": "Hyper: Dual-Role",
     "app": "Karabiner",
     "command": "",
@@ -665,7 +729,15 @@
   },
   {
     "keys": "Hyper + V > R",
-    "action": "Redo (Ctrl+R -> Cmd+Shift+Z)",
+    "action": "Redo (Cmd+Shift+Z)",
+    "category": "Hyper Sublayer V",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + V > /",
+    "action": "",
     "category": "Hyper Sublayer V",
     "app": "Karabiner",
     "command": "",
@@ -674,6 +746,94 @@
   {
     "keys": "Hyper + V > I",
     "action": "Exit Vim Sublayer",
+    "category": "Hyper Sublayer V",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + V > A",
+    "action": "Send Vk None",
+    "category": "Hyper Sublayer V",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + V > C",
+    "action": "Send Vk None",
+    "category": "Hyper Sublayer V",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + V > F",
+    "action": "Send Vk None",
+    "category": "Hyper Sublayer V",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + V > M",
+    "action": "Send Vk None",
+    "category": "Hyper Sublayer V",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + V > N",
+    "action": "Send Vk None",
+    "category": "Hyper Sublayer V",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + V > O",
+    "action": "Send Vk None",
+    "category": "Hyper Sublayer V",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + V > Q",
+    "action": "Send Vk None",
+    "category": "Hyper Sublayer V",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + V > S",
+    "action": "Send Vk None",
+    "category": "Hyper Sublayer V",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + V > T",
+    "action": "Send Vk None",
+    "category": "Hyper Sublayer V",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + V > V",
+    "action": "Send Vk None",
+    "category": "Hyper Sublayer V",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + V > Z",
+    "action": "Send Vk None",
     "category": "Hyper Sublayer V",
     "app": "Karabiner",
     "command": "",
@@ -908,7 +1068,15 @@
     "action": "Volume Up",
     "category": "Hyper Sublayer M",
     "app": "Karabiner",
-    "command": "",
+    "command": "osascript -e 'set volume output volume ((output volume of (get volume settings)) + 6)' && /opt/homebrew/bin/sketchybar --trigger volume_change",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + M > =",
+    "action": "Volume Up",
+    "category": "Hyper Sublayer M",
+    "app": "Karabiner",
+    "command": "osascript -e 'set volume output volume ((output volume of (get volume settings)) + 6)' && /opt/homebrew/bin/sketchybar --trigger volume_change",
     "source": "shell"
   },
   {
@@ -916,7 +1084,15 @@
     "action": "Volume Down",
     "category": "Hyper Sublayer M",
     "app": "Karabiner",
-    "command": "",
+    "command": "osascript -e 'set volume output volume ((output volume of (get volume settings)) - 6)' && /opt/homebrew/bin/sketchybar --trigger volume_change",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + M > -",
+    "action": "Volume Down",
+    "category": "Hyper Sublayer M",
+    "app": "Karabiner",
+    "command": "osascript -e 'set volume output volume ((output volume of (get volume settings)) - 6)' && /opt/homebrew/bin/sketchybar --trigger volume_change",
     "source": "shell"
   },
   {
@@ -924,7 +1100,7 @@
     "action": "Mute Toggle",
     "category": "Hyper Sublayer M",
     "app": "Karabiner",
-    "command": "",
+    "command": "osascript -e 'set volume output muted not (output muted of (get volume settings))' && /opt/homebrew/bin/sketchybar --trigger volume_change",
     "source": "shell"
   },
   {
@@ -984,96 +1160,304 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper + Space > S / V / N / K",
-    "action": "Terminal: Split Right / Down / New Tab / Clear",
-    "category": "Hyper Sublayer Space (App)",
-    "app": "Ghostty",
-    "command": "",
-    "source": "shell"
-  },
-  {
-    "keys": "Hyper + Space > U / R / P / D / 0",
-    "action": "Browser: Reopen / Hard Reload / Private / DevTools / Reset Zoom",
+    "keys": "Hyper + Space > 0",
+    "action": "Send ⌘0",
     "category": "Hyper Sublayer Space (App)",
     "app": "Helium",
     "command": "",
     "source": "shell"
   },
   {
-    "keys": "Hyper + Space > F / P / O / G / T / B",
-    "action": "Code: Format / Palette / Quick Open / Find / Terminal / Sidebar",
+    "keys": "Hyper + Space > S",
+    "action": "Send ⌘D",
     "category": "Hyper Sublayer Space (App)",
-    "app": "VS Code",
+    "app": "Ghostty",
     "command": "",
     "source": "shell"
   },
   {
-    "keys": "Hyper + Space > F / H / L / [ / ] / S",
-    "action": "VLC: Fullscreen / Jump ±10s / Speed ± / Subtitles",
+    "keys": "Hyper + Space > S",
+    "action": "Send S",
     "category": "Hyper Sublayer Space (App)",
     "app": "VLC",
     "command": "",
     "source": "shell"
   },
   {
-    "keys": "Hyper + Space > B / H / F / T",
-    "action": "Reader: Bookmark / Highlight / Fit / TOC",
+    "keys": "Hyper + Space > V",
+    "action": "Send ⇧⌘D",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "Ghostty",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > N",
+    "action": "Send ⌘T",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "Ghostty",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > K",
+    "action": "Send ⌘K",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "Ghostty",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > U",
+    "action": "Send ⇧⌘T",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "Helium",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > R",
+    "action": "Send ⇧⌘R",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "Helium",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > P",
+    "action": "Send ⇧⌘N",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "Helium",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > P",
+    "action": "Send ⇧⌘P",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "VS Code",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > D",
+    "action": "Send ⌥⌘I",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "Helium",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > F",
+    "action": "Send ⌥⇧F",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "VS Code",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > F",
+    "action": "Send F",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "VLC",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > F",
+    "action": "Send ⌘9",
     "category": "Hyper Sublayer Space (App)",
     "app": "Books",
     "command": "",
     "source": "shell"
   },
   {
+    "keys": "Hyper + Space > O",
+    "action": "Send ⌘P",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "VS Code",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > G",
+    "action": "Send ⇧⌘F",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "VS Code",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > T",
+    "action": "Send ⌃`",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "VS Code",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > T",
+    "action": "Send ⌥⌘T",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "Books",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > B",
+    "action": "Send ⌘B",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "VS Code",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > B",
+    "action": "Send ⌘D",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "Books",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > L",
+    "action": "Send ⌥⌘→",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "VLC",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > H",
+    "action": "Send ⌥⌘←",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "VLC",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > H",
+    "action": "Send ⌃⌘H",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "Books",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > ]",
+    "action": "Send =",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "VLC",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > [",
+    "action": "Send -",
+    "category": "Hyper Sublayer Space (App)",
+    "app": "VLC",
+    "command": "",
+    "source": "shell"
+  },
+  {
     "keys": "Hyper + Space > Space",
-    "action": "Open Vorssaint Cockpit (F16)",
+    "action": "Open Vorssaint Cockpit (⌃⌥⇧⌘F16)",
     "category": "Hyper Sublayer Space (App)",
     "app": "Karabiner",
     "command": "",
     "source": "shell"
   },
   {
-    "keys": "Hyper + H / J / K / L",
-    "action": "Cursor Navigation (← ↓ ↑ →, keeps Hyper latched)",
+    "keys": "Hyper + H",
+    "action": "Send ←",
     "category": "Hyper: Direct",
     "app": "Karabiner",
     "command": "",
     "source": "shell"
   },
   {
-    "keys": "Hyper + Y / P",
-    "action": "Word Jump Left / Right",
+    "keys": "Hyper + J",
+    "action": "Send ↓",
     "category": "Hyper: Direct",
     "app": "Karabiner",
     "command": "",
     "source": "shell"
   },
   {
-    "keys": "Hyper + 0 / $",
-    "action": "Line Start / End",
+    "keys": "Hyper + K",
+    "action": "Send ↑",
     "category": "Hyper: Direct",
     "app": "Karabiner",
     "command": "",
     "source": "shell"
   },
   {
-    "keys": "Hyper + I / .",
-    "action": "Delete Word Backward / Forward",
+    "keys": "Hyper + L",
+    "action": "Send →",
     "category": "Hyper: Direct",
     "app": "Karabiner",
     "command": "",
     "source": "shell"
   },
   {
-    "keys": "Hyper + ← / →",
-    "action": "AeroSpace Workspace Prev / Next",
+    "keys": "Hyper + Y",
+    "action": "Send ⌥←",
+    "category": "Hyper: Direct",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + P",
+    "action": "Send ⌥→",
+    "category": "Hyper: Direct",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + 0",
+    "action": "Send ⌘←",
+    "category": "Hyper: Direct",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + I",
+    "action": "Send ⌥⌫",
+    "category": "Hyper: Direct",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + .",
+    "action": "Send ⌥⌦",
+    "category": "Hyper: Direct",
+    "app": "Karabiner",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + ←",
+    "action": "AeroSpace: workspace prev",
     "category": "Hyper: Direct",
     "app": "Karabiner",
     "command": "/opt/homebrew/bin/aerospace workspace prev",
     "source": "shell"
   },
   {
+    "keys": "Hyper + →",
+    "action": "AeroSpace: workspace next",
+    "category": "Hyper: Direct",
+    "app": "Karabiner",
+    "command": "/opt/homebrew/bin/aerospace workspace next",
+    "source": "shell"
+  },
+  {
     "keys": "Hyper + Q",
-    "action": "AeroSpace Close Window",
+    "action": "AeroSpace: close",
     "category": "Hyper: Direct",
     "app": "Karabiner",
     "command": "/opt/homebrew/bin/aerospace close",
@@ -1081,26 +1465,18 @@
   },
   {
     "keys": "Hyper + R",
-    "action": "Open Vorssaint System & Media Wheel (F17)",
+    "action": "Open Vorssaint System & Media (⌃⌥⇧⌘F17)",
     "category": "Hyper: Direct",
     "app": "Karabiner",
     "command": "",
     "source": "shell"
   },
   {
-    "keys": "Hyper + ? (or /)",
-    "action": "Open Shortcut Hub (This Dashboard)",
+    "keys": "Hyper + /",
+    "action": "Open Shortcut Hub",
     "category": "Hyper: Direct",
     "app": "Karabiner",
     "command": "/Users/aaravshah2975/.config/cheatsheet/show-cheatsheet.sh",
-    "source": "shell"
-  },
-  {
-    "keys": "Hyper + NumLock",
-    "action": "Keybee Cockpit",
-    "category": "Hyper: Direct",
-    "app": "Karabiner",
-    "command": "~/.local/bin/keybee-status",
     "source": "shell"
   },
   {
@@ -1112,64 +1488,56 @@
     "source": "shell"
   },
   {
-    "keys": "Keybee F11",
-    "action": "Lock Screen (Ctrl+Cmd+Q)",
-    "category": "Keybee Keys",
+    "keys": "Hyper + NumLock",
+    "action": "Keybee Status",
+    "category": "Hyper: Direct",
     "app": "Karabiner",
-    "command": "~/.local/bin/lock-screen.sh",
+    "command": "~/.local/bin/keybee-status",
     "source": "shell"
   },
   {
-    "keys": "Keybee PrintScreen",
-    "action": "Screenshot (Cmd+Shift+5)",
-    "category": "Keybee Keys",
+    "keys": "Hyper + Mouse Middle",
+    "action": "AeroSpace: fullscreen",
+    "category": "Mouse Buttons",
     "app": "Karabiner",
-    "command": "screencapture -i",
+    "command": "/opt/homebrew/bin/aerospace fullscreen",
     "source": "shell"
   },
   {
-    "keys": "Keybee ScrollLock",
-    "action": "Toggle Do Not Disturb",
-    "category": "Keybee Keys",
+    "keys": "Hyper + Mouse Button 4",
+    "action": "AeroSpace: move-node-to-workspace prev",
+    "category": "Mouse Buttons",
     "app": "Karabiner",
-    "command": "~/.local/bin/toggle_dnd.sh",
+    "command": "/opt/homebrew/bin/aerospace move-node-to-workspace prev",
     "source": "shell"
   },
   {
-    "keys": "Keybee Pause",
-    "action": "Panic Mode",
-    "category": "Keybee Keys",
+    "keys": "Hyper + Mouse Button 5",
+    "action": "AeroSpace: move-node-to-workspace next",
+    "category": "Mouse Buttons",
     "app": "Karabiner",
-    "command": "~/.local/bin/panic-mode",
+    "command": "/opt/homebrew/bin/aerospace move-node-to-workspace next",
     "source": "shell"
   },
   {
-    "keys": "Keybee App + A",
-    "action": "Toggle AirDrop",
-    "category": "Keybee Keys",
+    "keys": "Mouse Button 4 + Mouse Button 5",
+    "action": "Media: toggle",
+    "category": "Mouse Buttons",
     "app": "Karabiner",
-    "command": "~/.local/bin/toggle-airdrop",
+    "command": "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh toggle",
     "source": "shell"
   },
   {
-    "keys": "Keybee App + L",
-    "action": "Toggle LocalSend",
-    "category": "Keybee Keys",
+    "keys": "Mouse Middle",
+    "action": "Tap: Send Mouse Middle | Hold: Open Vorssaint Cockpit (⌃⌥⇧⌘F16)",
+    "category": "Mouse Buttons",
     "app": "Karabiner",
-    "command": "~/.local/bin/toggle-localsend",
+    "command": "",
     "source": "shell"
   },
   {
-    "keys": "Keybee App + N",
-    "action": "Toggle NearDrop",
-    "category": "Keybee Keys",
-    "app": "Karabiner",
-    "command": "~/.local/bin/toggle-neardrop",
-    "source": "shell"
-  },
-  {
-    "keys": "Mouse Middle Click",
-    "action": "Tap: Escape (New Tab in Helium/Phi) | Hold: Vorssaint Cockpit (F16)",
+    "keys": "Mouse Middle",
+    "action": "Tap: Send Escape | Hold: Open Vorssaint Cockpit (⌃⌥⇧⌘F16)",
     "category": "Mouse Buttons",
     "app": "Karabiner",
     "command": "",
@@ -1177,7 +1545,7 @@
   },
   {
     "keys": "Mouse Button 4",
-    "action": "Tap: Back (Ctrl+- in Code) | Hold: AeroSpace Prev Space",
+    "action": "Tap: Send ⌃- | Hold: AeroSpace: workspace prev",
     "category": "Mouse Buttons",
     "app": "Karabiner",
     "command": "/opt/homebrew/bin/aerospace workspace prev",
@@ -1185,50 +1553,26 @@
   },
   {
     "keys": "Mouse Button 5",
-    "action": "Tap: Forward (Ctrl+Shift+- in Code) | Hold: AeroSpace Next Space",
+    "action": "Tap: Send ⌃⇧- | Hold: AeroSpace: workspace next",
     "category": "Mouse Buttons",
     "app": "Karabiner",
     "command": "/opt/homebrew/bin/aerospace workspace next",
     "source": "shell"
   },
   {
-    "keys": "Mouse Button 4 + 5",
-    "action": "Media Play / Pause (mpd/Spotify/VLC)",
+    "keys": "Mouse Button 4",
+    "action": "Tap: Send ⌘[ | Hold: AeroSpace: workspace prev",
     "category": "Mouse Buttons",
     "app": "Karabiner",
-    "command": "/Users/aaravshah2975/.config/sketchybar/plugins/media_control.sh toggle",
+    "command": "/opt/homebrew/bin/aerospace workspace prev",
     "source": "shell"
   },
   {
-    "keys": "Hyper + Mouse Middle",
-    "action": "AeroSpace Toggle Fullscreen",
+    "keys": "Mouse Button 5",
+    "action": "Tap: Send ⌘] | Hold: AeroSpace: workspace next",
     "category": "Mouse Buttons",
     "app": "Karabiner",
-    "command": "/opt/homebrew/bin/aerospace fullscreen",
-    "source": "shell"
-  },
-  {
-    "keys": "Hyper + Mouse Button 4 / 5",
-    "action": "Move Window to Prev / Next Space",
-    "category": "Mouse Buttons",
-    "app": "Karabiner",
-    "command": "",
-    "source": "shell"
-  },
-  {
-    "keys": "Opt + Space",
-    "action": "Vorssaint Command Bar",
-    "category": "Vorssaint: Global",
-    "app": "Vorssaint",
-    "command": "",
-    "source": "shell"
-  },
-  {
-    "keys": "Cmd + Tab",
-    "action": "Vorssaint App Switcher",
-    "category": "Vorssaint: Global",
-    "app": "Vorssaint",
-    "command": "",
+    "command": "/opt/homebrew/bin/aerospace workspace next",
     "source": "shell"
   },
   {
@@ -1288,7 +1632,23 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Apps",
+    "keys": "Opt + Space",
+    "action": "Vorssaint Command Bar",
+    "category": "Vorssaint: Global",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Cmd + Tab",
+    "action": "Vorssaint App Switcher",
+    "category": "Vorssaint: Global",
+    "app": "Vorssaint",
+    "command": "",
+    "source": "shell"
+  },
+  {
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Apps",
     "action": "Open Helium",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1296,7 +1656,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Apps",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Apps",
     "action": "Open Ghostty",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1304,7 +1664,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Apps",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Apps",
     "action": "Open VS Code",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1312,7 +1672,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Apps",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Apps",
     "action": "Open Cursor",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1320,7 +1680,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Apps",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Apps",
     "action": "Open Obsidian",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1328,7 +1688,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Apps",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Apps",
     "action": "Open Spotify",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1336,7 +1696,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Apps",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Apps",
     "action": "Open VLC",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1344,7 +1704,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Apps",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Apps",
     "action": "Open Books",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1352,7 +1712,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Apps",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Apps",
     "action": "Open Phi",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1360,7 +1720,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Apps",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Apps",
     "action": "Activity Monitor",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1368,7 +1728,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Terminal",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Terminal",
     "action": "Neovim",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1376,7 +1736,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Terminal",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Terminal",
     "action": "Todo Tuxedo",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1384,7 +1744,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Terminal",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Terminal",
     "action": "ConfigUpdate",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1392,7 +1752,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Terminal",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Terminal",
     "action": "Yazi",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1400,7 +1760,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Terminal",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Terminal",
     "action": "Lazygit",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1408,7 +1768,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Terminal",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Terminal",
     "action": "Spotify TUI",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1416,7 +1776,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Terminal",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Terminal",
     "action": "CPKB TUI",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1424,7 +1784,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Terminal",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Terminal",
     "action": "Control Center",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1432,7 +1792,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Terminal",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Terminal",
     "action": "Calculator",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1440,7 +1800,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Layouts",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Layouts",
     "action": "Toggle Fullscreen",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1448,7 +1808,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Layouts",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Layouts",
     "action": "Tiles Layout",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1456,7 +1816,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Layouts",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Layouts",
     "action": "Float Tile",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1464,7 +1824,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Layouts",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Layouts",
     "action": "Accordion Layout",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1472,7 +1832,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Layouts",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Layouts",
     "action": "Balance Sizes",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1480,7 +1840,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Spaces",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Spaces",
     "action": "Prev Space",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1488,7 +1848,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Spaces",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Spaces",
     "action": "Next Space",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1496,7 +1856,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Spaces",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Spaces",
     "action": "Move Prev Space",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1504,7 +1864,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Spaces",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Spaces",
     "action": "Move Next Space",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1512,7 +1872,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Spaces",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Spaces",
     "action": "Reload AeroSpace",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1520,7 +1880,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Spaces",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Spaces",
     "action": "Flatten Tree",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1528,7 +1888,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Browse & Docs",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Browse & Docs",
     "action": "GitHub",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1536,7 +1896,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Browse & Docs",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Browse & Docs",
     "action": "Codeforces",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1544,7 +1904,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Browse & Docs",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Browse & Docs",
     "action": "Gmail",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1552,7 +1912,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Browse & Docs",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Browse & Docs",
     "action": "YouTube",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1560,7 +1920,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Browse & Docs",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Browse & Docs",
     "action": "Rust Std",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1568,7 +1928,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Browse & Docs",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Browse & Docs",
     "action": "Python 3",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1576,7 +1936,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Browse & Docs",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Browse & Docs",
     "action": "Cpp Ref",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1584,7 +1944,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Browse & Docs",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Browse & Docs",
     "action": "DevDocs",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1592,7 +1952,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Tools",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Tools",
     "action": "Clipboard",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1600,7 +1960,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Tools",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Tools",
     "action": "Scratchpad",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1608,7 +1968,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Tools",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Tools",
     "action": "Color Picker",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1616,7 +1976,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Tools",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Tools",
     "action": "Launcher",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1624,7 +1984,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Tools",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Tools",
     "action": "Camera",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1632,7 +1992,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Tools",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Tools",
     "action": "Shelf",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1640,7 +2000,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Tools",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Tools",
     "action": "Cleaner",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1648,7 +2008,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Tools",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Tools",
     "action": "Cheatsheet",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1656,7 +2016,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Tools",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Tools",
     "action": "Vorssaint Settings",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1664,7 +2024,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Capture",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Capture",
     "action": "Screenshot",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1672,7 +2032,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Capture",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Capture",
     "action": "Record Screen",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1680,7 +2040,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Capture",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Capture",
     "action": "Screen OCR",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1688,7 +2048,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Folders",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Folders",
     "action": "Home",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1696,7 +2056,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Folders",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Folders",
     "action": "Downloads",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1704,7 +2064,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Folders",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Folders",
     "action": ".config",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1712,7 +2072,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit) > Folders",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit) > Folders",
     "action": "/Users/aaravshah2975/Documents",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1720,7 +2080,7 @@
     "source": "shell"
   },
   {
-    "keys": "Mouse3 Hold / Hyper+Space > Space (Cockpit)",
+    "keys": "Hyper + Space > Space / Mouse Middle Hold (Cockpit)",
     "action": "Clipboard",
     "category": "Vorssaint: Cockpit",
     "app": "Vorssaint",
@@ -1728,7 +2088,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media) > Audio",
+    "keys": "Hyper + R (System & Media) > Audio",
     "action": "Play / Pause",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1736,7 +2096,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media) > Audio",
+    "keys": "Hyper + R (System & Media) > Audio",
     "action": "Next Track",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1744,7 +2104,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media) > Audio",
+    "keys": "Hyper + R (System & Media) > Audio",
     "action": "Prev Track",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1752,7 +2112,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media) > Audio",
+    "keys": "Hyper + R (System & Media) > Audio",
     "action": "Now Playing",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1760,7 +2120,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media) > Audio",
+    "keys": "Hyper + R (System & Media) > Audio",
     "action": "Mic Mute",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1768,7 +2128,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media) > Audio",
+    "keys": "Hyper + R (System & Media) > Audio",
     "action": "Rockerz",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1776,7 +2136,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media) > Audio",
+    "keys": "Hyper + R (System & Media) > Audio",
     "action": "Wired",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1784,7 +2144,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media) > Audio",
+    "keys": "Hyper + R (System & Media) > Audio",
     "action": "Speakers",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1792,7 +2152,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media) > System",
+    "keys": "Hyper + R (System & Media) > System",
     "action": "Dark Mode",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1800,7 +2160,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media) > System",
+    "keys": "Hyper + R (System & Media) > System",
     "action": "Lock Screen",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1808,7 +2168,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media) > System",
+    "keys": "Hyper + R (System & Media) > System",
     "action": "Display Off",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1816,7 +2176,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media) > System",
+    "keys": "Hyper + R (System & Media) > System",
     "action": "Empty Trash",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1824,7 +2184,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media) > System",
+    "keys": "Hyper + R (System & Media) > System",
     "action": "Toggle DND",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1832,7 +2192,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media) > System",
+    "keys": "Hyper + R (System & Media) > System",
     "action": "Study Mode",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1840,7 +2200,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media) > System",
+    "keys": "Hyper + R (System & Media) > System",
     "action": "Panic Mode",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1848,7 +2208,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media) > System",
+    "keys": "Hyper + R (System & Media) > System",
     "action": "Sleep Displays",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1856,7 +2216,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media) > System",
+    "keys": "Hyper + R (System & Media) > System",
     "action": "Sleep Mac",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1864,7 +2224,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media) > System",
+    "keys": "Hyper + R (System & Media) > System",
     "action": "Restart SketchyBar",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1872,7 +2232,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media)",
+    "keys": "Hyper + R (System & Media)",
     "action": "Play / Pause",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1880,7 +2240,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media)",
+    "keys": "Hyper + R (System & Media)",
     "action": "Mic Mute",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1888,7 +2248,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media)",
+    "keys": "Hyper + R (System & Media)",
     "action": "Dark Mode",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1896,7 +2256,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media)",
+    "keys": "Hyper + R (System & Media)",
     "action": "Lock Screen",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",
@@ -1904,7 +2264,7 @@
     "source": "shell"
   },
   {
-    "keys": "Hyper+R (System & Media)",
+    "keys": "Hyper + R (System & Media)",
     "action": "Qiock Penel",
     "category": "Vorssaint: System & Media",
     "app": "Vorssaint",

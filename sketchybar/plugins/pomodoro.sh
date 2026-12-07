@@ -10,7 +10,7 @@ if [ "$SENDER" = "mouse.clicked" ] || [ "${1:-}" = "click" ]; then
   if [ -f "$STATE_FILE" ]; then
     # Cancel timer
     rm "$STATE_FILE"
-    /opt/homebrew/bin/sketchybar --set pomodoro icon=󰔟 icon.color=$SYL_CYAN label.drawing=off update_freq=1
+    /opt/homebrew/bin/sketchybar --set pomodoro icon=󰔟 icon.color=$SYL_CYAN label.drawing=off update_freq=30
   else
     # Start timer using SwiftDialog rather than an AppleScript prompt.
     DIALOG=/usr/local/bin/dialog
@@ -53,9 +53,7 @@ if [ "$SENDER" = "routine" ] || [ "$SENDER" = "forced" ]; then
         sleep 0.5
       done
       
-      /opt/homebrew/bin/sketchybar --set pomodoro icon=󰔟 icon.color=$SPREN_HONOR label.drawing=off
-      # No active timer — throttle if on battery
-      on_battery && /opt/homebrew/bin/sketchybar --set pomodoro update_freq=30
+      /opt/homebrew/bin/sketchybar --set pomodoro icon=󰔟 icon.color=$SPREN_HONOR label.drawing=off update_freq=30
     else
       # Update time display
       MINUTES=$((REMAINING / 60))
@@ -64,11 +62,7 @@ if [ "$SENDER" = "routine" ] || [ "$SENDER" = "forced" ]; then
       /opt/homebrew/bin/sketchybar --set pomodoro label="$FORMATTED" label.drawing=on
     fi
   else
-    # No active timer — throttle polling to save CPU on battery
-    if on_battery; then
-      /opt/homebrew/bin/sketchybar --set pomodoro update_freq=30
-    else
-      /opt/homebrew/bin/sketchybar --set pomodoro update_freq=1
-    fi
+    # No active timer — keep polling slow on both AC and battery
+    /opt/homebrew/bin/sketchybar --set pomodoro update_freq=30
   fi
 fi

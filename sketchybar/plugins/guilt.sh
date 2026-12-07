@@ -23,14 +23,12 @@ is_distracting() {
 
 if ! is_distracting "$CURRENT_APP"; then
   rm -f "$STATE_FILE"
-  sketchybar --set guilt drawing=off
-  # On battery, slow down polling when there's nothing to show
-  on_battery && sketchybar --set guilt update_freq=20
+  sketchybar --set guilt drawing=off update_freq=20
   exit 0
 fi
 
 # Distracting app is focused — restore responsive polling and track time
-on_battery && sketchybar --set guilt update_freq=5
+sketchybar --set guilt update_freq=5
 
 if [ -f "$STATE_FILE" ]; then
   SAVED_DATA=$(cat "$STATE_FILE")

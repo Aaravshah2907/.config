@@ -12,8 +12,7 @@ if [ "$SENDER" = "mouse.clicked" ]; then
       --animate tanh 15 \
       --set battery_saver icon="󱐋" \
                           icon.color=$RADIANT_GOLD \
-                          label="Radiant" \
-                          label.color=$RADIANT_GOLD \
+                          label.drawing=off \
                           background.color=$PRES_DEEP_TRANSLUCENT
   else
     # Turn ON Battery Saver → Ultra Eco Mode
@@ -23,8 +22,7 @@ if [ "$SENDER" = "mouse.clicked" ]; then
       --animate tanh 15 \
       --set battery_saver icon="󰌪" \
                           icon.color=$SYL_MINT \
-                          label="Eco" \
-                          label.color=$SYL_MINT \
+                          label.drawing=off \
                           background.color=$PRES_DEEP_TRANSLUCENT
   fi
   exit 0
@@ -35,12 +33,10 @@ if [ -f "$STATE_FILE" ]; then
   sketchybar --bar blur_radius=0 \
              --set battery_saver icon="󰌪" \
                                  icon.color=$SYL_MINT \
-                                 label="Eco" \
-                                 label.color=$SYL_MINT
+                                 label.drawing=off
 else
   sketchybar --bar blur_radius=12 \
              --set battery_saver icon="󱐋" \
                                  icon.color=$RADIANT_GOLD \
-                                 label="Radiant" \
-                                 label.color=$RADIANT_GOLD
+                                 label.drawing=off
 fi

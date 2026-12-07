@@ -30,7 +30,9 @@ if [ "$SENDER" = "routine" ] || [ "$SENDER" = "forced" ]; then
   COLOR=$SYL_MINT
   PILL_BORDER_SYS=$SYL_MINT_T
   
-  if [ "$CPU_INT" -gt 95 ] || [ "$RAM_INT" -gt 95 ]; then
+  if [ -f /tmp/sketchybar_low_batt ]; then
+    sketchybar --set sysmon icon.y_offset=0
+  elif [ "$CPU_INT" -gt 95 ] || [ "$RAM_INT" -gt 95 ]; then
     COLOR=$KHOLIN_NAVANI
     PILL_BORDER_SYS=$KHOLIN_NAVANI
     sketchybar --animate sin 15 --set sysmon icon.y_offset=-3

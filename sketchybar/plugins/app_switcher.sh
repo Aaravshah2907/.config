@@ -2,6 +2,19 @@
 source "$HOME/.local/bin/cosmere_colors.sh"
 source "$HOME/.config/sketchybar/plugins/icon_map.sh"
 
+# Coalesce overlapping window/app switch events so --remove/--add never race
+LOCK_DIR="/tmp/sketchybar_app_switcher.lock"
+if ! mkdir "$LOCK_DIR" 2>/dev/null; then
+  # Clear stale lock older than 5s
+  if [ -n "$(find "$LOCK_DIR" -maxdepth 0 -mmin +0.08 2>/dev/null)" ]; then
+    rmdir "$LOCK_DIR" 2>/dev/null
+    mkdir "$LOCK_DIR" 2>/dev/null || exit 0
+  else
+    exit 0
+  fi
+fi
+trap 'rmdir "$LOCK_DIR" 2>/dev/null' EXIT
+
 # Bail out if AeroSpace is disabled (exam mode) or right-side drawer is open
 if [ -f /tmp/aerospace_disabled ] || [ -f /tmp/sketchybar_drawer_open ]; then
   sketchybar --remove '/app\.switcher\..*/' 2>/dev/null
@@ -14,7 +27,7 @@ RAW_DATA=$(aerospace list-windows --workspace focused --format '%{app-name}' 2>/
 FOCUSED_APP=$(aerospace list-windows --focused --format '%{app-name}' 2>/dev/null)
 
 # Clean up all existing app switcher items
-sketchybar --remove '/app\.switcher\..*/'
+sketchybar --remove '/app\.switcher\..*/' 2>/dev/null
 
 if [ -z "$RAW_DATA" ]; then
   exit 0

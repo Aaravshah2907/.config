@@ -70,6 +70,7 @@ sketchybar --bar position=top \
                 y_offset=38 \
                 margin=12 \
                 blur_radius=12 \
+                font_smoothing=on \
                 color=$DEEP_NIGHT \
                 corner_radius=35 \
                 border_width=1 \
@@ -117,9 +118,10 @@ sketchybar --add item apple left \
            --set apple.restart icon=󰑓 icon.color=$SYL_LEAF label="Restart Sketchybar" width=220 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="$PLUGIN_DIR/reload.sh; sketchybar --set apple popup.drawing=off" \
   \
   --add item guilt left \
-    --set guilt update_freq=5 \
+    --set guilt update_freq=20 \
                 drawing=off \
                 script="$PLUGIN_DIR/guilt.sh" \
+    --subscribe guilt front_app_switched \
   \
   --add item tuxedo_tasks left \
     --set tuxedo_tasks update_freq=120 \
@@ -129,12 +131,13 @@ sketchybar --add item apple left \
                 script="$PLUGIN_DIR/tuxedo_tasks.sh" \
                 popup.align=left \
                 click_script="sketchybar --set tuxedo_tasks popup.drawing=toggle" \
+    --subscribe tuxedo_tasks mouse.exited.global \
   \
   --add item tuxedo_tasks.top popup.tuxedo_tasks \
-    --set tuxedo_tasks.top icon=󰁕 label="Week: none" \
+    --set tuxedo_tasks.top icon=󰁕 icon.color=$HONOR_GOLD label="Week: none" width=260 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on \
   \
   --add item tuxedo_tasks.more popup.tuxedo_tasks \
-    --set tuxedo_tasks.more icon=󰄱 label="Top: none" \
+    --set tuxedo_tasks.more icon=󰄱 icon.color=$SYL_CYAN label="Top: none" width=260 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on \
   \
   --add bracket apple.pill apple guilt tuxedo_tasks \
   --set apple.pill background.color=$BAR_COLOR \
@@ -877,7 +880,7 @@ sketchybar --add item sysmon right \
 
 # Pomodoro Timer
 sketchybar --add item pomodoro right \
-           --set pomodoro update_freq=1 \
+           --set pomodoro update_freq=30 \
                           icon=󰔟 \
                           icon.color=$HONOR_GOLD \
                           label.drawing=off \
@@ -955,22 +958,19 @@ sketchybar --add bracket system.pill sysmon battery \
                              background.corner_radius=12 \
                              background.drawing=on
 
-# Battery Saver / Eco Mode Toggle
+# Battery Saver / Eco Mode Toggle (icon-only to keep right bar compact)
 sketchybar --add item battery_saver right \
            --set battery_saver icon="󱐋" \
                                icon.color=$RADIANT_GOLD \
                                icon.font="Hack Nerd Font:Bold:14.0" \
-                               label="Radiant" \
-                               label.font="JetBrainsMono Nerd Font:Bold:11.0" \
-                               label.color=$RADIANT_GOLD \
+                               label.drawing=off \
                                background.color=$PRES_DEEP_TRANSLUCENT \
                                background.corner_radius=6 \
                                background.height=24 \
                                padding_left=4 \
                                padding_right=4 \
-                               icon.padding_left=6 \
-                               icon.padding_right=3 \
-                               label.padding_right=6 \
+                               icon.padding_left=7 \
+                               icon.padding_right=7 \
                                script="$PLUGIN_DIR/battery_saver.sh" \
            --subscribe battery_saver mouse.clicked
 

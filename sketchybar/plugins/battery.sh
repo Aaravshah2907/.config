@@ -155,9 +155,11 @@ else
   fi
 fi
 
-# Smart Battery Border
+# Smart Battery Border (flag file prevents sysmon.sh from overwriting low-battery alert)
+LOW_BATT_FLAG="/tmp/sketchybar_low_batt"
 if [ "$PERCENTAGE" -le 20 ] && [[ "$CHARGING" == "" ]]; then
-  sketchybar --set bar border_color=$RUIN_MAROON
+  touch "$LOW_BATT_FLAG"
+  sketchybar --bar border_color=$RUIN_MAROON
 else
-  sketchybar --set bar border_color=$SAPPHIRE_TRANSLUCENT
+  rm -f "$LOW_BATT_FLAG"
 fi

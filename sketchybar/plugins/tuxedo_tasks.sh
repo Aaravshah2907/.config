@@ -1,5 +1,10 @@
 #!/bin/bash
 
+if [ "$SENDER" = "mouse.exited.global" ]; then
+  sketchybar --set "$NAME" popup.drawing=off
+  exit 0
+fi
+
 TODO_FILE="${TODO_FILE:-$HOME/.tuxedo-todo/todo.txt}"
 TODAY=$(date +%F)
 WEEK_END=$(date -v+7d +%F 2>/dev/null || date +%F)

@@ -810,51 +810,6 @@ def get_books_shortcuts():
         {"keys": "⌘ W", "action": "Close Current Book", "category": "Books: General", "app": "books", "command": "", "source": "app"},
     ]
 
-def get_yazi_shortcuts():
-    items = []
-    if not YAZI_PATH.exists():
-        return items
-    try:
-        import tomllib
-        with open(YAZI_PATH, "rb") as f:
-            data = tomllib.load(f)
-        for m in data.get("mgr", {}).get("keymap", []):
-            on = m.get("on", "")
-            if isinstance(on, list):
-                keys = " ".join(on)
-            else:
-                keys = str(on)
-            keys = keys.replace("<Space>", "Space").replace("<Esc>", "Esc").replace("<Enter>", "↵").replace("<C-", "⌃ ").replace("<S-", "⇧ ").replace("<A-", "⌥ ").replace(">", "")
-            desc = m.get("desc", m.get("run", ""))
-            run_cmd = m.get("run", "")
-            if isinstance(run_cmd, list):
-                run_cmd = "; ".join(run_cmd)
-            items.append({
-                "keys": keys,
-                "action": desc,
-                "category": "Yazi File Manager",
-                "app": "yazi",
-                "command": run_cmd,
-                "source": "app"
-            })
-    except Exception as e:
-        print(f"Error parsing yazi shortcuts: {e}")
-    return items
-
-def get_ghostty_shortcuts():
-    return [
-        {"keys": "⌘ T", "action": "New Tab", "category": "Ghostty: Tabs & Windows", "app": "Ghostty", "command": "", "source": "app"},
-        {"keys": "⌘ W", "action": "Close Surface / Tab", "category": "Ghostty: Tabs & Windows", "app": "Ghostty", "command": "", "source": "app"},
-        {"keys": "⌘ D", "action": "Split Right", "category": "Ghostty: Splits", "app": "Ghostty", "command": "", "source": "app"},
-        {"keys": "⌘ ⇧ D", "action": "Split Down", "category": "Ghostty: Splits", "app": "Ghostty", "command": "", "source": "app"},
-        {"keys": "⌘ [ / ⌘ ]", "action": "Previous / Next Split", "category": "Ghostty: Splits", "app": "Ghostty", "command": "", "source": "app"},
-        {"keys": "⌘ ⇧ ↵", "action": "Toggle Split Zoom", "category": "Ghostty: Splits", "app": "Ghostty", "command": "", "source": "app"},
-        {"keys": "⌘ + / ⌘ -", "action": "Increase / Decrease Font Size", "category": "Ghostty: View", "app": "Ghostty", "command": "", "source": "app"},
-        {"keys": "⌘ 0", "action": "Reset Font Size", "category": "Ghostty: View", "app": "Ghostty", "command": "", "source": "app"},
-        {"keys": "⌘ ⌥ I", "action": "Toggle Terminal Inspector", "category": "Ghostty: Tools", "app": "Ghostty", "command": "", "source": "app"},
-        {"keys": "⌘ ⇧ ,", "action": "Reload Configuration", "category": "Ghostty: Tools", "app": "Ghostty", "command": "", "source": "app"},
-    ]
-
 CACHE_PATH = Path("/Users/aaravshah2975/.config/cheatsheet/shortcuts_cache.json")
 
 def get_cached_shortcuts(force=False):

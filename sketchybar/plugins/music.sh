@@ -161,11 +161,11 @@ fi
 # 2. Spotify app (single osascript call instead of 5 forks)
 if pgrep -x "Spotify" >/dev/null 2>&1; then
   S_RAW=$(osascript -e 'tell application "Spotify"
-    set st to player state as string
-    if st is "playing" or st is "paused" then
-      return st & "||" & (name of current track) & "||" & (artist of current track) & "||" & (player position as integer) & "||" & (duration of current track)
+    set pstate to player state as string
+    if pstate is "playing" or pstate is "paused" then
+      return pstate & "||" & (name of current track) & "||" & (artist of current track) & "||" & (player position as integer) & "||" & (duration of current track)
     end if
-    return st
+    return pstate
   end tell' 2>/dev/null)
   S_STATE="${S_RAW%%||*}"
   if [ "$S_STATE" = "playing" ] || [ "$S_STATE" = "paused" ]; then

@@ -51,6 +51,8 @@ alias bwifilink='cat ~/Desktop/Wifi-Login.app/Contents/lastlink.txt | pbcopy'
 
 # --- Media / script tools ---
 alias pyytdl='python3.14 /Users/aaravshah2975/yt_downloader/Songs.Downloader.Youtube.py'
+alias ruytdl='/Users/aaravshah2975/yt_downloader/tui/target/release/ruytdl'
+alias ruytdl-tui='/Users/aaravshah2975/yt_downloader/tui/target/release/pyytdl-tui'
 alias pyytdl-opt='python3.14 /Users/aaravshah2975/yt_downloader/optimize_library.py --to-opus'
 alias pyytdl-opt-dry='python3.14 /Users/aaravshah2975/yt_downloader/optimize_library.py --to-opus --dry-run'
 alias pyytdl-cover='python3.14 /Users/aaravshah2975/yt_downloader/Songs.Downloader.Youtube.py --redownload-cover'

@@ -27,3 +27,7 @@ mpd/mpd.pid
 mpd/mpdstate
 mpd/music/
 mpd/playlists/
+pyytdl/*
+pyytdl-tui/*
+ruytdl/*
+ruytdl-tui/*

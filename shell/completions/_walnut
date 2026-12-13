@@ -45,6 +45,10 @@ _arguments "${_arguments_options[@]}" : \
 '--note=[Optional note or description]:NOTE:_default' \
 '-t+[Tags separated by commas (e.g., "trip,vacation")]:TAGS:_default' \
 '--tags=[Tags separated by commas (e.g., "trip,vacation")]:TAGS:_default' \
+'-r+[Repeating schedule frequency\: monthly, bi-weekly, weekly, quarterly, yearly, daily]:FREQ:_default' \
+'--repeat=[Repeating schedule frequency\: monthly, bi-weekly, weekly, quarterly, yearly, daily]:FREQ:_default' \
+'--end=[Optional end date for recurring transactions (YYYY-MM-DD)]:YYYY-MM-DD:_default' \
+'--count=[Optional fixed installment count for recurring transactions (e.g. 24)]:COUNT:_default' \
 '--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
 '--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
 '--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
@@ -72,10 +76,11 @@ _arguments "${_arguments_options[@]}" : \
 '--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
 '--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
 '--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--dry-run[Preview Cashew counts and conversion warnings without importing; only applies to SQLite backups]' \
 '--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
 '-h[Print help]' \
 '--help[Print help]' \
-':file -- Source file path (.csv or .json):_files' \
+':file -- Source file path (.csv, .json, or Cashew SQLite database):_files' \
 && ret=0
 ;;
 (backup)
@@ -100,6 +105,7 @@ _arguments "${_arguments_options[@]}" : \
 '--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
 '--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
 '--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--recurring[Show only recurring transaction schedules]' \
 '--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
 '-h[Print help]' \
 '--help[Print help]' \
@@ -847,8 +853,11 @@ _arguments "${_arguments_options[@]}" : \
 '--amount=[Amount to transfer (e.g. 250.00)]:AMOUNT:_default' \
 '-d+[Date in YYYY-MM-DD format (defaults to today)]:YYYY-MM-DD:_default' \
 '--date=[Date in YYYY-MM-DD format (defaults to today)]:YYYY-MM-DD:_default' \
+'--title=[Custom title for the transfer (default\: "Transfer to <TO_ACCOUNT>")]:TITLE:_default' \
 '-n+[Optional note or description]:NOTE:_default' \
 '--note=[Optional note or description]:NOTE:_default' \
+'--fee=[Optional transfer fee charged to the source account (e.g. 15.00)]:AMOUNT:_default' \
+'--fee-category=[Expense category for the fee (defaults to the first expense category)]:CATEGORY:_default' \
 '--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
 '--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
 '--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
@@ -953,6 +962,181 @@ _arguments "${_arguments_options[@]}" : \
 '--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
 '-p[Non-interactive dump of all current settings to terminal]' \
 '--print[Non-interactive dump of all current settings to terminal]' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(recurring)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_walnut__subcmd__recurring_commands" \
+"*::: :->recurring" \
+&& ret=0
+
+    case $state in
+    (recurring)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-recurring-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+'-a+[Account name or ID]:ACCOUNT:_default' \
+'--account=[Account name or ID]:ACCOUNT:_default' \
+'-c+[Category name or ID]:CATEGORY:_default' \
+'--category=[Category name or ID]:CATEGORY:_default' \
+'-d+[Start date in YYYY-MM-DD format (defaults to today)]:YYYY-MM-DD:_default' \
+'--date=[Start date in YYYY-MM-DD format (defaults to today)]:YYYY-MM-DD:_default' \
+'-r+[Repeat frequency\: monthly, bi-weekly, weekly, quarterly, yearly, daily (default\: monthly)]:REPEAT:_default' \
+'--repeat=[Repeat frequency\: monthly, bi-weekly, weekly, quarterly, yearly, daily (default\: monthly)]:REPEAT:_default' \
+'-n+[Optional note or description]:NOTE:_default' \
+'--note=[Optional note or description]:NOTE:_default' \
+'--end=[Optional end date in YYYY-MM-DD format]:YYYY-MM-DD:_default' \
+'--count=[Optional fixed installment count (e.g. 24 for 24 payments)]:COUNT:_default' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':title -- Title / description of the recurring item:_default' \
+':amount -- Amount (e.g. -1200.00 for rent expense, 3500 for salary income):_default' \
+&& ret=0
+;;
+(edit)
+_arguments "${_arguments_options[@]}" : \
+'-a+[New amount (e.g. -1250.00)]:AMOUNT:_default' \
+'--amount=[New amount (e.g. -1250.00)]:AMOUNT:_default' \
+'-d+[Effective date from which this change applies (YYYY-MM-DD). Prior occurrences are preserved]:YYYY-MM-DD:_default' \
+'--date=[Effective date from which this change applies (YYYY-MM-DD). Prior occurrences are preserved]:YYYY-MM-DD:_default' \
+'-r+[New repeat frequency\: monthly, bi-weekly, weekly, quarterly, yearly, daily, one-off]:FREQ:_default' \
+'--repeat=[New repeat frequency\: monthly, bi-weekly, weekly, quarterly, yearly, daily, one-off]:FREQ:_default' \
+'-t+[New title]:TITLE:_default' \
+'--title=[New title]:TITLE:_default' \
+'-n+[New note]:NOTE:_default' \
+'--note=[New note]:NOTE:_default' \
+'--end=[New end date in YYYY-MM-DD format]:YYYY-MM-DD:_default' \
+'--count=[Set fixed installment count (e.g. 24)]:COUNT:_default' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clear-end[Clear the end date, making schedule ongoing indefinitely]' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':id_or_title -- Transaction ID or Title of the recurring schedule to edit:_default' \
+&& ret=0
+;;
+(materialize)
+_arguments "${_arguments_options[@]}" : \
+'-u+[Materialize due occurrences up to this date (YYYY-MM-DD, defaults to today)]:YYYY-MM-DD:_default' \
+'--until=[Materialize due occurrences up to this date (YYYY-MM-DD, defaults to today)]:YYYY-MM-DD:_default' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(skip)
+_arguments "${_arguments_options[@]}" : \
+'-d+[Scheduled date to skip (YYYY-MM-DD)]:YYYY-MM-DD:_default' \
+'--date=[Scheduled date to skip (YYYY-MM-DD)]:YYYY-MM-DD:_default' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':id_or_title -- Recurring transaction ID or title:_default' \
+&& ret=0
+;;
+(postpone)
+_arguments "${_arguments_options[@]}" : \
+'-d+[Scheduled date to move (YYYY-MM-DD)]:YYYY-MM-DD:_default' \
+'--date=[Scheduled date to move (YYYY-MM-DD)]:YYYY-MM-DD:_default' \
+'--to=[New date for this occurrence (YYYY-MM-DD)]:YYYY-MM-DD:_default' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
+'--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':id_or_title -- Recurring transaction ID or title:_default' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_walnut__subcmd__recurring__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-recurring-help-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(edit)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(materialize)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(skip)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(postpone)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
+(web)
+_arguments "${_arguments_options[@]}" : \
+'--port=[Port for the browser development server]:PORT:_default' \
+'--api-port=[Port for the local Walnut API server]:API_PORT:_default' \
+'--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \
+'--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
+'--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
 '--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
 '-h[Print help]' \
 '--help[Print help]' \
@@ -1238,6 +1422,50 @@ esac
 _arguments "${_arguments_options[@]}" : \
 && ret=0
 ;;
+(recurring)
+_arguments "${_arguments_options[@]}" : \
+":: :_walnut__subcmd__help__subcmd__recurring_commands" \
+"*::: :->recurring" \
+&& ret=0
+
+    case $state in
+    (recurring)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:walnut-help-recurring-command-$line[1]:"
+        case $line[1] in
+            (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(add)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(edit)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(materialize)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(skip)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(postpone)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(web)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
 (help)
 _arguments "${_arguments_options[@]}" : \
 && ret=0
@@ -1256,7 +1484,7 @@ _walnut_commands() {
     local commands; commands=(
 'add:Quickly record a new transaction without launching the full TUI' \
 'export:Export transactions matching optional filters to CSV or JSON' \
-'import:Import transactions from a CSV or JSON file' \
+'import:Import transactions from CSV/JSON or core data from a Cashew SQLite backup' \
 'backup:Create an atomic live backup of the SQLite database' \
 'search:Search transactions using full-text search (SQLite FTS5)' \
 'summary:Print financial summary\: net worth, account balances, and recent cashflow' \
@@ -1273,6 +1501,8 @@ _walnut_commands() {
 'transfer:Transfer funds between two accounts' \
 'theme:Manage visual themes (list available themes, install theme files, or activate a theme)' \
 'settings:Interactive settings manager (pop up an interactive UI to edit and view all settings)' \
+'recurring:Manage recurring transaction schedules and subscriptions (list, add, edit, materialize)' \
+'web:Run the browser application and its local API server' \
 'help:Print this message or the help of the given subcommand(s)' \
     )
     _describe -t commands 'walnut commands' commands "$@"
@@ -1709,7 +1939,7 @@ _walnut__subcmd__help_commands() {
     local commands; commands=(
 'add:Quickly record a new transaction without launching the full TUI' \
 'export:Export transactions matching optional filters to CSV or JSON' \
-'import:Import transactions from a CSV or JSON file' \
+'import:Import transactions from CSV/JSON or core data from a Cashew SQLite backup' \
 'backup:Create an atomic live backup of the SQLite database' \
 'search:Search transactions using full-text search (SQLite FTS5)' \
 'summary:Print financial summary\: net worth, account balances, and recent cashflow' \
@@ -1726,6 +1956,8 @@ _walnut__subcmd__help_commands() {
 'transfer:Transfer funds between two accounts' \
 'theme:Manage visual themes (list available themes, install theme files, or activate a theme)' \
 'settings:Interactive settings manager (pop up an interactive UI to edit and view all settings)' \
+'recurring:Manage recurring transaction schedules and subscriptions (list, add, edit, materialize)' \
+'web:Run the browser application and its local API server' \
 'help:Print this message or the help of the given subcommand(s)' \
     )
     _describe -t commands 'walnut help commands' commands "$@"
@@ -1945,6 +2177,48 @@ _walnut__subcmd__help__subcmd__import_commands() {
     local commands; commands=()
     _describe -t commands 'walnut help import commands' commands "$@"
 }
+(( $+functions[_walnut__subcmd__help__subcmd__recurring_commands] )) ||
+_walnut__subcmd__help__subcmd__recurring_commands() {
+    local commands; commands=(
+'list:List all recurring schedules and active subscriptions' \
+'add:Add a new recurring transaction schedule' \
+'edit:Edit an existing recurring schedule (preserves previous occurrences)' \
+'materialize:Materialize due recurring transactions up to a given date' \
+'skip:Skip one scheduled date without shifting the recurrence anchor' \
+'postpone:Postpone one scheduled date while keeping the recurrence anchor unchanged' \
+    )
+    _describe -t commands 'walnut help recurring commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__recurring__subcmd__add_commands] )) ||
+_walnut__subcmd__help__subcmd__recurring__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help recurring add commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__recurring__subcmd__edit_commands] )) ||
+_walnut__subcmd__help__subcmd__recurring__subcmd__edit_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help recurring edit commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__recurring__subcmd__list_commands] )) ||
+_walnut__subcmd__help__subcmd__recurring__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help recurring list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__recurring__subcmd__materialize_commands] )) ||
+_walnut__subcmd__help__subcmd__recurring__subcmd__materialize_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help recurring materialize commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__recurring__subcmd__postpone_commands] )) ||
+_walnut__subcmd__help__subcmd__recurring__subcmd__postpone_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help recurring postpone commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__help__subcmd__recurring__subcmd__skip_commands] )) ||
+_walnut__subcmd__help__subcmd__recurring__subcmd__skip_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help recurring skip commands' commands "$@"
+}
 (( $+functions[_walnut__subcmd__help__subcmd__search_commands] )) ||
 _walnut__subcmd__help__subcmd__search_commands() {
     local commands; commands=()
@@ -1999,10 +2273,106 @@ _walnut__subcmd__help__subcmd__vacuum_commands() {
     local commands; commands=()
     _describe -t commands 'walnut help vacuum commands' commands "$@"
 }
+(( $+functions[_walnut__subcmd__help__subcmd__web_commands] )) ||
+_walnut__subcmd__help__subcmd__web_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut help web commands' commands "$@"
+}
 (( $+functions[_walnut__subcmd__import_commands] )) ||
 _walnut__subcmd__import_commands() {
     local commands; commands=()
     _describe -t commands 'walnut import commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__recurring_commands] )) ||
+_walnut__subcmd__recurring_commands() {
+    local commands; commands=(
+'list:List all recurring schedules and active subscriptions' \
+'add:Add a new recurring transaction schedule' \
+'edit:Edit an existing recurring schedule (preserves previous occurrences)' \
+'materialize:Materialize due recurring transactions up to a given date' \
+'skip:Skip one scheduled date without shifting the recurrence anchor' \
+'postpone:Postpone one scheduled date while keeping the recurrence anchor unchanged' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'walnut recurring commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__recurring__subcmd__add_commands] )) ||
+_walnut__subcmd__recurring__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut recurring add commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__recurring__subcmd__edit_commands] )) ||
+_walnut__subcmd__recurring__subcmd__edit_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut recurring edit commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__recurring__subcmd__help_commands] )) ||
+_walnut__subcmd__recurring__subcmd__help_commands() {
+    local commands; commands=(
+'list:List all recurring schedules and active subscriptions' \
+'add:Add a new recurring transaction schedule' \
+'edit:Edit an existing recurring schedule (preserves previous occurrences)' \
+'materialize:Materialize due recurring transactions up to a given date' \
+'skip:Skip one scheduled date without shifting the recurrence anchor' \
+'postpone:Postpone one scheduled date while keeping the recurrence anchor unchanged' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'walnut recurring help commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__recurring__subcmd__help__subcmd__add_commands] )) ||
+_walnut__subcmd__recurring__subcmd__help__subcmd__add_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut recurring help add commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__recurring__subcmd__help__subcmd__edit_commands] )) ||
+_walnut__subcmd__recurring__subcmd__help__subcmd__edit_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut recurring help edit commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__recurring__subcmd__help__subcmd__help_commands] )) ||
+_walnut__subcmd__recurring__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut recurring help help commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__recurring__subcmd__help__subcmd__list_commands] )) ||
+_walnut__subcmd__recurring__subcmd__help__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut recurring help list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__recurring__subcmd__help__subcmd__materialize_commands] )) ||
+_walnut__subcmd__recurring__subcmd__help__subcmd__materialize_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut recurring help materialize commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__recurring__subcmd__help__subcmd__postpone_commands] )) ||
+_walnut__subcmd__recurring__subcmd__help__subcmd__postpone_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut recurring help postpone commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__recurring__subcmd__help__subcmd__skip_commands] )) ||
+_walnut__subcmd__recurring__subcmd__help__subcmd__skip_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut recurring help skip commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__recurring__subcmd__list_commands] )) ||
+_walnut__subcmd__recurring__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut recurring list commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__recurring__subcmd__materialize_commands] )) ||
+_walnut__subcmd__recurring__subcmd__materialize_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut recurring materialize commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__recurring__subcmd__postpone_commands] )) ||
+_walnut__subcmd__recurring__subcmd__postpone_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut recurring postpone commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__recurring__subcmd__skip_commands] )) ||
+_walnut__subcmd__recurring__subcmd__skip_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut recurring skip commands' commands "$@"
 }
 (( $+functions[_walnut__subcmd__search_commands] )) ||
 _walnut__subcmd__search_commands() {
@@ -2088,6 +2458,11 @@ _walnut__subcmd__transfer_commands() {
 _walnut__subcmd__vacuum_commands() {
     local commands; commands=()
     _describe -t commands 'walnut vacuum commands' commands "$@"
+}
+(( $+functions[_walnut__subcmd__web_commands] )) ||
+_walnut__subcmd__web_commands() {
+    local commands; commands=()
+    _describe -t commands 'walnut web commands' commands "$@"
 }
 
 if [ "$funcstack[1]" = "_walnut" ]; then

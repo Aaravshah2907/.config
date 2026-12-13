@@ -1,5 +1,5 @@
 [general]
-theme = "kaladin-sylphrena"
+theme = "dark"
 icon_style = "emoji"
 base_currency = "INR"
 secondary_currency = "USD"
@@ -11,8 +11,6 @@ displayed_currencies = [
     "INR",
     "AED",
 ]
-default_account = "Checking"
-default_category = "Food"
 default_flow = "income"
 fiscal_year_start = 2
 account_sort = "default"
@@ -30,7 +28,7 @@ show_cents = true
 currency_placement = "prefix"
 
 [ui]
-privacy_mode = true
+privacy_mode = false
 confirm_delete = true
 page_step = 10
 week_starts_on = "monday"

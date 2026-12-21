@@ -8,8 +8,11 @@
 --   • Follow [[wiki links]] with gf
 --   • Autocompletion for note links
 --
--- Your vault is at: ~/obsidian-vault
--- If you also use the Obsidian GUI app, both can work on the same vault!
+-- Configured vaults:
+--   • ~/Documents/Research_Obs_Vault
+--   • ~/Documents/Physics-KB
+--   • ~/Rust-Learning-Vault
+-- If you also use the Obsidian GUI app, both can work on the same vaults!
 -- =============================================================================
 
 return {
@@ -22,13 +25,19 @@ return {
 
   config = function()
     require("obsidian").setup({
-      -- ── Vault Location ─────────────────────────────────────────────
-      -- This is the folder where all your notes live.
-      -- If it doesn't exist yet, create it: mkdir ~/obsidian-vault
+      -- ── Vault Locations ────────────────────────────────────────────
       workspaces = {
         {
-          name = "notes",
-          path = vim.fn.expand("~/obsidian-vault"),
+          name = "research",
+          path = vim.fn.expand("~/Documents/Research_Obs_Vault"),
+        },
+        {
+          name = "physics",
+          path = vim.fn.expand("~/Documents/Physics-KB"),
+        },
+        {
+          name = "rust",
+          path = vim.fn.expand("~/Rust-Learning-Vault"),
         },
       },
 
@@ -36,7 +45,7 @@ return {
       -- A daily note is created for each day. Great for journaling,
       -- meeting notes, or daily TODO lists.
       daily_notes = {
-        folder = "daily",            -- Stored in ~/obsidian-vault/daily/
+        folder = "daily",            -- Stored in <active-vault>/daily/
         date_format = "%Y-%m-%d",    -- File name format: 2025-01-15.md
         template = nil,              -- Optional: path to a template file
       },
@@ -62,12 +71,9 @@ return {
       },
 
       -- ── UI ─────────────────────────────────────────────────────────
+      -- Disabled so render-markdown.nvim handles rendering without conflicts.
       ui = {
-        enable = true,
-        checkboxes = {
-          [" "] = { char = "󰄱", hl_group = "ObsidianTodo" },
-          ["x"] = { char = "", hl_group = "ObsidianDone" },
-        },
+        enable = false,
       },
     })
 

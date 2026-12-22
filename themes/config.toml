@@ -7,6 +7,7 @@ default_theme = "kaladin-sylphrena"
 bg_opacity = 0.93
 bg_opacity_light = 0.97
 bg_image_opacity = 0.10
+bg_image_opacity_light = 0.04
 
 # Optional background images live in ~/.config/bg-images/<theme-id>.{png,jpg,jpeg}
 bg_images_dir = "~/.config/bg-images"

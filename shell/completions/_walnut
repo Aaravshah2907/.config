@@ -77,6 +77,7 @@ _arguments "${_arguments_options[@]}" : \
 '--diesel=[Use the Diesel ORM backend instead of the default rusqlite backend]::FILE:_files' \
 '--config=[Path to configuration TOML file (default\: ~/.config/walnut/config.toml)]:FILE:_files' \
 '--dry-run[Preview Cashew counts and conversion warnings without importing; only applies to SQLite backups]' \
+'--update[Update existing accounts, categories, budgets, and goals from a Cashew SQLite backup (auto-backs up first)]' \
 '--clean[Start a clean personal database (seeds standard categories without demo transactions)]' \
 '-h[Print help]' \
 '--help[Print help]' \
@@ -283,8 +284,8 @@ _arguments "${_arguments_options[@]}" : \
 _arguments "${_arguments_options[@]}" : \
 '-n+[Account name]:NAME:_default' \
 '--name=[Account name]:NAME:_default' \
-'-k+[Account kind\: cash, checking, savings, credit_card, investment]:KIND:(cash checking savings credit-card investment loan mortgage other)' \
-'--kind=[Account kind\: cash, checking, savings, credit_card, investment]:KIND:(cash checking savings credit-card investment loan mortgage other)' \
+'-k+[Account kind\: cash, checking, savings, credit_card, investment]:KIND:(cash checking current salaried expense savings credit-card investment loan mortgage other)' \
+'--kind=[Account kind\: cash, checking, savings, credit_card, investment]:KIND:(cash checking current salaried expense savings credit-card investment loan mortgage other)' \
 '-c+[3-letter currency code (e.g. USD, EUR, INR)]:CURRENCY:_default' \
 '--currency=[3-letter currency code (e.g. USD, EUR, INR)]:CURRENCY:_default' \
 '-o+[Opening balance (e.g. 1000.00)]:OPENING:_default' \
@@ -301,8 +302,8 @@ _arguments "${_arguments_options[@]}" : \
 _arguments "${_arguments_options[@]}" : \
 '-n+[New name for the account]:NAME:_default' \
 '--name=[New name for the account]:NAME:_default' \
-'-k+[Change account kind]:KIND:(cash checking savings credit-card investment loan mortgage other)' \
-'--kind=[Change account kind]:KIND:(cash checking savings credit-card investment loan mortgage other)' \
+'-k+[Change account kind]:KIND:(cash checking current salaried expense savings credit-card investment loan mortgage other)' \
+'--kind=[Change account kind]:KIND:(cash checking current salaried expense savings credit-card investment loan mortgage other)' \
 '-a+[Set archived status (true or false)]:ARCHIVED:(true false)' \
 '--archived=[Set archived status (true or false)]:ARCHIVED:(true false)' \
 '--db=[Path to a SQLite database file (defaults to walnut.db if persistent)]:FILE:_files' \

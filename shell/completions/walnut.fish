@@ -77,6 +77,7 @@ complete -c walnut -n "__fish_walnut_using_subcommand import" -l db -d 'Path to 
 complete -c walnut -n "__fish_walnut_using_subcommand import" -l diesel -d 'Use the Diesel ORM backend instead of the default rusqlite backend' -r -F
 complete -c walnut -n "__fish_walnut_using_subcommand import" -l config -d 'Path to configuration TOML file (default: ~/.config/walnut/config.toml)' -r -F
 complete -c walnut -n "__fish_walnut_using_subcommand import" -l dry-run -d 'Preview Cashew counts and conversion warnings without importing; only applies to SQLite backups'
+complete -c walnut -n "__fish_walnut_using_subcommand import" -l update -d 'Update existing accounts, categories, budgets, and goals from a Cashew SQLite backup (auto-backs up first)'
 complete -c walnut -n "__fish_walnut_using_subcommand import" -l clean -d 'Start a clean personal database (seeds standard categories without demo transactions)'
 complete -c walnut -n "__fish_walnut_using_subcommand import" -s h -l help -d 'Print help'
 complete -c walnut -n "__fish_walnut_using_subcommand backup" -l db -d 'Path to a SQLite database file (defaults to walnut.db if persistent)' -r -F
@@ -168,6 +169,9 @@ complete -c walnut -n "__fish_walnut_using_subcommand account; and __fish_seen_s
 complete -c walnut -n "__fish_walnut_using_subcommand account; and __fish_seen_subcommand_from add" -s n -l name -d 'Account name' -r
 complete -c walnut -n "__fish_walnut_using_subcommand account; and __fish_seen_subcommand_from add" -s k -l kind -d 'Account kind: cash, checking, savings, credit_card, investment' -r -f -a "cash\t''
 checking\t''
+current\t''
+salaried\t''
+expense\t''
 savings\t''
 credit-card\t''
 investment\t''
@@ -184,6 +188,9 @@ complete -c walnut -n "__fish_walnut_using_subcommand account; and __fish_seen_s
 complete -c walnut -n "__fish_walnut_using_subcommand account; and __fish_seen_subcommand_from edit" -s n -l name -d 'New name for the account' -r
 complete -c walnut -n "__fish_walnut_using_subcommand account; and __fish_seen_subcommand_from edit" -s k -l kind -d 'Change account kind' -r -f -a "cash\t''
 checking\t''
+current\t''
+salaried\t''
+expense\t''
 savings\t''
 credit-card\t''
 investment\t''

@@ -567,11 +567,11 @@ _walnut() {
                     return 0
                     ;;
                 --kind)
-                    COMPREPLY=($(compgen -W "cash checking savings credit-card investment loan mortgage other" -- "${cur}"))
+                    COMPREPLY=($(compgen -W "cash checking current salaried expense savings credit-card investment loan mortgage other" -- "${cur}"))
                     return 0
                     ;;
                 -k)
-                    COMPREPLY=($(compgen -W "cash checking savings credit-card investment loan mortgage other" -- "${cur}"))
+                    COMPREPLY=($(compgen -W "cash checking current salaried expense savings credit-card investment loan mortgage other" -- "${cur}"))
                     return 0
                     ;;
                 --currency)
@@ -651,11 +651,11 @@ _walnut() {
                     return 0
                     ;;
                 --kind)
-                    COMPREPLY=($(compgen -W "cash checking savings credit-card investment loan mortgage other" -- "${cur}"))
+                    COMPREPLY=($(compgen -W "cash checking current salaried expense savings credit-card investment loan mortgage other" -- "${cur}"))
                     return 0
                     ;;
                 -k)
-                    COMPREPLY=($(compgen -W "cash checking savings credit-card investment loan mortgage other" -- "${cur}"))
+                    COMPREPLY=($(compgen -W "cash checking current salaried expense savings credit-card investment loan mortgage other" -- "${cur}"))
                     return 0
                     ;;
                 --archived)
@@ -3092,7 +3092,7 @@ _walnut() {
             return 0
             ;;
         walnut__subcmd__import)
-            opts="-h --dry-run --db --diesel --config --clean --help"
+            opts="-h --dry-run --update --db --diesel --config --clean --help"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0

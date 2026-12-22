@@ -11,8 +11,7 @@ displayed_currencies = [
     "INR",
     "AED",
 ]
-default_flow = "income"
-fiscal_year_start = 2
+fiscal_year_start = 1
 account_sort = "default"
 default_tags = [
     "tax-deductible",
@@ -23,7 +22,7 @@ default_tags = [
 
 [formatting]
 number_format = "period_comma"
-date_format = "DD/MM/YYYY"
+date_format = "YYYY-MM-DD"
 show_cents = true
 currency_placement = "prefix"
 
@@ -32,7 +31,7 @@ privacy_mode = false
 confirm_delete = true
 page_step = 10
 week_starts_on = "monday"
-show_archived_accounts = true
+show_archived_accounts = false
 
 [maintenance]
 auto_backup = false

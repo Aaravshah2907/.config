@@ -1,5 +1,5 @@
 [general]
-theme = "active"
+theme = "dark"
 icon_style = "emoji"
 base_currency = "INR"
 secondary_currency = "USD"

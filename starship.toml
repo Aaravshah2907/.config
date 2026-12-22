@@ -1,100 +1,98 @@
 # =============================================================================
 # ~/.config/starship.toml
-# Aarav's Starship config — Cosmere / Stormlight Archive Theme
-# Hybrid Connected Capsule (P10k Powerline Style + Tree Line)
-#
-# Color key (hex values from Cosmere palette):
-#   Windrunner Sapphire  →  #00BFFF  (SAPPHIRE)
-#   Honor Gold           →  #FFD700  (HONOR_GOLD)
-#   Lifebound Emerald    →  #50fa7b  (EMERALD)
-#   Shardblade Violet    →  #8989ff  (VIOLET)
-#   Lightweaver Amber    →  #ffb86c  (AMBER)
-#   Odium Crimson        →  #ed8796  (CRIMSON)
-#   Honorspren Blue      →  #00A8E8  (SPREN_HONOR)
-#   Glacial Teal         →  #5DA8CC  (PRES_GLACIAL)
-#   Willshaper Amethyst  →  #E040FB  (SPREN_WILL)
-#   Stormfather Slate    →  #607D8B  (SPREN_STORM)
-#   Panel Dark Slate     →  #1A2A3A  (PANEL_BG)
-#   Deep Night BG        →  #001a33  (DEEP_NIGHT)
+# Aarav's Starship config — Modern Cosmere Capsule Theme
+# Palette values from the global cosmere-theme (Stormlight / Scadrial).
 # =============================================================================
 
-# --- Global format: two-line connected prompt with P10k-style rounded capsules ---
+"$schema" = "https://starship.rs/config-schema.json"
+
+palette = "cosmere"
+
 format = """
-[╭─](bold #607D8B)\
+[╭─](bold slate) \
 $os\
 $username\
 $hostname\
 $directory\
 $git_branch\
-$git_status\
-$git_metrics\
 $git_state\
-$custom_radiant_order\
+$git_status\
+$rust\
+$python\
+$nodejs\
+$c\
+$cpp\
+$lua\
+$golang\
+$java\
 $status\
 $jobs\n\
-[╰─](bold #607D8B)$character"""
+[╰─](bold slate)$character"""
 
-# Right side info: weather, command duration (>2s), and compact time
-right_format = """$custom_weather$cmd_duration$time"""
+right_format = "${custom.weather}$cmd_duration$time"
 
-# Shell timeout for slow commands
 command_timeout = 800
-
-# Newline between prompts for breathing room
 add_newline = true
-
-# --- Multiline continuation prompt ---
-continuation_prompt = "  [⟫⟫](bold #50fa7b) "
-
-
-
-
-
+continuation_prompt = "  [⟫⟫](bold emerald) "
 
 # =============================================================================
-# PROMPT CHARACTER — Shardblade Slash ⟫ (P10k Transient Friendly)
-# Success: Lifebound Emerald  |  Error: Odium Crimson  |  Vim: Lightweaver Amber
+# COSMERE PALETTE
+# =============================================================================
+[palettes.cosmere]
+sapphire = "#00BFFF"
+gold     = "#FFD700"
+emerald  = "#50fa7b"
+violet   = "#8989ff"
+amber    = "#ffb86c"
+crimson  = "#ed8796"
+honor    = "#00A8E8"
+glacial  = "#5DA8CC"
+lavender = "#C3AEE8"
+amethyst = "#E040FB"
+mist     = "#C8E8F5"
+slate    = "#708090"
+panel    = "#1A2A3A"
+deep     = "#001a33"
+
+# =============================================================================
+# PROMPT CHARACTER — Shardblade Slash
 # =============================================================================
 [character]
-success_symbol = "[⟫](bold #50fa7b) "
-error_symbol = "[⟫](bold #ed8796) "
-vimcmd_symbol = "[⟪](bold #ffb86c) "
+success_symbol = "[⟫](bold emerald) "
+error_symbol   = "[⟫](bold crimson) "
+vimcmd_symbol  = "[⟪](bold amber) "
 
 # =============================================================================
-# OS ICON (Capsule badge)
+# OS, USER & HOST
 # =============================================================================
 [os]
 disabled = false
-format = "[](#1A2A3A)[$symbol](bold #00BFFF bg:#1A2A3A)[](fg:#1A2A3A) "
+format = "[](panel)[$symbol](bold sapphire bg:panel)[](panel) "
 
 [os.symbols]
 Macos = "󰀵"
 Linux = "󰌽"
 
-# =============================================================================
-# USERNAME & HOSTNAME (shown for SSH or root)
-# =============================================================================
 [username]
 show_always = false
-format = "[](#1A2A3A)[$user](bold #FFD700 bg:#1A2A3A)[@](bold #607D8B bg:#1A2A3A)"
+format = "[](panel)[$user](bold gold bg:panel)[](panel) "
 
 [hostname]
 ssh_only = true
-format = "[$hostname](bold #5DA8CC bg:#1A2A3A)[](fg:#1A2A3A) "
 trim_at = "."
+format = "[](panel)[󰒋 $hostname](bold glacial bg:panel)[](panel) "
 
 # =============================================================================
-# DIRECTORY (Windrunner Sapphire Capsule with smart icons)
+# DIRECTORY (Sapphire Capsule)
 # =============================================================================
 [directory]
-format = "[](#00BFFF)[$path]($style)[$read_only]($read_only_style)[](fg:#00BFFF) "
-style = "bold #001a33 bg:#00BFFF"
+format = "[](sapphire)[$path]($style)[$read_only]($read_only_style)[](sapphire) "
+style = "bold deep bg:sapphire"
 read_only = " 󰌾"
-read_only_style = "bold #1A0A0A bg:#00BFFF"
+read_only_style = "bold crimson bg:sapphire"
 truncation_length = 4
 truncate_to_repo = false
 home_symbol = " ~"
-
 
 [directory.substitutions]
 # Deep Project & Knowledge Base Paths
@@ -130,6 +128,7 @@ home_symbol = " ~"
 ".config/skhd" = "⌨ SKHD"
 ".config/spicetify" = " Spicetify"
 ".config/spotify-player" = " Spotify"
+".config/stow" = "󰏗 Stow"
 ".config/tmux" = " Tmux"
 ".config/tmuxinator" = " Tmuxinator"
 ".config/tuxedo" = "󰃤 Tuxedo"
@@ -161,129 +160,121 @@ home_symbol = " ~"
 ".Trash" = " Trash"
 "Music" = " Music"
 
-
-
 # =============================================================================
-# GIT (Shardblade Violet Capsule with P10k status badges)
+# GIT (Violet Capsule — git_state sits safely inside branch..status)
 # =============================================================================
 [git_branch]
-format = "[](#8989ff)[󰊢 $branch(:$remote_branch)](bold #001a33 bg:#8989ff)"
-style = "bold #001a33 bg:#8989ff"
+format = "[](violet)[󰊢 $branch(:$remote_branch)](bold deep bg:violet)"
+style = "bold deep bg:violet"
+
+[git_state]
+format = "[ ($state $progress_current/$progress_total)](bold amber bg:violet)"
+style = "bold deep bg:violet"
 
 [git_status]
-format = "([ $all_status$ahead_behind](bold #001a33 bg:#8989ff))[](fg:#8989ff) "
-style = "bold #001a33 bg:#8989ff"
-conflicted = "☠ Odium"
+format = "([ $all_status$ahead_behind](bold deep bg:violet))[](violet) "
+style = "bold deep bg:violet"
+conflicted = "✕"
 ahead = "⇡${count}"
 behind = "⇣${count}"
 diverged = "⇕⇡${ahead_count}⇣${behind_count}"
 untracked = "?${count}"
-stashed = "󰏗"
-modified = "⚡${count}"
-staged = "✦${count}"
+stashed = "󰏗${count}"
+modified = "!${count}"
+staged = "+${count}"
 renamed = "»${count}"
-deleted = "✕${count}"
-
-[git_state]
-format = "[\\($state($progress_current/$progress_total)\\)](bold #ffb86c bg:#8989ff)"
-style = "bold #001a33 bg:#8989ff"
+deleted = "✘${count}"
 
 [git_metrics]
 disabled = true
 
 # =============================================================================
-# RADIANT ORDER INDICATOR (Custom Capsule Badge)
-# Shows the active Radiant Order bonded to the current codebase.
+# ACTIVE TOOLCHAINS (Native modules — no slow bash subshells)
 # =============================================================================
-[custom.radiant_order]
-description = "Shows the Radiant Order bonded to the current project"
-when = true
-format = "[](#1A2A3A)[✦ $output](bold #E040FB bg:#1A2A3A)[](fg:#1A2A3A) "
-shell = ["bash", "--noprofile", "--norc"]
-command = """
-if ls *.py requirements.txt setup.py pyproject.toml .python-version 2>/dev/null | grep -q .; then
-  echo "Lightweaver"
-elif ls package.json .nvmrc *.js *.ts 2>/dev/null | grep -q .; then
-  echo "Willshaper"
-elif ls Cargo.toml *.rs 2>/dev/null | grep -q .; then
-  echo "Stoneward"
-elif ls go.mod go.sum *.go 2>/dev/null | grep -q .; then
-  echo "Windrunner"
-elif ls pom.xml build.gradle *.java 2>/dev/null | grep -q .; then
-  echo "Skybreaker"
-elif ls *.kt build.gradle.kts 2>/dev/null | grep -q .; then
-  echo "Elsecaller"
-elif ls *.lua 2>/dev/null | grep -q .; then
-  echo "Truthwatcher"
-elif ls *.c *.cpp *.h *.hpp CMakeLists.txt 2>/dev/null | grep -q .; then
-  echo "Dustbringer"
-fi
-"""
+[rust]
+disabled = false
+symbol = "󱘗 "
+version_format = "${raw}"
+format = "[](panel)[$symbol$version](bold amber bg:panel)[](panel) "
+
+[python]
+disabled = false
+symbol = " "
+version_format = "${raw}"
+format = "[](panel)[$symbol$version( · $virtualenv)](bold emerald bg:panel)[](panel) "
+
+[nodejs]
+disabled = false
+symbol = " "
+version_format = "${raw}"
+format = "[](panel)[$symbol$version](bold emerald bg:panel)[](panel) "
+
+[c]
+disabled = false
+symbol = " "
+version_format = "${raw}"
+format = "[](panel)[$symbol$version](bold glacial bg:panel)[](panel) "
+
+[cpp]
+disabled = false
+symbol = " "
+version_format = "${raw}"
+format = "[](panel)[$symbol$version](bold glacial bg:panel)[](panel) "
+
+[lua]
+disabled = false
+symbol = " "
+version_format = "${raw}"
+format = "[](panel)[$symbol$version](bold lavender bg:panel)[](panel) "
+
+[golang]
+disabled = false
+symbol = " "
+version_format = "${raw}"
+format = "[](panel)[$symbol$version](bold honor bg:panel)[](panel) "
+
+[java]
+disabled = false
+symbol = " "
+version_format = "${raw}"
+format = "[](panel)[$symbol$version](bold crimson bg:panel)[](panel) "
 
 # =============================================================================
-# STATUS / ERROR (Odium Crimson Capsule on failure only)
+# STATUS & JOBS
 # =============================================================================
 [status]
 disabled = false
-format = "[](#ed8796)[✕ Odium ($int)](bold #001a33 bg:#ed8796)[](fg:#ed8796) "
+format = "[](crimson)[✕ $status](bold deep bg:crimson)[](crimson) "
 
-# =============================================================================
-# JOBS (Background jobs count)
-# =============================================================================
 [jobs]
-format = "[](#1A2A3A)[󰒓 $number](bold #DA70D6 bg:#1A2A3A)[](fg:#1A2A3A) "
 symbol = "󰒓 "
 threshold = 1
+format = "[](panel)[$symbol$number](bold amethyst bg:panel)[](panel) "
 
 # =============================================================================
 # RIGHT PROMPT MODULES
 # =============================================================================
-
-# Weather module reading sketchybar cache (Zero network overhead)
 [custom.weather]
-command = "cat /tmp/sketchybar_weather_cache 2>/dev/null | cut -d'|' -f2,4 | sed 's/|/ /'"
-when = "test -f /tmp/sketchybar_weather_cache"
-format = "[](#1A2A3A)[$output](bold #5DA8CC bg:#1A2A3A)[](fg:#1A2A3A) "
+command = "cut -d'|' -f2,4 /tmp/sketchybar_weather_cache | sed 's/|/ · /'"
+when = "test -s /tmp/sketchybar_weather_cache"
+format = "[](panel)[󰖐 $output](bold glacial bg:panel)[](panel) "
 
-# Command Execution Duration (Only shown if > 2000ms / 2s)
 [cmd_duration]
-format = "[](#1A2A3A)[󰔚 $duration](bold #FFD700 bg:#1A2A3A)[](fg:#1A2A3A) "
 min_time = 2000
 show_milliseconds = false
 show_notifications = false
+format = "[](panel)[󰔚 $duration](bold gold bg:panel)[](panel) "
 
-# Compact Time Capsule
 [time]
 disabled = false
-format = "[](#1A2A3A)[󰅐 $time](bold #607D8B bg:#1A2A3A)[](fg:#1A2A3A)"
 time_format = "%H:%M"
 utc_time_offset = "local"
+format = "[](panel)[󰅐 $time](bold slate bg:panel)[](panel)"
 
 # =============================================================================
 # DISABLED MODULES (Keep prompt lean & fast)
 # =============================================================================
-[c]
-disabled = true
-
-[python]
-disabled = true
-
-[nodejs]
-disabled = true
-
-[rust]
-disabled = true
-
-[golang]
-disabled = true
-
-[java]
-disabled = true
-
 [kotlin]
-disabled = true
-
-[lua]
 disabled = true
 
 [docker_context]

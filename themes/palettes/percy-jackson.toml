@@ -4,6 +4,8 @@ category = "lore"
 appearance = "dark"
 description = "Camp Half-Blood & Aegean — Riptide sea-green, Celestial Bronze, Master Bolt gold"
 
+bg_image_opacity = 0.08
+
 [colors]
 bg = "#0B161E"
 bg_alt = "#11212D"

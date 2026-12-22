@@ -4,6 +4,8 @@ category = "lore"
 appearance = "dark"
 description = "Basgiath & dragons — Tairn obsidian, lightning gold, Sgaeyl cobalt, Andarna violet"
 
+bg_image_opacity = 0.12
+
 [colors]
 bg = "#111014"
 bg_alt = "#1A181F"

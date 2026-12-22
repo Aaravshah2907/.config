@@ -4,6 +4,8 @@ category = "lore"
 appearance = "dark"
 description = "Terrasen, glass & fire — obsidian slate, Fireheart gold, Ashryver turquoise, pine"
 
+bg_image_opacity = 0.1
+
 [colors]
 bg = "#0F1214"
 bg_alt = "#161C20"

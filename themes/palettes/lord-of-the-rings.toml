@@ -4,6 +4,8 @@ category = "lore"
 appearance = "dark"
 description = "Middle-earth — Fangorn night, Mallorn/Ring gold, Shire moss, Mithril ivory, Mordor ember"
 
+bg_image_opacity = 0.05
+
 [colors]
 bg = "#111512"
 bg_alt = "#171D18"

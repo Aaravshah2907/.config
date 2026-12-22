@@ -4,6 +4,8 @@ category = "lore"
 appearance = "dark"
 description = "Secret Projects & short fiction — Sunlit amber, Tress spore-teal, Yumi twilight & coral"
 
+bg_image_opacity = 0.1
+
 [colors]
 bg = "#13101B"
 bg_alt = "#1C1826"

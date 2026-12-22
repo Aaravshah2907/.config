@@ -4,6 +4,8 @@ category = "lore"
 appearance = "dark"
 description = "Panem & Mockingjay — Seam coal, flaming amber-gold, Capitol rose, District 12 pine"
 
+bg_image_opacity = 0.05
+
 [colors]
 bg = "#141110"
 bg_alt = "#1D1917"

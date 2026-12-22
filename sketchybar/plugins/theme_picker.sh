@@ -18,11 +18,32 @@ current_theme() {
   fi
 }
 
+DIALOG="/usr/local/bin/dialog"
+
 case "${1:-}" in
-  fzf)
+  pick|fzf)
     sketchybar --set theme_picker popup.drawing=off
-    # Launch compact Ghostty fzf picker in background; theme-switch reloads Sketchybar itself
-    open -na Ghostty --args --title="Theme Switcher" -e "$THEME_BIN" >/dev/null 2>&1 &
+    cur=$(current_theme)
+    select_cfg=$(python3 -c '
+import json, pathlib, sys, tomllib
+cur = sys.argv[1]
+pdir = pathlib.Path.home() / ".config/themes/palettes"
+items = []
+for p in sorted(pdir.glob("*.toml")):
+    d = tomllib.loads(p.read_text(encoding="utf-8"))
+    items.append((0 if d.get("category") == "lore" else 1, d.get("appearance") == "light", d["id"]))
+items.sort()
+vals = [x[2] for x in items]
+print(json.dumps({"title": "Theme", "name": "theme", "values": vals, "default": cur if cur in vals else vals[0]}, ensure_ascii=False))
+' "$cur")
+    input_json=$("$DIALOG" --title "Theme Switcher" --titlefont "size=16,weight=bold" --appearance dark \
+      --message "Select a theme to apply across all apps (current: $cur)." \
+      --hideicon --selectitem "$select_cfg" --json --button1text "Apply" --button2text "Cancel" \
+      --width 460 --height 240 --ontop 2>/dev/null) || exit 0
+    picked=$(printf '%s' "$input_json" | jq -r '.SelectedOption // .theme // empty' 2>/dev/null)
+    if [ -n "$picked" ]; then
+      "$THEME_BIN" set "$picked" >/dev/null 2>&1 &
+    fi
     exit 0
     ;;
   set)

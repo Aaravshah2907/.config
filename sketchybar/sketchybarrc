@@ -936,7 +936,7 @@ sketchybar --add item theme_picker right \
            --set theme_picker.current icon=󰏘 icon.color=$SYL_CYAN width=250 align=center padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on label="Active: kaladin-sylphrena" label.color=$WHITE label.font="JetBrainsMono Nerd Font:Bold:13.0" \
   \
            --add item theme_picker.fzf popup.theme_picker \
-           --set theme_picker.fzf icon=󰍉 icon.color=$HONOR_GOLD width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on label="Browse All 62 Themes (fzf)..." click_script="$PLUGIN_DIR/theme_picker.sh fzf" \
+           --set theme_picker.fzf icon=󰍉 icon.color=$HONOR_GOLD width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on label="Browse All 62 Themes..." click_script="$PLUGIN_DIR/theme_picker.sh pick" \
   \
            --add item theme_picker.toggle_mode popup.theme_picker \
            --set theme_picker.toggle_mode icon=󰔎 icon.color=$SYL_MINT width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on label="Toggle Dark / Light" click_script="$PLUGIN_DIR/theme_picker.sh toggle_mode" \

@@ -1,0 +1,24 @@
+[user]
+	name = Aarav Shah
+	email = 74358472+Aaravshah2907@users.noreply.github.com
+[credential]
+	helper = osxkeychain
+[alias]
+	ci = commit
+[init]
+	defaultBranch = main
+[core]
+	autocrlf = input
+	excludesfile = /Users/aaravshah2975/.gitignore_global
+	pager = delta
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+[merge]
+	conflictstyle = zdiff3

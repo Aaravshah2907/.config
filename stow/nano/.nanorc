@@ -1,0 +1,29 @@
+# UI & Behavior
+set mouse
+set linenumbers
+set autoindent
+set constantshow
+set atblanks
+set tabsize 4
+set tabstospaces
+
+# Auto-save when closing (no Y/N prompt)
+#set saveonexit
+# Remove above comment to re-enable AutoSave on Exit
+
+# Multi line delete with backspace/delete
+set zap
+
+# Syntax Highlighting
+include "/opt/homebrew/share/nano/*.nanorc"
+
+# Colors for Dark Mode
+set titlecolor black,lightblue
+set statuscolor black,lightblue
+set selectedcolor black,yellow
+set numbercolor cyan
+
+# Better Shortcuts
+bind M-3 comment main           # Alt+3 to comment
+bind ^Z undo main               # Ctrl+Z to Undo
+bind ^Y redo main               # Ctrl+Y to Redo

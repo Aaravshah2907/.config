@@ -36,9 +36,6 @@ alias cat='bat'
 # --- stat wrapper ---
 alias stat='~/.local/bin/pstat'
 
-# --- skhd reload ---
-alias skreload='pkill -USR1 skhd'
-
 # --- mt-cli ---
 alias mt='~/.local/bin/mt-cli'
 

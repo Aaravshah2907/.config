@@ -60,10 +60,6 @@ alias chfv='bat ~/Documents/Cheat-Codes/YAZI_CHEATSHEET.md | fzf --no-sort --tie
   --layout=reverse --header="📁 Yazi Keymap | ↑↓ navigate | Tab multi‑select | Enter=jump" \
   --height=80% --border --ansi'
 
-alias chsk='bat ~/Documents/Cheat-Codes/SKHD_CHEATSHEET.md | fzf --no-sort --tiebreak=index \
-  --layout=reverse --header="⌨️ SKHD Cheatsheet | ↑↓ navigate | Tab multi‑select | Enter=jump" \
-  --height=80% --border --ansi'
-
 alias chtm='bat ~/Documents/Cheat-Codes/TMUX_CHEATSHEET.md 2>/dev/null || bat ~/.config/tmux/cheatsheet.md | fzf --no-sort --tiebreak=index \
   --layout=reverse --header="🖥️ Tmux Cheatsheet | ↑↓ navigate | Tab multi‑select | Enter=jump" \
   --height=80% --border --ansi'

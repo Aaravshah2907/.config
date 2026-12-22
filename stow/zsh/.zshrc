@@ -32,47 +32,11 @@ source ~/.config/shell/tools.sh
 source ~/.config/shell/functions.sh
 
 # =============================================================================
-# ZSH-ONLY: Oh-My-Zsh (commented out — kept for future use)
-# =============================================================================
-# To re-enable Oh-My-Zsh, uncomment the block below.
-# NOTE: Also re-enable the Powerlevel10k block at the bottom.
-
-# # Enable Powerlevel10k instant prompt (must be near the top)
-# if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-#   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-# fi
-
-# export ZSH="$HOME/.oh-my-zsh"
-# ZSH_THEME="powerlevel10k/powerlevel10k"
-
-# # Oh-My-Zsh settings
-# # CASE_SENSITIVE="true"
-# # HYPHEN_INSENSITIVE="true"
-# # zstyle ':omz:update' mode disabled
-# # zstyle ':omz:update' mode auto
-# # zstyle ':omz:update' mode reminder
-# # zstyle ':omz:update' frequency 13
-# ENABLE_CORRECTION="true"
-
-# plugins=(git zsh-autosuggestions zsh-syntax-highlighting web-search history dirhistory jsontools macos)
-
-# source $ZSH/oh-my-zsh.sh
-
-# # Unalias noisy web-search shortcuts (keep plugin active)
-# unalias archive ask baidu bing brs bsg chatgpt claudeai ddg deepl \
-#         dockerhub ducky ecosia gems github givero goodreads google \
-#         gopkg grok image map news npmpkg packagist ppai qwant reddit \
-#         rscrate rsdoc scholar sp stackoverflow wiki wolframalpha \
-#         yahoo yandex youtube 2>/dev/null
-
-# # Powerlevel10k config
-# [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
-# =============================================================================
 # ZSH-ONLY: Completion system
-# compinit MUST be called before fzf-tab, and fzf-tab MUST be loaded before
+# fpath and compinit MUST run before fzf-tab, and fzf-tab MUST load before
 # autosuggestions/syntax-highlighting (per fzf-tab README requirements).
 # =============================================================================
+fpath=(~/.config/shell/completions $fpath)
 autoload -Uz compinit
 
 # Only regenerate the completion cache once per day for faster startup
@@ -194,9 +158,3 @@ test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell
 # direnv — automatic environment switching per project directory
 # =============================================================================
 eval "$(direnv hook zsh)"
-
-# ==============
-# Adding Autocompletion scripts
-# ==============
-fpath=(~/.config/shell/completions $fpath)
-autoload -Uz compinit && compinit

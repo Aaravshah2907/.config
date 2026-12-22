@@ -17,6 +17,7 @@ if [ "$STATE" = "" ]; then
              --set github drawing=on \
              --set utilities drawing=on \
              --set audio_toggle drawing=on \
+             --set theme_picker drawing=on \
              --set music position=left popup.align=left label.drawing=off \
              --set music.badge.spotify drawing=off \
              --set music.badge.vlc drawing=off \
@@ -44,6 +45,7 @@ else
              --set github drawing=off \
              --set utilities drawing=off \
              --set audio_toggle drawing=off \
+             --set theme_picker drawing=off popup.drawing=off \
              --set music position=center popup.align=center label.drawing=on \
              --set aero_toggle drawing=on \
              --set aero.pill drawing=on

@@ -921,6 +921,38 @@ sketchybar --add item audio_toggle right \
                               script="$PLUGIN_DIR/audio_toggle.sh" \
            --subscribe audio_toggle mouse.clicked
 
+# Theme Picker (hidden in drawer by default; popup matches weather widget)
+sketchybar --add item theme_picker right \
+           --set theme_picker icon=󰔎 \
+                              icon.color=$SYL_ORCHID \
+                              label.drawing=off \
+                              drawing=off \
+                              popup.align=right \
+                              script="$PLUGIN_DIR/theme_picker.sh" \
+                              click_script="sketchybar --set theme_picker popup.drawing=toggle" \
+           --subscribe theme_picker mouse.exited.global \
+  \
+           --add item theme_picker.current popup.theme_picker \
+           --set theme_picker.current icon=󰏘 icon.color=$SYL_CYAN width=250 align=center padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on label="Active: kaladin-sylphrena" label.color=$WHITE label.font="JetBrainsMono Nerd Font:Bold:13.0" \
+  \
+           --add item theme_picker.fzf popup.theme_picker \
+           --set theme_picker.fzf icon=󰍉 icon.color=$HONOR_GOLD width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on label="Browse All 62 Themes (fzf)..." click_script="$PLUGIN_DIR/theme_picker.sh fzf" \
+  \
+           --add item theme_picker.toggle_mode popup.theme_picker \
+           --set theme_picker.toggle_mode icon=󰔎 icon.color=$SYL_MINT width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on label="Toggle Dark / Light" click_script="$PLUGIN_DIR/theme_picker.sh toggle_mode" \
+  \
+           --add item theme_picker.kaladin popup.theme_picker \
+           --set theme_picker.kaladin icon=󰈸 icon.color=$SYL_CYAN width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on label="Kaladin & Sylphrena" click_script="$PLUGIN_DIR/theme_picker.sh set kaladin-sylphrena" \
+  \
+           --add item theme_picker.stormlight popup.theme_picker \
+           --set theme_picker.stormlight icon=󰖝 icon.color=$KAL_SURGE width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on label="Stormlight Archive" click_script="$PLUGIN_DIR/theme_picker.sh set stormlight-archive" \
+  \
+           --add item theme_picker.mistborn popup.theme_picker \
+           --set theme_picker.mistborn icon=󰖑 icon.color=$PRES_SILVER width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on label="Mistborn" click_script="$PLUGIN_DIR/theme_picker.sh set mistborn" \
+  \
+           --add item theme_picker.dune popup.theme_picker \
+           --set theme_picker.dune icon=󰆧 icon.color=$SYL_LEAF width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on label="Dune (Arrakis)" click_script="$PLUGIN_DIR/theme_picker.sh set dune"
+
 # Trash Purger
 sketchybar --add item trash right \
            --set trash update_freq=60 \
@@ -970,7 +1002,7 @@ sketchybar --add item battery_saver right \
            --subscribe battery_saver mouse.clicked
 
 # Reorder right items logically (first is rightmost)
-sketchybar --reorder battery_saver volume volume_icon audio_toggle battery bluetooth control_center net_speed warp bwifi drawer sysmon pomodoro cpkb mic bitwarden clipboard trash ntfy github utilities clock
+sketchybar --reorder battery_saver volume volume_icon audio_toggle battery bluetooth control_center net_speed warp bwifi drawer theme_picker sysmon pomodoro cpkb mic bitwarden clipboard trash ntfy github utilities clock
 ##### Finalize #####
 sketchybar --update
 sketchybar --trigger space_windows_change

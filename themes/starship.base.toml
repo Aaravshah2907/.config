@@ -18,20 +18,25 @@ $git_branch\
 $git_state\
 $git_status\
 $git_metrics\
+$direnv\
 $rust\
 $python\
 $nodejs\
+$bun\
 $c\
 $cpp\
 $lua\
 $golang\
 $java\
+$zig\
+$typst\
+$shlvl\
+$sudo\
 $status\
-$jobs\
-$fill\
-$cmd_duration\
-${custom.weather_time}\n\
+$jobs\n\
 $character"""
+
+right_format = "$cmd_duration$time${custom.weather}"
 
 command_timeout = 800
 add_newline = true
@@ -185,62 +190,99 @@ deleted_style = "bold crimson bg:panel"
 format = "[](panel)([+$added]($added_style))([ -$deleted]($deleted_style))[](panel) "
 
 # =============================================================================
-# ACTIVE TOOLCHAINS (Native modules — no slow bash subshells)
+# ACTIVE TOOLCHAINS (Compact inline format — avoids capsule clutter)
 # =============================================================================
+[direnv]
+disabled = false
+symbol = "󰙨 "
+format = "[$symbol$allowed ](bold emerald)"
+
 [rust]
 disabled = false
 symbol = "󱘗 "
-version_format = "${raw}"
-format = "[](panel)[$symbol$version](bold amber bg:panel)[](panel) "
+version_format = "${major}.${minor}"
+format = "[$symbol$version ](bold amber)"
 
 [python]
 disabled = false
 symbol = " "
-version_format = "${raw}"
-format = "[](panel)[$symbol$version( · $virtualenv)](bold emerald bg:panel)[](panel) "
+version_format = "${major}.${minor}"
+format = "[$symbol$version( · $virtualenv) ](bold emerald)"
 
 [nodejs]
 disabled = false
 symbol = " "
-version_format = "${raw}"
-format = "[](panel)[$symbol$version](bold emerald bg:panel)[](panel) "
+version_format = "${major}.${minor}"
+format = "[$symbol$version ](bold emerald)"
+
+[bun]
+disabled = false
+symbol = " "
+version_format = "${major}.${minor}"
+format = "[$symbol$version ](bold gold)"
 
 [c]
 disabled = false
 symbol = " "
-version_format = "${raw}"
-format = "[](panel)[$symbol$version](bold glacial bg:panel)[](panel) "
+version_format = "${major}.${minor}"
+format = "[$symbol$version ](bold glacial)"
 
 [cpp]
 disabled = false
 symbol = " "
-version_format = "${raw}"
-format = "[](panel)[$symbol$version](bold glacial bg:panel)[](panel) "
+version_format = "${major}.${minor}"
+format = "[$symbol$version ](bold glacial)"
 
 [lua]
 disabled = false
 symbol = " "
-version_format = "${raw}"
-format = "[](panel)[$symbol$version](bold lavender bg:panel)[](panel) "
+version_format = "${major}.${minor}"
+format = "[$symbol$version ](bold lavender)"
 
 [golang]
 disabled = false
 symbol = " "
-version_format = "${raw}"
-format = "[](panel)[$symbol$version](bold honor bg:panel)[](panel) "
+version_format = "${major}.${minor}"
+format = "[$symbol$version ](bold honor)"
 
 [java]
 disabled = false
 symbol = " "
-version_format = "${raw}"
-format = "[](panel)[$symbol$version](bold crimson bg:panel)[](panel) "
+version_format = "${major}"
+format = "[$symbol$version ](bold crimson)"
+
+[zig]
+disabled = false
+symbol = " "
+version_format = "${major}.${minor}"
+format = "[$symbol$version ](bold amber)"
+
+[typst]
+disabled = false
+symbol = " "
+version_format = "${major}.${minor}"
+format = "[$symbol$version ](bold glacial)"
 
 # =============================================================================
-# STATUS & JOBS
+# STATUS, SHELL CONTEXT & JOBS
 # =============================================================================
+[shlvl]
+disabled = false
+threshold = 2
+symbol = "󰆍 "
+format = "[](panel)[$symbol$shlvl](bold lavender bg:panel)[](panel) "
+
+[sudo]
+disabled = false
+symbol = "󰌋 "
+format = "[](panel)[$symbol](bold amber bg:panel)[](panel) "
+
 [status]
 disabled = false
-format = "[](crimson_bg)[✕ $status](bold err_fg bg:crimson_bg)[](crimson_bg) "
+recognize_signal_code = true
+map_symbol = true
+symbol = "✕ "
+format = "[](crimson_bg)[$symbol$common_meaning$signal_name$maybe_int](bold err_fg bg:crimson_bg)[](crimson_bg) "
 
 [jobs]
 symbol = "󰒓 "
@@ -248,7 +290,7 @@ threshold = 1
 format = "[](panel)[$symbol$number](bold amethyst bg:panel)[](panel) "
 
 # =============================================================================
-# RIGHT SIDE (Merged weather + time capsule, preceded by duration if >2s)
+# RIGHT SIDE (Duration + native time + cached weather without date subshell)
 # =============================================================================
 [cmd_duration]
 min_time = 2000
@@ -256,17 +298,19 @@ show_milliseconds = false
 show_notifications = false
 format = " [](panel)[󰔚 $duration](bold gold bg:panel)[](panel)"
 
-[custom.weather_time]
-when = true
-command = "t=$(date +%H:%M); w=$(cut -d'|' -f2 /tmp/sketchybar_weather_cache 2>/dev/null); [ -n \"$w\" ] && printf '󰖐 %s · 󰅐 %s' \"$w\" \"$t\" || printf '󰅐 %s' \"$t\""
-format = " [](panel)[$output](glacial bg:panel)[](panel)"
+[time]
+disabled = false
+time_format = "%H:%M"
+format = " [](panel)[󰅐 $time](glacial bg:panel)[](panel)"
+
+[custom.weather]
+when = "test -s /tmp/sketchybar_weather_cache"
+command = "cut -d'|' -f2 /tmp/sketchybar_weather_cache"
+format = " [](panel)[󰖐 $output](glacial bg:panel)[](panel)"
 
 # =============================================================================
 # DISABLED MODULES (Keep prompt lean & fast)
 # =============================================================================
-[time]
-disabled = true
-
 [kotlin]
 disabled = true
 

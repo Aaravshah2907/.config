@@ -80,6 +80,21 @@ bindkey '^[[C' autosuggest-accept # CSI right arrow (fallback)
 # =============================================================================
 eval "$(starship init zsh)"
 
+# Transient prompt: collapse past prompts to a minimal chevron on Enter
+_STARSHIP_FULL_PROMPT="$PROMPT"
+_STARSHIP_FULL_RPROMPT="${RPROMPT:-}"
+_starship_restore_prompt() {
+    PROMPT="$_STARSHIP_FULL_PROMPT"
+    RPROMPT="$_STARSHIP_FULL_RPROMPT"
+}
+precmd_functions+=(_starship_restore_prompt)
+zle-line-finish() {
+    PROMPT='%F{green}❯%f '
+    RPROMPT=''
+    zle reset-prompt
+}
+zle -N zle-line-finish
+
 # Multiline continuation prompt (Level 2 icon-led indentation)
 PROMPT2='$(starship prompt --continuation)'
 PS2="$PROMPT2"

@@ -7,7 +7,7 @@ Home-directory dotfiles managed with [GNU Stow](https://www.gnu.org/software/sto
 | Package | Symlinked to `~` |
 | :--- | :--- |
 | `stow` | `.stowrc` (`--dir=~/.config/stow`, `--target=~`) |
-| `zsh` | `.zshrc`, `.zprofile`, `.zshenv`, `.p10k.zsh` |
+| `zsh` | `.zshrc`, `.zprofile`, `.zshenv` |
 | `bash` | `.bashrc`, `.bash_profile`, `.profile` |
 | `git` | `.gitconfig`, `.gitignore_global` |
 | `tmux` | `.tmux.conf` |

@@ -5,10 +5,8 @@ return {
     dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
     opts = {
       latex = {
-        enabled = true,
-        converter = { "utftex", "latex2text" },
-        top_pad = 1,
-        bottom_pad = 1,
+        -- Disabled to avoid requiring utftex/latex2text and the latex treesitter parser.
+        enabled = false,
       },
       heading = {
         enabled = true,

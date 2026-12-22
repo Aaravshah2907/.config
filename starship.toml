@@ -17,6 +17,7 @@ $directory\
 $git_branch\
 $git_state\
 $git_status\
+$git_metrics\
 $rust\
 $python\
 $nodejs\
@@ -186,7 +187,10 @@ renamed = "»${count}"
 deleted = "✘${count}"
 
 [git_metrics]
-disabled = true
+disabled = false
+added_style = "bold emerald bg:panel"
+deleted_style = "bold crimson bg:panel"
+format = "[](panel)([+$added]($added_style))([ -$deleted]($deleted_style))[](panel) "
 
 # =============================================================================
 # ACTIVE TOOLCHAINS (Native modules — no slow bash subshells)
@@ -255,7 +259,7 @@ format = "[](panel)[$symbol$number](bold amethyst bg:panel)[](panel) "
 # RIGHT PROMPT MODULES
 # =============================================================================
 [custom.weather]
-command = "cut -d'|' -f2,4 /tmp/sketchybar_weather_cache | sed 's/|/ · /'"
+command = "cut -d'|' -f2 /tmp/sketchybar_weather_cache"
 when = "test -s /tmp/sketchybar_weather_cache"
 format = "[](panel)[󰖐 $output](bold glacial bg:panel)[](panel) "
 

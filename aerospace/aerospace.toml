@@ -245,9 +245,13 @@ run = 'move-node-to-workspace M'
 if.app-name-regex-substring = 'Spotify'
 run = ['move-node-to-workspace S', 'layout floating']
 
-# Space V: Media & Streaming
+# Space V: Media & Streaming (force VLC back to tiling if macOS sizing floats it)
 [[on-window-detected]]
-if.app-name-regex-substring = 'Music|VLC|mpv|YouTube|Prime Video|Twitch|Netflix'
+if.app-name-regex-substring = 'VLC'
+run = ['move-node-to-workspace V', 'layout tiling']
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'Music|mpv|YouTube|Prime Video|Twitch|Netflix'
 run = 'move-node-to-workspace V'
 
 # Space E: Study & Academics

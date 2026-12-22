@@ -37,51 +37,133 @@ return {
 			-- ── on_attach: Keymaps That Activate When LSP Connects ────────
 			-- These keymaps ONLY work in files where an LSP server is running.
 			-- This prevents errors in files that don't have LSP support.
-			local on_attach = function(_, bufnr)
-				local map = function(keys, func, desc)
-					vim.keymap.set("n", keys, func, { buffer = bufnr, desc = "LSP: " .. desc })
-				end
+			vim.api.nvim_create_autocmd("LspAttach", {
+				group = vim.api.nvim_create_augroup("UserLspConfig", { clear = true }),
+				callback = function(ev)
+					local client = vim.lsp.get_client_by_id(ev.data.client_id)
+					if client and client.name == "ruff" then
+						-- Disable hover so pyright handles documentation
+						client.server_capabilities.hoverProvider = false
+					end
 
-				-- Navigation
-				map("gd", function()
-					require("telescope.builtin").lsp_definitions()
-				end, "[G]oto [D]efinition")
-				map("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
-				map("gi", function()
-					require("telescope.builtin").lsp_implementations()
-				end, "[G]oto [I]mplementation")
-				map("gr", function()
-					require("telescope.builtin").lsp_references()
-				end, "[G]oto [R]eferences")
-				map("gt", function()
-					require("telescope.builtin").lsp_type_definitions()
-				end, "[G]oto [T]ype Definition")
+					local bufnr = ev.buf
+					local map = function(keys, func, desc)
+						vim.keymap.set("n", keys, func, { buffer = bufnr, desc = "LSP: " .. desc })
+					end
 
-				-- Information
-				map("K", vim.lsp.buf.hover, "Hover Documentation")
+					-- Navigation
+					map("gd", function()
+						require("telescope.builtin").lsp_definitions()
+					end, "[G]oto [D]efinition")
+					map("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
+					map("gi", function()
+						require("telescope.builtin").lsp_implementations()
+					end, "[G]oto [I]mplementation")
+					map("gr", function()
+						require("telescope.builtin").lsp_references()
+					end, "[G]oto [R]eferences")
+					map("gt", function()
+						require("telescope.builtin").lsp_type_definitions()
+					end, "[G]oto [T]ype Definition")
 
-				-- Actions
-				map("<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction")
-				map("rn", vim.lsp.buf.rename, "[R]e[n]ame")
+					-- Information
+					map("K", vim.lsp.buf.hover, "Hover Documentation")
 
-				-- Symbols
-				map("<leader>ds", function()
-					require("telescope.builtin").lsp_document_symbols()
-				end, "[D]ocument [S]ymbols")
-				map("<leader>ws", function()
-					require("telescope.builtin").lsp_workspace_symbols()
-				end, "[W]orkspace [S]ymbols")
+					-- Actions
+					map("<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction")
+					map("rn", vim.lsp.buf.rename, "[R]e[n]ame")
 
-				-- Diagnostics (errors/warnings)
-				map("[d", vim.diagnostic.goto_prev, "Previous diagnostic")
-				map("]d", vim.diagnostic.goto_next, "Next diagnostic")
-				map("<leader>dl", vim.diagnostic.open_float, "Show [D]iagnostic [L]engthy details")
-			end
+					-- Symbols
+					map("<leader>ds", function()
+						require("telescope.builtin").lsp_document_symbols()
+					end, "[D]ocument [S]ymbols")
+					map("<leader>ws", function()
+						require("telescope.builtin").lsp_workspace_symbols()
+					end, "[W]orkspace [S]ymbols")
 
-			-- ── Configure Individual Servers ─────────────────────────────────
-			local lspconfig = require("lspconfig")
+					-- Diagnostics (errors/warnings)
+					map("[d", vim.diagnostic.goto_prev, "Previous diagnostic")
+					map("]d", vim.diagnostic.goto_next, "Next diagnostic")
+					map("<leader>dl", vim.diagnostic.open_float, "Show [D]iagnostic [L]engthy details")
+				end,
+			})
 
-			-- Handler function that applies shared config to every server
+			-- ── Configure Individual Servers (vim.lsp.config API) ────────────
+			vim.lsp.config("*", {
+				capabilities = capabilities,
+			})
+
+			vim.lsp.config("lua_ls", {
+				settings = {
+					Lua = {
+						diagnostics = {
+							globals = { "vim" },
+						},
+						workspace = {
+							checkThirdParty = false,
+							library = vim.api.nvim_get_runtime_file("", true),
+						},
+						telemetry = { enable = false },
+					},
+				},
+			})
+
+			vim.lsp.config("clangd", {
+				cmd = {
+					"clangd",
+					"--background-index",
+					"--clang-tidy",
+					"--completion-style=detailed",
+					"--fallback-style=llvm",
+					"--header-insertion=iwyu",
+					"--header-insertion-decorators",
+					"--all-scopes-completion",
+					"--pch-storage=memory",
+					"--function-arg-placeholders=true",
+				},
+			})
+
+			vim.lsp.config("texlab", {
+				settings = {
+					texlab = {
+						build = {
+							executable = "latexmk",
+							args = { "-pdf", "-interaction=nonstopmode", "-synctex=1", "%f" },
+							onSave = true,
+						},
+						forwardSearch = {
+							executable = "/Applications/Skim.app/Contents/SharedSupport/displayline",
+							args = { "%l", "%p", "%f" },
+						},
+						chktex = {
+							onOpenAndSave = true,
+						},
+						diagnostics = {
+							ignoredPatterns = { "^Overfull", "^Underfull" },
+						},
+					},
+				},
+			})
+
+			vim.lsp.config("bashls", {
+				filetypes = { "sh", "bash", "zsh" },
+				settings = {
+					bashIde = {
+						globPattern = "*@(.sh|.inc|.bash|.command|.zsh)",
+					},
+				},
+			})
+
+			vim.lsp.config("rust_analyzer", {
+				settings = {
+					["rust-analyzer"] = {
+						check = {
+							command = "clippy",
+						},
+					},
+				},
+			})
+
 			require("mason-lspconfig").setup({
 				ensure_installed = {
 					"html", -- HTML
@@ -97,139 +179,12 @@ return {
 					"bashls", -- Bash/Shell Scripting LSP
 					"rust_analyzer", -- Rust LSP
 				},
-				automatic_installation = true,
-				handlers = {
-					-- Default handler for all servers
-					function(server_name)
-						lspconfig[server_name].setup({
-							on_attach = on_attach,
-							capabilities = capabilities,
-						})
-					end,
-
-					-- Special config for Lua
-					["lua_ls"] = function()
-						lspconfig.lua_ls.setup({
-							on_attach = on_attach,
-							capabilities = capabilities,
-							settings = {
-								Lua = {
-									diagnostics = {
-										globals = { "vim" },
-									},
-									workspace = {
-										checkThirdParty = false,
-										library = vim.api.nvim_get_runtime_file("", true),
-									},
-									telemetry = { enable = false },
-								},
-							},
-						})
-					end,
-
-					-- Special config for C++ (clangd)
-					["clangd"] = function()
-						lspconfig.clangd.setup({
-							on_attach = on_attach,
-							capabilities = capabilities,
-							cmd = {
-								"clangd",
-								"--background-index",
-								"--clang-tidy",
-								"--completion-style=detailed",
-								"--fallback-style=llvm",
-								"--header-insertion=iwyu",
-								"--header-insertion-decorators",
-								"--all-scopes-completion",
-								"--pch-storage=memory",
-								"--function-arg-placeholders=true",
-							},
-						})
-					end,
-
-					-- Special config for Python (Ruff)
-					["ruff"] = function()
-						lspconfig.ruff.setup({
-							on_attach = function(client, bufnr)
-								-- Disable hover so pyright handles documentation
-								client.server_capabilities.hoverProvider = false
-								on_attach(client, bufnr)
-							end,
-							capabilities = capabilities,
-						})
-					end,
-
-					-- Special config for LaTeX (Texlab)
-					["texlab"] = function()
-						lspconfig.texlab.setup({
-							on_attach = on_attach,
-							capabilities = capabilities,
-							settings = {
-								texlab = {
-									build = {
-										executable = "latexmk",
-										args = { "-pdf", "-interaction=nonstopmode", "-synctex=1", "%f" },
-										onSave = true,
-									},
-									forwardSearch = {
-										executable = "/Applications/Skim.app/Contents/SharedSupport/displayline",
-										args = { "%l", "%p", "%f" },
-									},
-									chktex = {
-										onOpenAndSave = true,
-									},
-									diagnostics = {
-										ignoredPatterns = { "^Overfull", "^Underfull" },
-									},
-								},
-							},
-						})
-					end,
-
-					-- Special config for Shell / Bash (bashls)
-					["bashls"] = function()
-						lspconfig.bashls.setup({
-							on_attach = on_attach,
-							capabilities = capabilities,
-							filetypes = { "sh", "bash", "zsh" },
-							settings = {
-								bashIde = {
-									globPattern = "*@(.sh|.inc|.bash|.command|.zsh)",
-								},
-							},
-						})
-					end,
-
-					-- Special config for Rust (rust_analyzer)
-					["rust_analyzer"] = function()
-						lspconfig.rust_analyzer.setup({
-							on_attach = on_attach,
-							capabilities = capabilities,
-							settings = {
-								["rust-analyzer"] = {
-									check = {
-										command = "clippy",
-									},
-								},
-							},
-						})
-					end,
-				},
+				automatic_enable = true,
 			})
 
-			-- Fallback: If rust-analyzer exists on PATH (e.g. via rustup) but not Mason, initialize it directly
+			-- Enable rust_analyzer if available on PATH (e.g. via rustup) outside Mason
 			if vim.fn.executable("rust-analyzer") == 1 then
-				lspconfig.rust_analyzer.setup({
-					on_attach = on_attach,
-					capabilities = capabilities,
-					settings = {
-						["rust-analyzer"] = {
-							check = {
-								command = "clippy",
-							},
-						},
-					},
-				})
+				vim.lsp.enable("rust_analyzer")
 			end
 
 			-- ── Diagnostic Display Settings ──────────────────────────────────

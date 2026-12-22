@@ -9,8 +9,10 @@ return {
 		config = function()
 			local ss = require("smart-splits")
 			ss.setup({
-				at_edge = "wrap",
-				multiplexer_integration = "tmux",
+				move = {
+					at_edge = "wrap",
+				},
+				-- shortcut: smart-splits v2 ships no built-in backends; add smart-splits-nvim/backend-tmux if cross-tmux nav is needed.
 			})
 
 			-- Keymaps for navigating splits seamlessly

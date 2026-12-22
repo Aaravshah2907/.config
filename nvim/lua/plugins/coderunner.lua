@@ -108,8 +108,9 @@ return {
 				cmd = string.format("cd '%s' && python3 '%s' < '%s'", dir, vim.fn.expand("%:p"), input_file)
 			elseif ft == "rust" then
 				cmd = string.format(
-					"cd '%s' && rustc -O -o /tmp/nvim_run '%s' && /tmp/nvim_run < '%s'",
+					"cd '%s' && if [ -f Cargo.toml ] || [ -f ../Cargo.toml ]; then cargo run < '%s'; else rustc -O -o /tmp/nvim_run '%s' && /tmp/nvim_run < '%s'; fi",
 					dir,
+					input_file,
 					vim.fn.expand("%:p"),
 					input_file
 				)

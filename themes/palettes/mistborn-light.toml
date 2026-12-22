@@ -4,6 +4,8 @@ category = "lore"
 appearance = "light"
 description = "Scadrial Mistday — pale ash-parchment, soot charcoal ink, steel-blue & bronze"
 
+bg_image_opacity = 0.06
+
 [colors]
 bg = "#F3F2EF"
 bg_alt = "#E8E6E1"

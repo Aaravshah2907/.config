@@ -4,6 +4,8 @@ category = "lore"
 appearance = "light"
 description = "Rivendell & White Tree — mithril-ivory, Fangorn-slate ink, Mallorn gold & Shire green"
 
+bg_image_opacity = 0.06
+
 [colors]
 bg = "#F4F4EE"
 bg_alt = "#E9EAE1"

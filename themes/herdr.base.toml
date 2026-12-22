@@ -78,3 +78,10 @@ height = "85%"
 key = "prefix+i"
 type = "pane"
 command = "~/.local/bin/herdr_welcome.sh"
+
+[[keys.command]]
+key = "prefix+T"
+type = "popup"
+command = "theme"
+width = "80%"
+height = "75%"

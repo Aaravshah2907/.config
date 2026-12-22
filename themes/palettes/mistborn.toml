@@ -4,7 +4,7 @@ category = "lore"
 appearance = "dark"
 description = "Scadrial ash & mist — Well steel-blue, atium gold, corroded bronze, spike crimson"
 
-bg_image_opacity = 0.05
+bg_image_opacity = 0.11
 
 [colors]
 bg = "#111216"

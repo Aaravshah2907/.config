@@ -4,6 +4,8 @@ category = "lore"
 appearance = "light"
 description = "Meadow & Capitol Daylight — warm linen, coal-slate ink, burnt amber & District 12 pine"
 
+bg_image_opacity = 0.06
+
 [colors]
 bg = "#F7F3EC"
 bg_alt = "#EDE7DC"

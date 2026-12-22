@@ -158,3 +158,19 @@ test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell
 # direnv — automatic environment switching per project directory
 # =============================================================================
 eval "$(direnv hook zsh)"
+
+# =============================================================================
+# ZSH-ONLY: Auto-sync open shells when theme-switch changes active theme
+# =============================================================================
+autoload -Uz add-zsh-hook
+_theme_format_sync() {
+    local cur_file="$HOME/.local/share/theme-format/current"
+    local sh_file="$HOME/.local/share/theme-format/shell.sh"
+    [[ -r "$cur_file" && -r "$sh_file" ]] || return 0
+    local cur
+    cur="$(<"$cur_file")"
+    if [[ "$cur" != "$THEME_FORMAT_ID" ]]; then
+        source "$sh_file"
+    fi
+}
+add-zsh-hook precmd _theme_format_sync

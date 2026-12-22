@@ -9,7 +9,7 @@
 palette = "cosmere"
 
 format = """
-[╭─](bold slate) \
+[╭─](bold slate)\
 $os\
 $username\
 $hostname\
@@ -27,10 +27,11 @@ $lua\
 $golang\
 $java\
 $status\
-$jobs\n\
-[╰─](bold slate)$character"""
-
-right_format = "${custom.weather}$cmd_duration$time"
+$jobs\
+$fill\
+$cmd_duration\
+${custom.weather_time}\n\
+$character"""
 
 command_timeout = 800
 add_newline = true
@@ -56,19 +57,26 @@ panel    = "#1A2A3A"
 deep     = "#001a33"
 
 # =============================================================================
-# PROMPT CHARACTER — Shardblade Slash
+# FILL (Dotted bridge between left and right sides of line 1)
 # =============================================================================
-[character]
-success_symbol = "[⟫](bold emerald) "
-error_symbol   = "[⟫](bold crimson) "
-vimcmd_symbol  = "[⟪](bold amber) "
+[fill]
+symbol = "·"
+style = "dim slate"
 
 # =============================================================================
-# OS, USER & HOST
+# PROMPT CHARACTER — Dynamic elbow matches command status
+# =============================================================================
+[character]
+success_symbol = "[╰─](bold emerald)[❯](bold emerald) "
+error_symbol   = "[╰─](bold crimson)[❯](bold crimson) "
+vimcmd_symbol  = "[╰─](bold amber)[❮](bold amber) "
+
+# =============================================================================
+# OS, USER & HOST (Flows seamlessly into Directory capsule)
 # =============================================================================
 [os]
 disabled = false
-format = "[](panel)[$symbol](bold sapphire bg:panel)[](panel) "
+format = "[](panel)[$symbol ](bold sapphire bg:panel)"
 
 [os.symbols]
 Macos = "󰀵"
@@ -76,18 +84,18 @@ Linux = "󰌽"
 
 [username]
 show_always = false
-format = "[](panel)[$user](bold gold bg:panel)[](panel) "
+format = "[$user](bold gold bg:panel)[@](slate bg:panel)"
 
 [hostname]
 ssh_only = true
 trim_at = "."
-format = "[](panel)[󰒋 $hostname](bold glacial bg:panel)[](panel) "
+format = "[$hostname ](bold glacial bg:panel)"
 
 # =============================================================================
-# DIRECTORY (Sapphire Capsule)
+# DIRECTORY (Sapphire Capsule — seamlessly joins OS/user/host on left)
 # =============================================================================
 [directory]
-format = "[](sapphire)[$path]($style)[$read_only]($read_only_style)[](sapphire) "
+format = "[](fg:panel bg:sapphire)[ $path]($style)[$read_only]($read_only_style)[](sapphire) "
 style = "bold deep bg:sapphire"
 read_only = " 󰌾"
 read_only_style = "bold crimson bg:sapphire"
@@ -160,18 +168,18 @@ home_symbol = " ~"
 "Music" = " Music"
 
 # =============================================================================
-# GIT (Violet Capsule — git_state sits safely inside branch..status)
+# GIT (Violet Capsule — subtle divider between branch and status)
 # =============================================================================
 [git_branch]
 format = "[](violet)[󰊢 $branch(:$remote_branch)](bold deep bg:violet)"
 style = "bold deep bg:violet"
 
 [git_state]
-format = "[ ($state $progress_current/$progress_total)](bold amber bg:violet)"
+format = "[ · $state $progress_current/$progress_total](bold amber bg:violet)"
 style = "bold deep bg:violet"
 
 [git_status]
-format = "([ $all_status$ahead_behind](bold deep bg:violet))[](violet) "
+format = "([ · $all_status$ahead_behind](bold deep bg:violet))[](violet) "
 style = "bold deep bg:violet"
 conflicted = "✕"
 ahead = "⇡${count}"
@@ -254,28 +262,25 @@ threshold = 1
 format = "[](panel)[$symbol$number](bold amethyst bg:panel)[](panel) "
 
 # =============================================================================
-# RIGHT PROMPT MODULES
+# RIGHT SIDE (Merged weather + time capsule, preceded by duration if >2s)
 # =============================================================================
-[custom.weather]
-command = "cut -d'|' -f2 /tmp/sketchybar_weather_cache"
-when = "test -s /tmp/sketchybar_weather_cache"
-format = "[](panel)[󰖐 $output](bold glacial bg:panel)[](panel) "
-
 [cmd_duration]
 min_time = 2000
 show_milliseconds = false
 show_notifications = false
-format = "[](panel)[󰔚 $duration](bold gold bg:panel)[](panel) "
+format = " [](panel)[󰔚 $duration](bold gold bg:panel)[](panel)"
 
-[time]
-disabled = false
-time_format = "%H:%M"
-utc_time_offset = "local"
-format = "[](panel)[󰅐 $time](bold slate bg:panel)[](panel)"
+[custom.weather_time]
+when = true
+command = "t=$(date +%H:%M); w=$(cut -d'|' -f2 /tmp/sketchybar_weather_cache 2>/dev/null); [ -n \"$w\" ] && printf '󰖐 %s · 󰅐 %s' \"$w\" \"$t\" || printf '󰅐 %s' \"$t\""
+format = " [](panel)[$output](glacial bg:panel)[](panel)"
 
 # =============================================================================
 # DISABLED MODULES (Keep prompt lean & fast)
 # =============================================================================
+[time]
+disabled = true
+
 [kotlin]
 disabled = true
 

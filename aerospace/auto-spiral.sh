@@ -6,9 +6,9 @@ if [ -z "$WID" ]; then
     exit 0
 fi
 
-# Find workspace of newly detected window
-WS=$(/opt/homebrew/bin/aerospace list-windows --all --format '%{window-id} %{workspace}' | awk -v id="$WID" '$1 == id { print $2 }')
-if [ -z "$WS" ]; then
+# Find workspace and layout of newly detected window
+read -r WS LAYOUT <<< "$(/opt/homebrew/bin/aerospace list-windows --all --format '%{window-id} %{workspace} %{window-parent-container-layout}' | awk -v id="$WID" '$1 == id { print $2, $3 }')"
+if [ -z "$WS" ] || [ "$LAYOUT" = "floating" ]; then
     exit 0
 fi
 

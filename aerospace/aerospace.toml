@@ -65,7 +65,6 @@ exec-on-workspace-change = [
 
 # Notify Sketchybar about window focus changes (single consolidated event)
 on-focus-changed = [
-    'move-mouse monitor-lazy-center',
     'exec-and-forget sketchybar --trigger window_focus',
     'exec-and-forget sketchybar --trigger app_switcher_update',
 ]
@@ -167,16 +166,16 @@ alt-e = 'workspace E'
 alt-a = 'workspace A'
 alt-p = 'workspace P'
 
-# Move Node to Workspace
-alt-shift-t = 'move-node-to-workspace T'
-alt-shift-c = 'move-node-to-workspace C'
-alt-shift-b = 'move-node-to-workspace B'
-alt-shift-m = 'move-node-to-workspace M'
-alt-shift-s = 'move-node-to-workspace S'
-alt-shift-v = 'move-node-to-workspace V'
-alt-shift-e = 'move-node-to-workspace E'
-alt-shift-a = 'move-node-to-workspace A'
-alt-shift-p = 'move-node-to-workspace P'
+# Move Node to Workspace (and follow focus)
+alt-shift-t = 'move-node-to-workspace --focus-follows-window T'
+alt-shift-c = 'move-node-to-workspace --focus-follows-window C'
+alt-shift-b = 'move-node-to-workspace --focus-follows-window B'
+alt-shift-m = 'move-node-to-workspace --focus-follows-window M'
+alt-shift-s = 'move-node-to-workspace --focus-follows-window S'
+alt-shift-v = 'move-node-to-workspace --focus-follows-window V'
+alt-shift-e = 'move-node-to-workspace --focus-follows-window E'
+alt-shift-a = 'move-node-to-workspace --focus-follows-window A'
+alt-shift-p = 'move-node-to-workspace --focus-follows-window P'
 
 # Enter Resize Mode
 alt-r = 'mode resize'
@@ -209,16 +208,20 @@ alt-shift-j = ['join-with down', 'mode main']
 alt-shift-k = ['join-with up', 'mode main']
 alt-shift-l = ['join-with right', 'mode main']
 
-# Auto-spiral: ensure first split is horizontal (left/right), then spiral subsequent windows
-[[on-window-detected]]
-run = ['exec-and-forget /Users/aaravshah2975/.config/aerospace/auto-spiral.sh']
-check-further-callbacks = true
+# Optional: pin workspaces when docked to an external monitor
+# [workspace-to-monitor-force-assignment]
+# T = 'main'
+# C = 'main'
+# B = 'secondary'
+# M = 'secondary'
+# V = 'secondary'
 
 # Space T: Terminal & CLI
 [[on-window-detected]]
-if.app-name-regex-substring = 'iTerm2|iTerm|Terminal|Alacritty|kitty|Ghostty'
+if.app-name-regex-substring = 'iTerm2|iTerm|^Terminal$|Alacritty|kitty|Ghostty'
 if.window-title-regex-substring = '^(?!.*(Quick Terminal|Scratchpad)).*$'
 run = 'move-node-to-workspace T'
+check-further-callbacks = true
 
 # Floating Scratchpad
 [[on-window-detected]]
@@ -227,18 +230,21 @@ run = ['layout floating']
 
 # Space C: Code & Development
 [[on-window-detected]]
-if.app-name-regex-substring = 'Code|VS Code|Cursor|Antigravity IDE|Claude|Xcode|Codeforces|LeetCode|takeUforward|Overleaf'
+if.app-name-regex-substring = '^Code$|VS Code|Cursor|Antigravity IDE|Claude|Xcode|Codeforces|LeetCode|takeUforward|Overleaf'
 run = 'move-node-to-workspace C'
+check-further-callbacks = true
 
 # Space B: Web & Research
 [[on-window-detected]]
 if.app-name-regex-substring = 'Helium|Phi|Phi Browser|Brave Browser|Google Chrome|Safari|Firefox|Colab|Calendar'
 run = 'move-node-to-workspace B'
+check-further-callbacks = true
 
 # Space M: Communication, Chat & AI
 [[on-window-detected]]
-if.app-name-regex-substring = 'ChatGPT|Gemini|Slack|Discord|WhatsApp|Gmail|Messages|Instagram|LinkedIn|Reddit|Pinterest|Meet'
+if.app-name-regex-substring = 'ChatGPT|Gemini|Slack|Discord|WhatsApp|Gmail|Messages|Instagram|LinkedIn|Reddit|Pinterest|^Meet$|^Google Meet$'
 run = 'move-node-to-workspace M'
+check-further-callbacks = true
 
 # Space S: Spotify (Floating)
 [[on-window-detected]]
@@ -247,33 +253,43 @@ run = ['move-node-to-workspace S', 'layout floating']
 
 # Space V: Media & Streaming (force VLC back to tiling if macOS sizing floats it)
 [[on-window-detected]]
-if.app-name-regex-substring = 'VLC'
+if.app-name-regex-substring = '^VLC$'
 run = ['move-node-to-workspace V', 'layout tiling']
+check-further-callbacks = true
 
 [[on-window-detected]]
-if.app-name-regex-substring = 'Music|mpv|YouTube|Prime Video|Twitch|Netflix'
+if.app-name-regex-substring = '^Music$|^mpv$|YouTube|Prime Video|Twitch|Netflix'
 run = 'move-node-to-workspace V'
+check-further-callbacks = true
 
 # Space E: Study & Academics
 [[on-window-detected]]
 if.app-name-regex-substring = 'Classroom|Nalanda|StudyDeck|NotebookLM'
 run = 'move-node-to-workspace E'
+check-further-callbacks = true
 
 # Space A: AI Research
 [[on-window-detected]]
 if.app-name-regex-substring = 'Perplexity'
 run = 'move-node-to-workspace A'
+check-further-callbacks = true
 
 # Space P: Preview & Documents
 [[on-window-detected]]
-if.app-name-regex-substring = 'Preview|Books'
+if.app-name-regex-substring = '^Preview$|^Books$'
 run = 'move-node-to-workspace P'
+check-further-callbacks = true
 
 # Floating Utilities
 [[on-window-detected]]
-if.app-name-regex-substring = 'System Settings|Karabiner-Elements|QuickTime Player|Calculator|Finder|Activity Monitor|1Password|Bitwarden|App Store|Dictionary|Tot'
+if.app-name-regex-substring = 'System Settings|Karabiner-Elements|QuickTime Player|Calculator|^Finder$|Activity Monitor|1Password|Bitwarden|App Store|Dictionary|^Tot$'
 run = 'layout floating'
 
 [[on-window-detected]]
 if.window-title-regex-substring = 'Shortcut Hub|Picture-in-Picture|PIP'
 run = 'layout floating'
+
+# Auto-spiral runs AFTER routing/floating rules so it uses the destination workspace
+[[on-window-detected]]
+if = 'true'
+run = ['exec-and-forget /Users/aaravshah2975/.config/aerospace/auto-spiral.sh']

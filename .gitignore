@@ -31,3 +31,12 @@ pyytdl/*
 pyytdl-tui/*
 ruytdl/*
 ruytdl-tui/*
+# Runtime symlinks created by theme-switch (point into ~/.local/share/theme-format)
+yazi/flavors/active.yazi
+rmpc/themes/active.ron
+walnut/themes/active.toml
+cava/themes/active
+bat/themes/theme-format.tmTheme
+herdr/config.toml
+atuin/config.toml
+dinky/dinky.toml

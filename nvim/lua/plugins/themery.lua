@@ -22,6 +22,10 @@ return {
 		require("themery").setup({
 			themes = {
 				{
+					name = "Theme Format (Active)",
+					colorscheme = "theme_format",
+				},
+				{
 					name = "Cosmere",
 					colorscheme = "catppuccin-mocha",
 					before = [[

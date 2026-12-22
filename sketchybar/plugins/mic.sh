@@ -25,14 +25,13 @@ if [ "$SENDER" = "mouse.clicked" ]; then
   fi
 fi
 
-# Distinct State Colors:
-# 1. Muted: Silver/Ash Gray (0xff8899a6)
-# 2. Standby / Unmuted: Cyan/Preservation Teal (0xff00E5FF)
-# 3. Active Recording / In Use: Pulsing Neon Red (0xffFF3B30)
+# 1. Muted: Slate
+# 2. Standby / Unmuted: Primary cyan accent
+# 3. Active Recording / In Use: Alert red
 
 if [ "$MIC_VOLUME" -eq 0 ]; then
   # Muted State
-  sketchybar --set $NAME icon="󰍭" icon.color=0xff8899a6 label.drawing=off drawing=on
+  sketchybar --set $NAME icon="󰍭" icon.color=$SLATE label.drawing=off drawing=on
 else
   # Unmuted (Live)
   echo "$MIC_VOLUME" > "$STATE_FILE"
@@ -48,12 +47,12 @@ else
 
   if [ -n "$IS_RECORDING" ]; then
     # Mode 1: Active Hardware Recording / In Use (Pulsing Neon Red)
-    sketchybar --animate sin 15 --set $NAME icon="󰍬" icon.color=0xffFF3B30 label.drawing=off drawing=on
+    sketchybar --animate sin 15 --set $NAME icon="󰍬" icon.color=$SPREN_ASH label.drawing=off drawing=on
     # Always poll quickly when recording so indicator stays responsive
     sketchybar --set $NAME update_freq=3
   else
     # Mode 2: Unmuted Standby / Armed (Electric Cyan)
-    sketchybar --set $NAME icon="󰍬" icon.color=0xff00E5FF label.drawing=off drawing=on
+    sketchybar --set $NAME icon="󰍬" icon.color=$SYL_CYAN label.drawing=off drawing=on
     # Throttle on battery when just standing by (not actively recording)
     if on_battery; then
       sketchybar --set $NAME update_freq=10

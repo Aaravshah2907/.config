@@ -98,3 +98,30 @@ require("lazy").setup({
 })
 
 vim.opt.termguicolors = true
+
+-- Live-reload active theme when theme-switch updates ~/.local/share/theme-format/nvim.lua
+do
+	local rt_dir = vim.fn.expand("~/.local/share/theme-format")
+	local theme_file = rt_dir .. "/nvim.lua"
+	local last_id = nil
+	local function maybe_reload()
+		if vim.fn.filereadable(theme_file) ~= 1 then return end
+		local ok, mod = pcall(dofile, theme_file)
+		if ok and type(mod) == "table" and mod.id ~= last_id then
+			last_id = mod.id
+			if vim.g.colors_name == "theme_format" or vim.g.colors_name == nil then
+				mod.apply()
+				vim.api.nvim_exec_autocmds("ColorScheme", { modeline = false })
+			end
+		end
+	end
+	vim.api.nvim_create_autocmd("FocusGained", { callback = maybe_reload })
+	if vim.uv and vim.uv.new_fs_event and vim.fn.isdirectory(rt_dir) == 1 then
+		local handle = vim.uv.new_fs_event()
+		if handle then
+			handle:start(rt_dir, {}, vim.schedule_wrap(function(_, filename)
+				if filename == "nvim.lua" then maybe_reload() end
+			end))
+		end
+	end
+end

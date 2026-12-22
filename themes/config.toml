@@ -1,0 +1,15 @@
+# Global theme-switch defaults
+# Individual palettes in ~/.config/themes/palettes/<id>.toml can override any key.
+
+default_theme = "kaladin-sylphrena"
+
+# Ghostty opacity defaults
+bg_opacity = 0.93
+bg_opacity_light = 0.97
+bg_image_opacity = 0.10
+
+# Optional background images live in ~/.config/bg-images/<theme-id>.{png,jpg,jpeg}
+bg_images_dir = "~/.config/bg-images"
+
+# Runtime hub (outside git — switching themes never modifies ~/.config)
+runtime_dir = "~/.local/share/theme-format"

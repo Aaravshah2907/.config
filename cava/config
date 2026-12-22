@@ -6,7 +6,7 @@
 [general]
 
 # Auto reload config if the configuration file has changed. 1 = on, 0 = off.
-; live-config = 0
+live-config = 1
 
 # Accepts only non-negative values.
 ; framerate = 60
@@ -286,37 +286,8 @@ source = auto
 # Gradient mode, only hex defined colors are supported,
 # background must also be defined in hex or remain commented out. 1 = on, 0 = off.
 # You can define as many as 8 different colors. They range from bottom to top of the screen
-gradient = 1
-gradient_color_1 = '#00BFFF'
-gradient_color_2 = '#50fa7b'
-gradient_color_3 = '#8989ff'
-gradient_color_4 = '#ffb86c'
-gradient_color_5 = '#ed8796'
-gradient_color_6 = '#FFD700'
-; gradient_color_7 = '#cc5933'
-; gradient_color_8 = '#cc3333'
-
-# Horizontal is only supported on noncurses output.
-# Only one color will be calculated per bar.
-; horizontal_gradient = 0
-; horizontal_gradient_color_1 = '#c45161'
-; horizontal_gradient_color_2 = '#e094a0'
-; horizontal_gradient_color_3 = '#f2b6c0'
-; horizontal_gradient_color_4 = '#f2dde1'
-; horizontal_gradient_color_5 = '#cbc7d8'
-; horizontal_gradient_color_6 = '#8db7d2'
-; horizontal_gradient_color_7 = '#5e62a9'
-; horizontal_gradient_color_8 = '#434279'
-
-# If both vertical and horizontal gradients are enabled, the vertical one will be blended in this direction.
-# Can be 'up', 'down', 'left' or 'right'. 'up' means the vertical gradient will be blended in from
-# bottom to top. I.e. the bottom will only be the horizontal
-# and top will only be the vertical color of the gradient.
-; blend_direction = 'up'
-
-# use theme file instead of defining colors in this file
-# themes are located in $HOME/.config/cava/themes
-; theme = 'none'
+# Gradient is supplied by ~/.local/share/theme-format/cava via symlinked theme 'active'
+theme = 'active'
 
 
 [smoothing]

@@ -24,30 +24,6 @@ font-feature = liga
 font-family = "FiraCode Nerd Font"
 font-size = 24
 
-# ── Active Theme Profile ──
-# Managed Profile: Sylphrena & Kaladin / Windrunner Honor
-background-image = /Users/aaravshah2975/.config/ghostty/sylphrena-cutout.png
-background-image-opacity = 0.12
-background-opacity = 0.93
-background-blur-radius = 0
-background = #090D16
-foreground = #F0F8FF
-selection-background = #1E293B
-selection-foreground = #00E5FF
-cursor-color = #00E5FF
-palette = 0=#090D16
-palette = 1=#991B1B
-palette = 2=#38BDF8
-palette = 3=#FACC15
-palette = 4=#1D4ED8
-palette = 5=#2563EB
-palette = 6=#00E5FF
-palette = 7=#E2E8F0
-palette = 8=#475569
-palette = 9=#DC2626
-palette = 10=#A5F3FC
-palette = 11=#FDE047
-palette = 12=#3B82F6
-palette = 13=#60A5FA
-palette = 14=#22D3EE
-palette = 15=#F0F8FF
+# ── Active Theme Profile (managed by theme-switch outside git) ──
+# config-file (not theme=) is required so background-image & opacity apply.
+config-file = ?/Users/aaravshah2975/.local/share/theme-format/ghostty.conf

@@ -1,0 +1,292 @@
+# =============================================================================
+# ~/.config/starship.toml
+# Aarav's Starship config — Modern Cosmere Capsule Theme
+# Palette values from the global cosmere-theme (Stormlight / Scadrial).
+# =============================================================================
+
+"$schema" = "https://starship.rs/config-schema.json"
+
+palette = "cosmere"
+
+format = """
+[╭─](bold slate)\
+$os\
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$git_metrics\
+$rust\
+$python\
+$nodejs\
+$c\
+$cpp\
+$lua\
+$golang\
+$java\
+$status\
+$jobs\
+$fill\
+$cmd_duration\
+${custom.weather_time}\n\
+$character"""
+
+command_timeout = 800
+add_newline = true
+continuation_prompt = "  [⟫⟫](bold emerald) "
+
+# =============================================================================
+# COSMERE PALETTE
+# =============================================================================
+# __THEME_FORMAT_PALETTE__
+
+# =============================================================================
+# FILL (Dotted bridge between left and right sides of line 1)
+# =============================================================================
+[fill]
+symbol = "·"
+style = "dim slate"
+
+# =============================================================================
+# PROMPT CHARACTER — Dynamic elbow matches command status
+# =============================================================================
+[character]
+success_symbol = "[╰─](bold emerald)[❯](bold emerald) "
+error_symbol   = "[╰─](bold crimson)[❯](bold crimson) "
+vimcmd_symbol  = "[╰─](bold amber)[❮](bold amber) "
+
+# =============================================================================
+# OS, USER & HOST (Flows seamlessly into Directory capsule)
+# =============================================================================
+[os]
+disabled = false
+format = "[](panel)[$symbol ](bold sapphire bg:panel)"
+
+[os.symbols]
+Macos = "󰀵"
+Linux = "󰌽"
+
+[username]
+show_always = false
+format = "[$user](bold gold bg:panel)[@](slate bg:panel)"
+
+[hostname]
+ssh_only = true
+trim_at = "."
+format = "[$hostname ](bold glacial bg:panel)"
+
+# =============================================================================
+# DIRECTORY (Sapphire Capsule — seamlessly joins OS/user/host on left)
+# =============================================================================
+[directory]
+format = "[](fg:panel bg:sapphire)[ $path]($style)[$read_only]($read_only_style)[](sapphire) "
+style = "bold deep bg:sapphire"
+read_only = " 󰌾"
+read_only_style = "bold deep bg:sapphire"
+truncation_length = 4
+truncate_to_repo = false
+home_symbol = " ~"
+
+[directory.substitutions]
+# Deep Project & Knowledge Base Paths
+"Documents/Code/CodeForces" = " CodeForces"
+"Documents/Personal/AudioBooks" = "󰋋 AudioBooks"
+"Documents/Personal/Yt-Videos" = "󰗃 Yt-Videos"
+"Documents/Personal/Yt-Music" = "󰝚 Yt-Music"
+"Documents/Personal/Tracker" = "󱕍 Tracker"
+"Documents/Personal/Books" = "󰂾 Books"
+"Documents/CODING-LEARNING" = "󰑣 Learning"
+"Documents/Physics-KB" = "󰆧 Physics-KB"
+"Documents/Cheat-Codes" = "📖 Cheat-Codes"
+"Documents/Personal" = " Personal"
+"Documents/Code" = " Code"
+"Documents/Temp" = " Temp"
+
+# .config Subdirectories
+".config/aerospace" = "󰀵 Aerospace"
+".config/ai-workbench" = "🤖 Workbench"
+".config/atuin" = "󰋚 Atuin"
+".config/borders" = "󰉋 Borders"
+".config/cava" = "󰝚 Cava"
+".config/cfdash" = " CFDash"
+".config/cheatsheet" = "󰈙 Cheatsheet"
+".config/ghostty" = "󰞷 Ghostty"
+".config/herdr" = "󰒓 Herdr"
+".config/iterm2" = " iTerm2"
+".config/karabiner" = "⌨ Karabiner"
+".config/nvim" = " Nvim"
+".config/radiant-player" = "📻 Radiant"
+".config/shell" = "🐚 Shell"
+".config/sketchybar" = "󰹑 Sketchybar"
+".config/spicetify" = " Spicetify"
+".config/spotify-player" = " Spotify"
+".config/stow" = "󰏗 Stow"
+".config/tmux" = " Tmux"
+".config/tmuxinator" = " Tmuxinator"
+".config/tuxedo" = "󰃤 Tuxedo"
+".config/yazi" = "󰇥 Yazi"
+".config" = " Config"
+
+# Local, Developer & Tuxedo Paths
+".local/share/Trash" = " Trash"
+".local/share" = "󰉋 Share"
+".local/bin" = " Bin"
+".local" = "󰉩 Local"
+".tuxedo-todo" = "󰃤 Tuxedo"
+"cpkb" = " cpkb"
+".ssh" = "󰌆 ssh"
+
+# Standard User & Yazi 'g' Goto Locations
+"Documents" = "󰈙 Docs"
+"Downloads" = "󰇚 Downloads"
+"Pictures" = " Pics"
+"Projects" = " Projects"
+"Desktop" = "󰇄 Desktop"
+"Library" = "🏛 Library"
+"Movies" = "󰿎 Movies"
+"Videos" = "󰕧 Videos"
+"Public" = " Public"
+"GitHub" = " GitHub"
+"Applications" = " Apps"
+".Trash" = " Trash"
+"Music" = " Music"
+
+# =============================================================================
+# GIT (Violet Capsule — subtle divider between branch and status)
+# =============================================================================
+[git_branch]
+format = "[](violet)[󰊢 $branch(:$remote_branch)](bold git_fg bg:violet)"
+style = "bold deep bg:violet"
+
+[git_state]
+format = "[ · $state $progress_current/$progress_total](bold git_fg bg:violet)"
+style = "bold deep bg:violet"
+
+[git_status]
+format = "([ · $all_status$ahead_behind](bold git_fg bg:violet))[](violet) "
+style = "bold deep bg:violet"
+conflicted = "✕"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?${count}"
+stashed = "󰏗${count}"
+modified = "!${count}"
+staged = "+${count}"
+renamed = "»${count}"
+deleted = "✘${count}"
+
+[git_metrics]
+disabled = false
+added_style = "bold emerald bg:panel"
+deleted_style = "bold crimson bg:panel"
+format = "[](panel)([+$added]($added_style))([ -$deleted]($deleted_style))[](panel) "
+
+# =============================================================================
+# ACTIVE TOOLCHAINS (Native modules — no slow bash subshells)
+# =============================================================================
+[rust]
+disabled = false
+symbol = "󱘗 "
+version_format = "${raw}"
+format = "[](panel)[$symbol$version](bold amber bg:panel)[](panel) "
+
+[python]
+disabled = false
+symbol = " "
+version_format = "${raw}"
+format = "[](panel)[$symbol$version( · $virtualenv)](bold emerald bg:panel)[](panel) "
+
+[nodejs]
+disabled = false
+symbol = " "
+version_format = "${raw}"
+format = "[](panel)[$symbol$version](bold emerald bg:panel)[](panel) "
+
+[c]
+disabled = false
+symbol = " "
+version_format = "${raw}"
+format = "[](panel)[$symbol$version](bold glacial bg:panel)[](panel) "
+
+[cpp]
+disabled = false
+symbol = " "
+version_format = "${raw}"
+format = "[](panel)[$symbol$version](bold glacial bg:panel)[](panel) "
+
+[lua]
+disabled = false
+symbol = " "
+version_format = "${raw}"
+format = "[](panel)[$symbol$version](bold lavender bg:panel)[](panel) "
+
+[golang]
+disabled = false
+symbol = " "
+version_format = "${raw}"
+format = "[](panel)[$symbol$version](bold honor bg:panel)[](panel) "
+
+[java]
+disabled = false
+symbol = " "
+version_format = "${raw}"
+format = "[](panel)[$symbol$version](bold crimson bg:panel)[](panel) "
+
+# =============================================================================
+# STATUS & JOBS
+# =============================================================================
+[status]
+disabled = false
+format = "[](crimson_bg)[✕ $status](bold err_fg bg:crimson_bg)[](crimson_bg) "
+
+[jobs]
+symbol = "󰒓 "
+threshold = 1
+format = "[](panel)[$symbol$number](bold amethyst bg:panel)[](panel) "
+
+# =============================================================================
+# RIGHT SIDE (Merged weather + time capsule, preceded by duration if >2s)
+# =============================================================================
+[cmd_duration]
+min_time = 2000
+show_milliseconds = false
+show_notifications = false
+format = " [](panel)[󰔚 $duration](bold gold bg:panel)[](panel)"
+
+[custom.weather_time]
+when = true
+command = "t=$(date +%H:%M); w=$(cut -d'|' -f2 /tmp/sketchybar_weather_cache 2>/dev/null); [ -n \"$w\" ] && printf '󰖐 %s · 󰅐 %s' \"$w\" \"$t\" || printf '󰅐 %s' \"$t\""
+format = " [](panel)[$output](glacial bg:panel)[](panel)"
+
+# =============================================================================
+# DISABLED MODULES (Keep prompt lean & fast)
+# =============================================================================
+[time]
+disabled = true
+
+[kotlin]
+disabled = true
+
+[docker_context]
+disabled = true
+
+[package]
+disabled = true
+
+[aws]
+disabled = true
+
+[gcloud]
+disabled = true
+
+[azure]
+disabled = true
+
+[conda]
+disabled = true
+
+[line_break]
+disabled = true

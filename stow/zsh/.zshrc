@@ -65,8 +65,8 @@ fi
 [[ -f ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] &&
     source ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
-# Autosuggestion style — use Stormfather Slate to match Cosmere theme
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#607D8B"
+# Autosuggestion style — supplied by theme-format/shell.sh (fallback slate)
+: "${ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE:=fg=#7E9BB8}"
 
 # Accept suggestion with → arrow.
 # Ghostty's terminfo reports kcuf1=\EOC (^[OC) for the right arrow key.

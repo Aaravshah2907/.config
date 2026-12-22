@@ -27,15 +27,7 @@ gaps.outer = { top = 56, bottom = 12, left = 8, right = 8 }
 [workspace-to-display]
 6 = 'secondary'
 
-[borders]
-enabled = true
-width = 3
-active-color = '#00A8E8'
-inactive-color = '#1A2A3Acc'
-exclude-apps = [
-  'com.apple.controlcenter',
-  'pl.maketheweb.cleanshotx',
-]
+# __THEME_FORMAT_PALETTE__
 
 [focus-follows-mouse]
 enabled = true

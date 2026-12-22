@@ -18,19 +18,33 @@ return {
 		event = "VeryLazy", -- Load after startup for speed
 
 		config = function()
-			local syl = {
-				bg = "#031521",
-				surface = "#0D2A3A",
-				surface_alt = "#123C56",
-				fg = "#D9F4FF",
-				dim = "#86AFC4",
-				blue = "#7FDBFF",
-				sapphire = "#4FB6E8",
-				green = "#8FE7C0",
-				gold = "#E7D37A",
-				violet = "#C9B8FF",
-				red = "#F08AA3",
-			}
+			local function build_lualine_theme()
+				local tf = vim.g.theme_format
+				if tf and tf.colors then
+					local c = tf.colors
+					local hi = tf.hi_fg or c.bg
+					return {
+						normal = {
+							a = { fg = hi, bg = c.primary, gui = "bold" },
+							b = { fg = c.fg, bg = c.overlay },
+							c = { fg = c.fg, bg = c.surface },
+							x = { fg = c.muted, bg = c.surface },
+							y = { fg = c.fg, bg = c.overlay },
+							z = { fg = hi, bg = c.blue, gui = "bold" },
+						},
+						insert = { a = { fg = c.bg, bg = c.green, gui = "bold" }, z = { fg = c.bg, bg = c.green, gui = "bold" } },
+						visual = { a = { fg = c.bg, bg = c.magenta, gui = "bold" }, z = { fg = c.bg, bg = c.magenta, gui = "bold" } },
+						replace = { a = { fg = c.bg, bg = c.red, gui = "bold" }, z = { fg = c.bg, bg = c.red, gui = "bold" } },
+						command = { a = { fg = c.bg, bg = c.yellow, gui = "bold" }, z = { fg = c.bg, bg = c.yellow, gui = "bold" } },
+						inactive = {
+							a = { fg = c.muted, bg = c.bg_alt },
+							b = { fg = c.muted, bg = c.bg_alt },
+							c = { fg = c.muted, bg = c.bg_alt },
+						},
+					}
+				end
+				return "auto"
+			end
 
 			local function recording_macro()
 				local reg = vim.fn.reg_recording()
@@ -51,41 +65,10 @@ return {
 				return string.format("%d%%%%", math.floor((current / total) * 100))
 			end
 
-			local custom_theme = {
-				normal = {
-					a = { fg = syl.bg, bg = syl.blue, gui = "bold" },
-					b = { fg = syl.fg, bg = syl.surface_alt },
-					c = { fg = syl.fg, bg = syl.surface },
-					x = { fg = syl.dim, bg = syl.surface },
-					y = { fg = syl.fg, bg = syl.surface_alt },
-					z = { fg = syl.bg, bg = syl.sapphire, gui = "bold" },
-				},
-				insert = {
-					a = { fg = syl.bg, bg = syl.green, gui = "bold" },
-					z = { fg = syl.bg, bg = syl.green, gui = "bold" },
-				},
-				visual = {
-					a = { fg = syl.bg, bg = syl.violet, gui = "bold" },
-					z = { fg = syl.bg, bg = syl.violet, gui = "bold" },
-				},
-				replace = {
-					a = { fg = syl.bg, bg = syl.red, gui = "bold" },
-					z = { fg = syl.bg, bg = syl.red, gui = "bold" },
-				},
-				command = {
-					a = { fg = syl.bg, bg = syl.gold, gui = "bold" },
-					z = { fg = syl.bg, bg = syl.gold, gui = "bold" },
-				},
-				inactive = {
-					a = { fg = syl.dim, bg = syl.surface },
-					b = { fg = syl.dim, bg = syl.surface },
-					c = { fg = syl.dim, bg = syl.surface },
-				},
-			}
-
-			require("lualine").setup({
-				options = {
-					theme = custom_theme,
+			local function setup_lualine()
+				require("lualine").setup({
+					options = {
+						theme = build_lualine_theme(),
 					section_separators = { left = "", right = "" },
 					component_separators = { left = "", right = "" },
 					globalstatus = true,
@@ -133,14 +116,17 @@ return {
 					lualine_y = { file_progress, "encoding" },
 					lualine_z = { "location" }, -- Line:Column number
 				},
-				extensions = {
-					"lazy",
-					"mason",
-					"nvim-tree",
-					"quickfix",
-					"trouble",
-				},
-			})
+					extensions = {
+						"lazy",
+						"mason",
+						"nvim-tree",
+						"quickfix",
+						"trouble",
+					},
+				})
+			end
+			setup_lualine()
+			vim.api.nvim_create_autocmd("ColorScheme", { callback = setup_lualine })
 		end,
 	},
 
@@ -222,8 +208,14 @@ return {
 		},
 		config = function(_, opts)
 			local function set_incline_highlights()
-				vim.api.nvim_set_hl(0, "InclineNormal", { fg = "#C8E8F5", bg = "#001a33", bold = true })
-				vim.api.nvim_set_hl(0, "InclineNormalNC", { fg = "#708090", bg = "#001122" })
+				local tf = vim.g.theme_format
+				if tf and tf.colors then
+					vim.api.nvim_set_hl(0, "InclineNormal", { fg = tf.colors.fg, bg = tf.colors.surface, bold = true })
+					vim.api.nvim_set_hl(0, "InclineNormalNC", { fg = tf.colors.muted, bg = tf.colors.bg_alt })
+				else
+					vim.api.nvim_set_hl(0, "InclineNormal", { fg = "#C8E8F5", bg = "#001a33", bold = true })
+					vim.api.nvim_set_hl(0, "InclineNormalNC", { fg = "#708090", bg = "#001122" })
+				end
 			end
 
 			set_incline_highlights()
@@ -747,6 +739,15 @@ return {
 				"#0073e6", "#008cff", "#33a6ff", "#66c0ff"
 			}
 			local function apply_gradient()
+				local tf = vim.g.theme_format
+				if tf and tf.colors then
+					local c = tf.colors
+					local g = { c.blue, c.primary, c.cyan, c.secondary, c.magenta, c.cyan, c.yellow, c.primary }
+					for i, color in ipairs(g) do
+						vim.api.nvim_set_hl(0, "SnacksHeaderGradient" .. i, { fg = color, bold = true })
+					end
+					return
+				end
 				for i, color in ipairs(gradient) do
 					vim.api.nvim_set_hl(0, "SnacksHeaderGradient" .. i, { fg = color, bold = true })
 				end

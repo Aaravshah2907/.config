@@ -6,23 +6,7 @@ name = "catppuccin"
 
 # ── Full Cosmere Custom Theme ──
 # Every valid herdr token, mapped to your Stormlight/Scadrial palette
-[theme.custom]
-panel_bg    = "#001a33"  # DEEP_NIGHT — Bar background
-surface0    = "#003366"  # DEEP_SAPPHIRE — Active item backgrounds
-surface1    = "#1A2A3A"  # PRES_DEEP — Popup backgrounds, secondary surfaces
-surface_dim = "#1A0A0A"  # RUIN_OBSIDIAN — Dimmed/inactive surfaces
-overlay0    = "#708090"  # SLATE — Rosharan Stone, subtle overlays
-overlay1    = "#A0AAB5"  # PRES_SILVER — Frosted silver overlay
-text        = "#C8E8F5"  # PRES_MIST — Primary text (icy blue-white)
-subtext0    = "#607D8B"  # SPREN_STORM — Dimmed/secondary text (Stormfather)
-accent      = "#00BFFF"  # SAPPHIRE — Windrunner primary accent
-red         = "#ed8796"  # CRIMSON — Odium's Touch / errors
-green       = "#50fa7b"  # EMERALD — Lifebound / success
-yellow      = "#FFD700"  # HONOR_GOLD — Radiance of the Oaths / warnings
-blue        = "#00A8E8"  # SPREN_HONOR — Honorspren sky blue
-mauve       = "#8989ff"  # VIOLET — Shardblade / Elsecaller
-teal        = "#5DA8CC"  # PRES_GLACIAL — Well of Ascension
-peach       = "#ffb86c"  # AMBER — Lightweaver's Warmth
+# __THEME_FORMAT_PALETTE__
 
 [terminal]
 shell_mode = "auto"

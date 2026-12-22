@@ -89,7 +89,7 @@ elif [ "$WINDOW_COUNT" -gt 0 ]; then
 else
   # Empty space: Soft Preservation Mist, no background, clickable to switch
   sketchybar --animate tanh 15 --set "space.$SPACE" drawing=on \
-    icon="$SPACE $GLYPH" icon.drawing=on icon.font="Hack Nerd Font:Regular:12.0" icon.color=0x55C8E8F5 \
+    icon="$SPACE $GLYPH" icon.drawing=on icon.font="Hack Nerd Font:Regular:12.0" icon.color=$PRES_MIST_DIM \
     label.drawing=off \
     background.drawing=off \
     padding_left=3 padding_right=3 icon.padding_left=4 icon.padding_right=4

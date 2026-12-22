@@ -16,17 +16,13 @@ export CPATH="$HOME/.local/include:$CPATH"
 # --- Ollama ---
 export OLLAMA_API_BASE='http://127.0.0.1:11434'
 
-# --- Dracula dircolors (eza / ls colors) ---
-if command -v dircolors > /dev/null 2>&1; then
-    eval "$(dircolors ~/.config/dracula/dircolors)"
+# --- Active Theme (managed by theme-switch in ~/.local/share/theme-format) ---
+# Sets STARSHIP_CONFIG, LG_CONFIG_FILE, FZF_DEFAULT_OPTS, LS_COLORS, BAT_THEME
+if [ -f "$HOME/.local/share/theme-format/shell.sh" ]; then
+    . "$HOME/.local/share/theme-format/shell.sh"
 else
-    # macOS fallback (no dircolors)
-    export LS_COLORS
-    LS_COLORS="$(grep 'LS_COLORS' ~/.config/dracula/dircolors 2>/dev/null | cut -d'=' -f2 | tr -d '"')"
+    export FZF_DEFAULT_OPTS='--extended'
 fi
-
-# --- FZF options ---
-export FZF_DEFAULT_OPTS='--extended'
 export FZF_CTRL_T_OPTS="--preview 'bat -n --color=always --line-range :500 {}'"
 export FZF_ALT_C_OPTS="--preview 'eza --tree --color=always {} | head -200'"
 

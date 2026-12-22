@@ -18,6 +18,8 @@
 	required = true
 [interactive]
 	diffFilter = delta --color-only
+[include]
+	path = ~/.local/share/theme-format/delta.gitconfig
 [delta]
 	navigate = true
 [merge]

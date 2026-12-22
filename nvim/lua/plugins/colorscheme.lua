@@ -72,8 +72,12 @@ return {
         },
       })
 
-      -- Actually apply the colorscheme
-      vim.cmd.colorscheme("catppuccin-mocha")
+      -- Apply unified active theme from theme-switch if present, else Cosmere fallback
+      if vim.fn.filereadable(vim.fn.expand("~/.local/share/theme-format/nvim.lua")) == 1 then
+        vim.cmd.colorscheme("theme_format")
+      else
+        vim.cmd.colorscheme("catppuccin-mocha")
+      end
     end,
   },
   {

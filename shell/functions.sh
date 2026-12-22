@@ -88,8 +88,10 @@ alert() {
         return 1
     fi
 
-    # 1. Send via WhatsApp (silently syncs to linked devices)
-    wacli send text --to "$ALERT_WHATSAPP_TO" --message "$msg" --pick 1
+    # 1. Send via WhatsApp (silently syncs to linked devices) if wacli is available
+    if command -v wacli >/dev/null 2>&1; then
+        wacli send text --to "$ALERT_WHATSAPP_TO" --message "$msg" --pick 1
+    fi
 
     # 2. Send via ntfy.sh (triggers push notification on phone)
     curl -s -d "$msg" "https://ntfy.sh/$ALERT_NTFY_TOPIC" >/dev/null

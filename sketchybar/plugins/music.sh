@@ -11,9 +11,11 @@ if [ "$SENDER" = "mouse.exited.global" ]; then
   exit 0
 fi
 
-LOG_FILE="/tmp/sketchybar_music.log"
-echo "$(date) NAME=$NAME SENDER=$SENDER" >> "$LOG_FILE"
-find "$LOG_FILE" -type f -Bmin +43200 -delete 2>/dev/null
+if [ "${SKETCHYBAR_MUSIC_DEBUG:-0}" = "1" ]; then
+  LOG_FILE="/tmp/sketchybar_music.log"
+  echo "$(date) NAME=$NAME SENDER=$SENDER" >> "$LOG_FILE"
+  find "$LOG_FILE" -type f -Bmin +43200 -delete 2>/dev/null
+fi
 
 safe_set() {
   local item="$1"

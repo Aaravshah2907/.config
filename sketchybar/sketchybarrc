@@ -5,8 +5,9 @@ rm -f /tmp/dinky_disabled
 rm -f /tmp/aerospace_disabled
 
 # Custom Events for event-driven updates
-# Clean up transient drawer/lock state on bar reload
+# Clean up transient drawer/lock state and rotate oversized logs on bar reload
 rm -f /tmp/sketchybar_drawer_open /tmp/sketchybar_net_speed.pid
+"$PLUGIN_DIR/rotate_logs.sh"
 
 sketchybar --add event window_focus \
            --add event window_title_change \
@@ -267,9 +268,6 @@ sketchybar --add item app_switcher_sep left \
            --set app_switcher_trigger drawing=off \
                                       script="$PLUGIN_DIR/app_switcher.sh" \
            --subscribe app_switcher_trigger app_switcher_update aerospace_workspace_change front_app_switched window_focus space_windows_change
-
-# Optional Yabai Space Layout Status Item (uncomment to enable)
-# source "$CONFIG_DIR/yabai_status_item.sh"
 
 
 ##### CENTER ITEMS (Dynamic Island for Media — moves left when drawer opens) #####
@@ -538,7 +536,7 @@ sketchybar --add item control_center right \
            --set control_center.warp icon=󰦞 icon.color=$SYL_GLORY label="Toggle WARP" width=250 padding_left=10 padding_right=10 background.color=$DEEP_SAPPHIRE background.corner_radius=8 background.height=28 background.drawing=on click_script="(warp-cli status | grep -q Connected && warp-cli disconnect || warp-cli connect) >/dev/null 2>&1; sketchybar --set control_center popup.drawing=off" \
   \
            --add item net_speed right \
-           --set net_speed update_freq=2 script="$PLUGIN_DIR/net_speed.sh" drawing=off
+           --set net_speed update_freq=5 script="$PLUGIN_DIR/net_speed.sh" drawing=off
 
 # BWifi: Oathgate Portal (University Auto-Login)
 sketchybar --add item bwifi right \
@@ -845,7 +843,7 @@ sketchybar --add item drawer right \
 
 # System Monitor
 sketchybar --add item sysmon right \
-           --set sysmon update_freq=5 \
+           --set sysmon update_freq=10 \
                         icon=󰒓 \
                         icon.color=$PRES_GLACIAL \
                         label.drawing=off \
@@ -894,7 +892,7 @@ sketchybar --add item cpkb right \
 
 # Microphone Toggle
 sketchybar --add item mic right \
-           --set mic update_freq=3 \
+           --set mic update_freq=10 \
                      icon=󰍬 \
                      icon.color=$WARN_COLOR \
                      label.drawing=off \
@@ -918,7 +916,7 @@ sketchybar --add item bitwarden right \
                          click_script="$PLUGIN_DIR/bitwarden_toggle.sh"
 
 sketchybar --add item audio_toggle right \
-           --set audio_toggle update_freq=5 \
+           --set audio_toggle update_freq=10 \
                               drawing=off \
                               script="$PLUGIN_DIR/audio_toggle.sh" \
            --subscribe audio_toggle mouse.clicked

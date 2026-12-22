@@ -6,7 +6,7 @@ STAMP=$(date "+%Y-%m-%d_%H%M%S")
 
 [ -d "$LOG_DIR" ] || exit 0
 
-for f in "$LOG_DIR/sketchybar.out.log" "$LOG_DIR/sketchybar.err.log"; do
+for f in "$LOG_DIR/sketchybar.out.log" "$LOG_DIR/sketchybar.err.log" "/tmp/sketchybar_music.log"; do
   [ -f "$f" ] || continue
   size=$(stat -f %z "$f" 2>/dev/null || echo 0)
   if [ "$size" -gt "$MAX_BYTES" ]; then

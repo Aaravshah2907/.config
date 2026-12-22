@@ -13,7 +13,7 @@ My custom "Radiant Floating Bar" configuration for [Sketchybar](https://github.c
 ## Features
 
 - **Radiant Theme**: Styled with a dark "Deep Night" background, translucent borders, and custom Rosharan/Stormlight-inspired color palette.
-- **Dynamic Workspaces**: Integrates with `yabai` (or macOS native spaces) to show active and inactive spaces.
+- **Dynamic Workspaces**: Integrates with `AeroSpace` to show active and inactive workspaces.
 - **Music Integration**: "The Radiant Song" module seamlessly displays currently playing music from the `radiant-player` and Spotify, complete with interactive play/pause controls.
 - **System Monitor (RAM & Disk Hover Popup)**: Displays a clean monitor icon (`󰍹`) on the bar which reveals detailed RAM pressure ("Investiture") and Disk usage ("Material World") in a popup when hovered.
 - **Interactive Bluetooth Module**: Supports mouse-hover peek to list connected devices, with a click-to-pin feature that keeps the popup open until clicked again.

@@ -12,15 +12,16 @@ if [ "$SENDER" = "routine" ] || [ "$SENDER" = "forced" ]; then
   trap 'rm -f "$PID_FILE"' EXIT
   # On battery throttle net speed polling — values are in popup which is hidden by default
   if on_battery; then
-    sketchybar --set net_speed update_freq=10
+    sketchybar --set net_speed update_freq=15
   else
-    sketchybar --set net_speed update_freq=2
+    sketchybar --set net_speed update_freq=5
   fi
 
   WIFI_INTERFACE=$(networksetup -listallhardwareports | awk '/Hardware Port: Wi-Fi/{getline; print $2}')
   [ -z "$WIFI_INTERFACE" ] && WIFI_INTERFACE="en0"
 
-  read -r IN OUT <<< $(netstat -ib | awk "/$WIFI_INTERFACE.*<Link/ {print \$7, \$10}")
+  # Ignore macOS IFDATA_SUPPLEMENTAL stderr noise from netstat
+  read -r IN OUT <<< $(netstat -ib 2>/dev/null | awk "/$WIFI_INTERFACE.*<Link/ {print \$7, \$10}")
 
   STATE_FILE="/tmp/sketchybar_net_speed.state"
   

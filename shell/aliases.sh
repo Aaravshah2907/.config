@@ -21,6 +21,7 @@ alias nano='/opt/homebrew/bin/nano'
 # --- Neovim ---
 alias vi='nvim'
 alias vim='nvim'
+alias nt='nvim +TabnvStart'
 
 # --- eza replacements for ls ---
 # Basic replacement (with tree, L2)

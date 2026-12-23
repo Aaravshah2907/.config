@@ -83,6 +83,14 @@ return {
 				vim.api.nvim_set_hl(0, "TabnvWs", { fg = c.muted, bg = c.bg_alt })
 			end
 
+			_G._tabnv_click_tab = function(idx)
+				local ok, tabnv = pcall(require, "tabnv")
+				if ok then
+					tabnv.actions.go_to_tab(idx)
+					vim.cmd("redrawtabline")
+				end
+			end
+
 			local function tabnv_current_tabs()
 				local ok_ws, ws = pcall(require, "tabnv.workspace")
 				local ok_u, u = pcall(require, "tabnv.utils")
@@ -101,8 +109,18 @@ return {
 							label = vim.fn.fnamemodify(vim.fn.getcwd(-1, tabnr), ":t")
 						end
 						local icon = u.is_terminal_tab(tab) and "" or "󰈙"
+						local agent_active, proc_running = false, false
+						for _, win in ipairs(vim.api.nvim_tabpage_list_wins(tab)) do
+							local b = vim.api.nvim_win_get_buf(win)
+							if vim.b[b].tabnv_osc94_active then agent_active = true end
+						end
+						for _, b in ipairs(vim.api.nvim_list_bufs()) do
+							if vim.b[b].tabnv_osc133_start_tab == tab then proc_running = true end
+						end
+						local indicator = agent_active and "✦ " or (proc_running and "◉ " or "")
 						local hl = (tab == current_tab) and "%#TabnvTabSel#" or "%#TabnvTab#"
-						table.insert(parts, string.format("%s %d %s %s %%*", hl, visible_idx, icon, label:gsub("%%", "%%%%")))
+						local pill = string.format("%s %d %s %s%s %%*", hl, visible_idx, icon, indicator, label:gsub("%%", "%%%%"))
+						table.insert(parts, string.format("%%%d@v:lua._tabnv_click_tab@%s%%T", visible_idx, pill))
 					end
 				end
 				return table.concat(parts)
@@ -376,6 +394,7 @@ return {
 				{ "<leader>u", group = "UI / Toggles" },
 				{ "<leader>w", group = "Save" },
 				{ "<leader>W", group = "Workspaces (Tabnv)" },
+				{ "<leader>Wg", group = "Go to Tab" },
 				{ "<leader>Wm", group = "Move Tab to Workspace" },
 				{ "<leader>z", desc = "Zen Mode" },
 				{ "<leader>c", group = "Code", mode = "v" },

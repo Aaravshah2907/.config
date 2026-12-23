@@ -189,3 +189,19 @@ _theme_format_sync() {
     fi
 }
 add-zsh-hook precmd _theme_format_sync
+
+# =============================================================================
+# ZSH-ONLY: Neovim (tabnv) OSC 7 (cwd) & OSC 133 (command status) integration
+# =============================================================================
+if [[ -n "$NVIM" ]]; then
+    _tabnv_osc7() { printf '\e]7;file://%s%s\a' "${HOST:-localhost}" "$PWD"; }
+    _tabnv_osc133_precmd() {
+        local st=$?
+        printf '\e]133;D;%d\a\e]133;A\a' "$st"
+        _tabnv_osc7
+    }
+    _tabnv_osc133_preexec() { printf '\e]133;C\a'; }
+    add-zsh-hook chpwd _tabnv_osc7
+    add-zsh-hook precmd _tabnv_osc133_precmd
+    add-zsh-hook preexec _tabnv_osc133_preexec
+fi

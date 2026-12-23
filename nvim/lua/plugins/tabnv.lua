@@ -47,6 +47,9 @@ return {
 				map("n", "<leader>Wm" .. key, function()
 					actions.move_tab_to_workspace(i)
 				end, { desc = "Tabnv: Move tab to workspace " .. i })
+				map("n", "<leader>Wg" .. key, function()
+					actions.go_to_tab(i)
+				end, { desc = "Tabnv: Go to tab " .. i })
 			end
 			map("n", "<leader>Wn", actions.next_workspace, { desc = "Tabnv: Next workspace" })
 			map("n", "<leader>Wp", actions.previous_workspace, { desc = "Tabnv: Previous workspace" })
@@ -60,7 +63,11 @@ return {
 			map("n", "<leader>Wh", actions.new_horizontal_split_terminal, { desc = "Tabnv: Horizontal terminal" })
 			map("n", "<leader>Wf", actions.new_floating_terminal, { desc = "Tabnv: Floating terminal" })
 			map("n", "<leader>Wq", actions.close_tab, { desc = "Tabnv: Close tab" })
+			map("n", "<leader>WQ", actions.force_exit, { desc = "Tabnv: Force exit" })
 			map("n", "<leader>Wr", actions.rename_tab, { desc = "Tabnv: Rename tab" })
+			map("n", "<leader>WP", actions.set_window_prefix, { desc = "Tabnv: Set window title prefix" })
+			map("n", "<leader>W<", actions.move_tab_left, { desc = "Tabnv: Move tab left" })
+			map("n", "<leader>W>", actions.move_tab_right, { desc = "Tabnv: Move tab right" })
 			map({ "n", "t" }, "<C-S-h>", actions.previous_tab, { desc = "Tabnv: Previous tab" })
 			map({ "n", "t" }, "<C-S-l>", actions.next_tab, { desc = "Tabnv: Next tab" })
 
@@ -71,6 +78,7 @@ return {
 			map("t", "<Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
 			map("t", "jk", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
 			map("t", "<C-v>", actions.paste_system_clipboard, { desc = "Terminal: Paste clipboard" })
+			map("t", "<C-S-v>", [[<C-\><C-n>pi]], { desc = "Terminal: Paste default register" })
 
 			-- Sync terminal OSC 7 cwd into term:// buffer name so lualine git branch updates
 			vim.api.nvim_create_autocmd("TermRequest", {

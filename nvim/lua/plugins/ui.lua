@@ -460,7 +460,7 @@ return {
 			{ "<leader>d", function() Snacks.dim() end, desc = "[D]im Mode" },
 			{ "<leader>.", function() Snacks.scratch() end, desc = "[.] Scratch Buffer" },
 			{ "<leader>bd", function() Snacks.bufdelete() end, desc = "[B]uffer [D]elete" },
-			{ "<leader>rn", function() Snacks.rename.rename_file() end, desc = "[R]e[N]ame File" },
+			{ "<leader>fN", function() Snacks.rename.rename_file() end, desc = "[F]ile Re[N]ame" },
 			{ "<leader>nh", function() Snacks.notifier.show_history() end, desc = "[N]otification [H]istory" },
 			{ "<leader>uw", function() Snacks.toggle.line_wrap():toggle() end, desc = "Toggle [W]rap" },
 			{ "<leader>us", function() Snacks.toggle.spell():toggle() end, desc = "Toggle [S]pelling" },

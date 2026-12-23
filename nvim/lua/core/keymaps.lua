@@ -142,13 +142,6 @@ map("n", "<C-a>", "gg<S-v>G", { desc = "Select all" })
 -- ─── Save Anywhere ──────────────────────────────────────────────────────────
 map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save File" })
 
--- ─── Ergonomic Split Resizing ───────────────────────────────────────────────
--- Resize splits with Alt + h/j/k/l
-map("n", "<M-j>", "<cmd>resize +2<cr>", { desc = "Increase window height" })
-map("n", "<M-k>", "<cmd>resize -2<cr>", { desc = "Decrease window height" })
-map("n", "<M-h>", "<cmd>vertical resize -2<cr>", { desc = "Decrease window width" })
-map("n", "<M-l>", "<cmd>vertical resize +2<cr>", { desc = "Increase window width" })
-
 -- Tmux Cheatsheet User Command
 vim.api.nvim_create_user_command("TmuxHelp", function()
     vim.cmd("!bat --style=plain ~/.config/tmux/cheatsheet.md")

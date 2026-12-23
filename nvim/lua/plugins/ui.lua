@@ -65,17 +65,87 @@ return {
 				return string.format("%d%%%%", math.floor((current / total) * 100))
 			end
 
+			local function tabnv_highlights()
+				local tf = vim.g.theme_format
+				local c = (tf and tf.colors) or {
+					bg = "#111216",
+					bg_alt = "#181A21",
+					surface = "#232630",
+					fg = "#E4E9EF",
+					muted = "#8B95A3",
+					primary = "#6CB4D8",
+					secondary = "#D9A760",
+				}
+				local hi = (tf and tf.hi_fg) or c.bg
+				vim.api.nvim_set_hl(0, "TabnvTabSel", { fg = hi, bg = c.primary, bold = true })
+				vim.api.nvim_set_hl(0, "TabnvTab", { fg = c.muted, bg = c.surface })
+				vim.api.nvim_set_hl(0, "TabnvWsSel", { fg = hi, bg = c.secondary or c.primary, bold = true })
+				vim.api.nvim_set_hl(0, "TabnvWs", { fg = c.muted, bg = c.bg_alt })
+			end
+
+			local function tabnv_current_tabs()
+				local ok_ws, ws = pcall(require, "tabnv.workspace")
+				local ok_u, u = pcall(require, "tabnv.utils")
+				if not ok_ws or not ok_u or not ws.state.active_workspace then return "" end
+
+				local current_tab = vim.api.nvim_get_current_tabpage()
+				local parts = {}
+				local visible_idx = 0
+				for _, tab in ipairs(ws.state.active_workspace.tabs or {}) do
+					if vim.api.nvim_tabpage_is_valid(tab) then
+						visible_idx = visible_idx + 1
+						local ok_name, name = pcall(u.get_tab_name, tab)
+						local label = (ok_name and name) or ""
+						if label == "" or label == "[No Name]" then
+							local tabnr = vim.api.nvim_tabpage_get_number(tab)
+							label = vim.fn.fnamemodify(vim.fn.getcwd(-1, tabnr), ":t")
+						end
+						local icon = u.is_terminal_tab(tab) and "" or "󰈙"
+						local hl = (tab == current_tab) and "%#TabnvTabSel#" or "%#TabnvTab#"
+						table.insert(parts, string.format("%s %d %s %s %%*", hl, visible_idx, icon, label:gsub("%%", "%%%%")))
+					end
+				end
+				return table.concat(parts)
+			end
+
+			local function tabnv_workspaces()
+				local ok, ws = pcall(require, "tabnv.workspace")
+				if not ok then return "" end
+				local raw = ws.tabline_workspaces()
+				if type(raw) ~= "string" or raw == "" then return "" end
+				return (raw:gsub("%%#Directory#", "%%#TabnvWsSel#"):gsub("%%#Whitespace#", "%%#TabnvWs#"))
+			end
+
+			local function tabnv_workspace_name()
+				local ok, ws = pcall(require, "tabnv.workspace")
+				if not ok then return "" end
+				return ws.get_active_workspace_name() or ""
+			end
+
 			local function setup_lualine()
+				tabnv_highlights()
 				require("lualine").setup({
 					options = {
 						theme = build_lualine_theme(),
-					section_separators = { left = "", right = "" },
-					component_separators = { left = "", right = "" },
-					globalstatus = true,
-					disabled_filetypes = {
-						statusline = { "alpha", "dashboard", "snacks_dashboard" },
+						always_show_tabline = true,
+						section_separators = { left = "", right = "" },
+						component_separators = { left = "", right = "" },
+						globalstatus = true,
+						disabled_filetypes = {
+							statusline = { "alpha", "dashboard", "snacks_dashboard" },
+						},
 					},
-				},
+					tabline = {
+						lualine_a = {
+							{ tabnv_current_tabs, padding = { left = 0, right = 0 } },
+						},
+						lualine_y = {
+							{ tabnv_workspaces, padding = { left = 0, right = 0 } },
+						},
+						lualine_z = {
+							tabnv_workspace_name,
+						},
+					},
 				-- Sections control what appears in each part of the statusline:
 				--   a | b | c              x | y | z
 				--  (left side)           (right side)
@@ -222,107 +292,6 @@ return {
 				callback = set_incline_highlights,
 			})
 			require("incline").setup(opts)
-		end,
-	},
-
-	-- ---------------------------------------------------------------------------
-	-- Bufferline: Tabs at the top of the screen + Tabnv workspaces on the right
-	-- ---------------------------------------------------------------------------
-	{
-		"akinsho/bufferline.nvim",
-		version = "*",
-		dependencies = { "nvim-tree/nvim-web-devicons" },
-		event = "VeryLazy",
-
-		config = function()
-			local function theme_colors()
-				local tf = vim.g.theme_format
-				if tf and tf.colors then return tf.colors, tf.hi_fg or tf.colors.bg end
-				return {
-					bg = "#111216",
-					bg_alt = "#181A21",
-					surface = "#232630",
-					fg = "#E4E9EF",
-					muted = "#8B95A3",
-					primary = "#6CB4D8",
-					red = "#DE776E",
-					yellow = "#E3C878",
-				}, "#111216"
-			end
-
-			local function parse_tabnv_segments(raw, active_hl, inactive_hl)
-				local out = {}
-				if type(raw) ~= "string" or raw == "" then return out end
-				for hl_group, text in raw:gmatch("%%#([%w_]+)#(.-)%%%*") do
-					local clean = text:gsub("%%%%", "%%")
-					if clean:match("%S") then
-						local active = hl_group == "Directory" or hl_group == "TabLineSel"
-						table.insert(out, {
-							text = clean,
-							link = active and active_hl or inactive_hl,
-						})
-					end
-				end
-				return out
-			end
-
-			local function setup_bufferline()
-				local c, hi = theme_colors()
-				-- Use dedicated linked highlight groups so bufferline's `default = true` never freezes stale active colors
-				vim.api.nvim_set_hl(0, "TabnvWsActive", { fg = hi, bg = c.primary, bold = true })
-				vim.api.nvim_set_hl(0, "TabnvWsInactive", { fg = c.muted, bg = c.bg_alt })
-				vim.api.nvim_set_hl(0, "TabnvWsName", { fg = c.fg, bg = c.surface, bold = true })
-				vim.api.nvim_set_hl(0, "TabnvTabActive", { fg = hi, bg = c.secondary or c.primary, bold = true })
-				vim.api.nvim_set_hl(0, "TabnvTabInactive", { fg = c.subtext or c.muted, bg = c.bg_alt })
-
-				require("bufferline").setup({
-					options = {
-						numbers = "ordinal",
-						diagnostics = "nvim_lsp",
-						diagnostics_indicator = function(count, level)
-							local icon = level:match("error") and " " or " "
-							return " " .. icon .. count
-						end,
-						separator_style = "thin",
-						show_buffer_close_icons = true,
-						show_close_icon = false,
-						always_show_bufferline = true,
-						indicator = { style = "underline" },
-						hover = {
-							enabled = true,
-							delay = 200,
-							reveal = { "close" },
-						},
-						custom_areas = {
-							right = function()
-								local ok, ws = pcall(require, "tabnv.workspace")
-								if not ok then return {} end
-								local items = parse_tabnv_segments(ws.tabline_workspaces(), "TabnvWsActive", "TabnvWsInactive")
-								local ws_name = ws.get_active_workspace_name()
-								if type(ws_name) == "string" and ws_name ~= "" then
-									table.insert(items, { text = " " .. ws_name .. " ", link = "TabnvWsName" })
-								end
-								local tabs = parse_tabnv_segments(ws.tabline_tabs(), "TabnvTabActive", "TabnvTabInactive")
-								for _, t in ipairs(tabs) do
-									table.insert(items, t)
-								end
-								return items
-							end,
-						},
-					},
-					highlights = {
-						fill = { bg = c.bg_alt },
-						background = { fg = c.muted, bg = c.bg_alt },
-						buffer_selected = { fg = c.fg, bg = c.surface, bold = true, italic = false },
-						separator = { fg = c.bg_alt, bg = c.bg_alt },
-						separator_selected = { fg = c.bg_alt, bg = c.surface },
-						indicator_selected = { fg = c.primary, bg = c.surface },
-					},
-				})
-			end
-
-			setup_bufferline()
-			vim.api.nvim_create_autocmd("ColorScheme", { callback = setup_bufferline })
 		end,
 	},
 

@@ -78,6 +78,7 @@ bindkey '^[[C' autosuggest-accept # CSI right arrow (fallback)
 # =============================================================================
 # ZSH-ONLY: Starship prompt
 # =============================================================================
+[[ -n "$NVIM" ]] && export STARSHIP_CONFIG="$HOME/.config/starship-nvim.toml"
 eval "$(starship init zsh)"
 
 # Transient prompt: collapse past prompts to a minimal chevron on Enter

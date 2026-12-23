@@ -243,7 +243,7 @@ return {
 				}, "#111216"
 			end
 
-			local function parse_tabnv_segments(raw, c, hi)
+			local function parse_tabnv_segments(raw, active_hl, inactive_hl)
 				local out = {}
 				if type(raw) ~= "string" or raw == "" then return out end
 				for hl_group, text in raw:gmatch("%%#([%w_]+)#(.-)%%%*") do
@@ -252,9 +252,7 @@ return {
 						local active = hl_group == "Directory" or hl_group == "TabLineSel"
 						table.insert(out, {
 							text = clean,
-							fg = active and hi or c.muted,
-							bg = active and c.primary or c.bg_alt,
-							bold = active,
+							link = active and active_hl or inactive_hl,
 						})
 					end
 				end
@@ -263,6 +261,13 @@ return {
 
 			local function setup_bufferline()
 				local c, hi = theme_colors()
+				-- Use dedicated linked highlight groups so bufferline's `default = true` never freezes stale active colors
+				vim.api.nvim_set_hl(0, "TabnvWsActive", { fg = hi, bg = c.primary, bold = true })
+				vim.api.nvim_set_hl(0, "TabnvWsInactive", { fg = c.muted, bg = c.bg_alt })
+				vim.api.nvim_set_hl(0, "TabnvWsName", { fg = c.fg, bg = c.surface, bold = true })
+				vim.api.nvim_set_hl(0, "TabnvTabActive", { fg = hi, bg = c.secondary or c.primary, bold = true })
+				vim.api.nvim_set_hl(0, "TabnvTabInactive", { fg = c.subtext or c.muted, bg = c.bg_alt })
+
 				require("bufferline").setup({
 					options = {
 						numbers = "ordinal",
@@ -285,9 +290,12 @@ return {
 							right = function()
 								local ok, ws = pcall(require, "tabnv.workspace")
 								if not ok then return {} end
-								local tc, thi = theme_colors()
-								local items = parse_tabnv_segments(ws.tabline_workspaces(), tc, thi)
-								local tabs = parse_tabnv_segments(ws.tabline_tabs(), tc, thi)
+								local items = parse_tabnv_segments(ws.tabline_workspaces(), "TabnvWsActive", "TabnvWsInactive")
+								local ws_name = ws.get_active_workspace_name()
+								if type(ws_name) == "string" and ws_name ~= "" then
+									table.insert(items, { text = " " .. ws_name .. " ", link = "TabnvWsName" })
+								end
+								local tabs = parse_tabnv_segments(ws.tabline_tabs(), "TabnvTabActive", "TabnvTabInactive")
 								for _, t in ipairs(tabs) do
 									table.insert(items, t)
 								end

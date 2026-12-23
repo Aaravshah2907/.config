@@ -95,7 +95,13 @@ return {
 						},
 					},
 					lualine_x = {
-						{ recording_macro, color = { fg = "#FFD700", gui = "bold" } },
+						{
+							recording_macro,
+							color = function()
+								local tf = vim.g.theme_format
+								return { fg = (tf and tf.colors and tf.colors.yellow) or "#FFD700", gui = "bold" }
+							end,
+						},
 						{ search_count },
 						{
 							function()
@@ -190,7 +196,8 @@ return {
 					table.insert(label, { " " .. icon .. " ", guifg = icon_color })
 				end
 				if directory ~= "." and directory ~= "" then
-					table.insert(label, { directory .. "/", guifg = "#708090" })
+					local tf = vim.g.theme_format
+					table.insert(label, { directory .. "/", guifg = (tf and tf.colors and tf.colors.muted) or "#708090" })
 				end
 				table.insert(label, { filename, gui = "bold" })
 				table.insert(label, { modified .. readonly .. " " })
@@ -276,7 +283,7 @@ return {
 							local icon = level:match("error") and " " or " "
 							return " " .. icon .. count
 						end,
-						separator_style = "slant",
+						separator_style = "thin",
 						show_buffer_close_icons = true,
 						show_close_icon = false,
 						always_show_bufferline = true,

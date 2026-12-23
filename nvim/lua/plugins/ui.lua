@@ -108,12 +108,24 @@ return {
 				return table.concat(parts)
 			end
 
+			_G._tabnv_click_ws = function(id)
+				local ok, ws = pcall(require, "tabnv.workspace")
+				if ok then
+					ws.go_to_workspace_by_index(id)
+					vim.cmd("redrawtabline")
+				end
+			end
+
 			local function tabnv_workspaces()
 				local ok, ws = pcall(require, "tabnv.workspace")
 				if not ok then return "" end
 				local raw = ws.tabline_workspaces()
 				if type(raw) ~= "string" or raw == "" then return "" end
-				return (raw:gsub("%%#Directory#", "%%#TabnvWsSel#"):gsub("%%#Whitespace#", "%%#TabnvWs#"))
+				local styled = raw:gsub("%%#Directory#", "%%#TabnvWsSel#"):gsub("%%#Whitespace#", "%%#TabnvWs#")
+				-- Wrap each workspace pill in a tabline click handler (%<id>@v:lua._tabnv_click_ws@...%T)
+				return (styled:gsub("(%%#TabnvWs[Sel]*#%s*(%d+)[^%%]*%%%*)", function(seg, id)
+					return string.format("%%%s@v:lua._tabnv_click_ws@%s%%T", id, seg)
+				end))
 			end
 
 			local function tabnv_workspace_name()

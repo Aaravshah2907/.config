@@ -409,16 +409,24 @@ return {
 			{ "]t", function() require("todo-comments").jump_next() end, desc = "Next todo comment" },
 			{ "[t", function() require("todo-comments").jump_prev() end, desc = "Previous todo comment" },
 		},
-		opts = {
-			colors = {
-				error = { "DiagnosticError", "ErrorMsg", "#DC2626" },
-				warning = { "DiagnosticWarn", "WarningMsg", "#FBBF24" },
-				info = { "DiagnosticInfo", "#2563EB" },
-				hint = { "DiagnosticHint", "#10B981" },
-				default = { "Identifier", "#C3AEE8" }, -- Elsecaller Purple for default
-				test = { "Identifier", "#FF00FF" }
-			},
-		},
+		config = function()
+			local function setup_todo()
+				local tf = vim.g.theme_format
+				local c = tf and tf.colors or {}
+				require("todo-comments").setup({
+					colors = {
+						error = { "DiagnosticError", "ErrorMsg", c.red or "#DE776E" },
+						warning = { "DiagnosticWarn", "WarningMsg", c.yellow or "#E3C878" },
+						info = { "DiagnosticInfo", c.blue or "#749EC2" },
+						hint = { "DiagnosticHint", c.cyan or "#89C4D9" },
+						default = { "Identifier", c.magenta or "#B8A1D9" },
+						test = { "Identifier", c.orange or "#CC8850" },
+					},
+				})
+			end
+			setup_todo()
+			vim.api.nvim_create_autocmd("ColorScheme", { callback = setup_todo })
+		end,
 	},
 
 	-- ---------------------------------------------------------------------------

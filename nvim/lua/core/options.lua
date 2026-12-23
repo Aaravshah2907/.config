@@ -99,4 +99,9 @@ opt.showmode = false -- Don't show "-- INSERT --" (lualine already shows it)
 opt.backup = false -- Don't create backup files (we have undofile + git)
 opt.swapfile = false -- Don't create swap files
 opt.fileencoding = "utf-8" -- Use UTF-8 encoding
-opt.conceallevel = 3 -- Hide markup in markdown (nice for Obsidian notes)
+opt.conceallevel = 3 -- Hide markup in markdown
+
+-- ─── Native Folding (Neovim 0.13 Treesitter) ───────────────────────────────
+opt.foldmethod = "expr"
+opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+opt.foldlevel = 99

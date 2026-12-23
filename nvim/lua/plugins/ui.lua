@@ -119,9 +119,7 @@ return {
 					extensions = {
 						"lazy",
 						"mason",
-						"nvim-tree",
 						"quickfix",
-						"trouble",
 					},
 				})
 			end
@@ -169,15 +167,9 @@ return {
 			ignore = {
 				buftypes = "special",
 				filetypes = {
-					"aerial",
-					"alpha",
-					"dashboard",
 					"lazy",
 					"mason",
-					"NvimTree",
-					"snacks_dashboard",
-					"toggleterm",
-					"Trouble",
+					"snacks_terminal",
 					"yazi",
 				},
 				unlisted_buffers = true,
@@ -227,10 +219,8 @@ return {
 	},
 
 	-- ---------------------------------------------------------------------------
-	-- Bufferline: Tabs at the top of the screen
+	-- Bufferline: Tabs at the top of the screen + Tabnv workspaces on the right
 	-- ---------------------------------------------------------------------------
-	-- Each open file gets a "tab" at the top, like browser tabs.
-	-- Makes it easy to switch between open files.
 	{
 		"akinsho/bufferline.nvim",
 		version = "*",
@@ -238,37 +228,86 @@ return {
 		event = "VeryLazy",
 
 		config = function()
-			require("bufferline").setup({
-				options = {
-					numbers = "ordinal", -- Show buffer numbers (1, 2, 3...)
-					diagnostics = "nvim_lsp", -- Show error/warning counts on tabs
-					diagnostics_indicator = function(count, level)
-						local icon = level:match("error") and " " or " "
-						return " " .. icon .. count
-					end,
-					separator_style = "slant", -- Angled tab separators
-					show_buffer_close_icons = true,
-					show_close_icon = false,
-					always_show_bufferline = true, -- Show even with one file open
-					indicator = {
-						style = "underline",
-					},
-					offsets = {
-						{
-							filetype = "NvimTree",
-							text = "Project",
-							highlight = "Directory",
-							text_align = "left",
-							separator = true,
+			local function theme_colors()
+				local tf = vim.g.theme_format
+				if tf and tf.colors then return tf.colors, tf.hi_fg or tf.colors.bg end
+				return {
+					bg = "#111216",
+					bg_alt = "#181A21",
+					surface = "#232630",
+					fg = "#E4E9EF",
+					muted = "#8B95A3",
+					primary = "#6CB4D8",
+					red = "#DE776E",
+					yellow = "#E3C878",
+				}, "#111216"
+			end
+
+			local function parse_tabnv_segments(raw, c, hi)
+				local out = {}
+				if type(raw) ~= "string" or raw == "" then return out end
+				for hl_group, text in raw:gmatch("%%#([%w_]+)#(.-)%%%*") do
+					local clean = text:gsub("%%%%", "%%")
+					if clean:match("%S") then
+						local active = hl_group == "Directory" or hl_group == "TabLineSel"
+						table.insert(out, {
+							text = clean,
+							fg = active and hi or c.muted,
+							bg = active and c.primary or c.bg_alt,
+							bold = active,
+						})
+					end
+				end
+				return out
+			end
+
+			local function setup_bufferline()
+				local c, hi = theme_colors()
+				require("bufferline").setup({
+					options = {
+						numbers = "ordinal",
+						diagnostics = "nvim_lsp",
+						diagnostics_indicator = function(count, level)
+							local icon = level:match("error") and " " or " "
+							return " " .. icon .. count
+						end,
+						separator_style = "slant",
+						show_buffer_close_icons = true,
+						show_close_icon = false,
+						always_show_bufferline = true,
+						indicator = { style = "underline" },
+						hover = {
+							enabled = true,
+							delay = 200,
+							reveal = { "close" },
+						},
+						custom_areas = {
+							right = function()
+								local ok, ws = pcall(require, "tabnv.workspace")
+								if not ok then return {} end
+								local tc, thi = theme_colors()
+								local items = parse_tabnv_segments(ws.tabline_workspaces(), tc, thi)
+								local tabs = parse_tabnv_segments(ws.tabline_tabs(), tc, thi)
+								for _, t in ipairs(tabs) do
+									table.insert(items, t)
+								end
+								return items
+							end,
 						},
 					},
-					hover = {
-						enabled = true,
-						delay = 200,
-						reveal = { "close" },
+					highlights = {
+						fill = { bg = c.bg_alt },
+						background = { fg = c.muted, bg = c.bg_alt },
+						buffer_selected = { fg = c.fg, bg = c.surface, bold = true, italic = false },
+						separator = { fg = c.bg_alt, bg = c.bg_alt },
+						separator_selected = { fg = c.bg_alt, bg = c.surface },
+						indicator_selected = { fg = c.primary, bg = c.surface },
 					},
-				},
-			})
+				})
+			end
+
+			setup_bufferline()
+			vim.api.nvim_create_autocmd("ColorScheme", { callback = setup_bufferline })
 		end,
 	},
 
@@ -310,179 +349,6 @@ return {
 	},
 
 	-- ---------------------------------------------------------------------------
-	-- Alpha: Dashboard / Start screen
-	-- ---------------------------------------------------------------------------
-	-- The screen you see when you open Neovim without a file.
-	-- Shows a cool ASCII art header and quick-access buttons.
-	{
-		"goolord/alpha-nvim",
-		enabled = false, -- Disabled in favor of snacks.nvim dashboard for ANSI color support
-		dependencies = { "nvim-tree/nvim-web-devicons" },
-		event = "VimEnter", -- Show on startup
-
-		config = function()
-			local alpha = require("alpha")
-			local dashboard = require("alpha.themes.dashboard")
-
-			-- ASCII art header
-			dashboard.section.header.val = {
-				[[                                                                     ]],
-				[[       ████ ██████           █████      ██                     ]],
-				[[      ███████████             █████                             ]],
-				[[      █████████ ███████████████████ ███   ███████████   ]],
-				[[     █████████  ███    █████████████ █████ ██████████████   ]],
-				[[    █████████ ██████████ █████████ █████ █████ ████ █████   ]],
-				[[  ███████████ ███    ███ █████████ █████ █████ ████ █████  ]],
-				[[ ██████  █████████████████████ ████ █████ █████ ████ ██████ ]],
-				[[                                                                       ]],
-			}
-
-			-- Cosmere Stormlight Gradient (Deep Sapphire to Light Radiant Blue)
-			local gradient = {
-				"#001f3f", -- Deep dark sea
-				"#003366",
-				"#004080",
-				"#0059b3", -- Windrunner blue
-				"#0073e6",
-				"#008cff",
-				"#33a6ff",
-				"#66c0ff",
-				"#99d9ff", -- Radiant light
-			}
-
-			-- Create highlight groups and assign them to each line of the header
-			local hl_table = {}
-			for i, color in ipairs(gradient) do
-				local hl_group = "AlphaHeaderGradient" .. i
-				vim.api.nvim_set_hl(0, hl_group, { fg = color, bold = true })
-				table.insert(hl_table, { { hl_group, 0, 200 } })
-			end
-			dashboard.section.header.opts.hl = hl_table
-
-			vim.api.nvim_set_hl(0, "AlphaButtons", { fg = "#FFD700" }) -- Gold for buttons
-			vim.api.nvim_set_hl(0, "AlphaShortcut", { fg = "#50fa7b", bold = true })
-			vim.api.nvim_set_hl(0, "AlphaFooter", { fg = "#C3AEE8", italic = true }) -- Elsecaller Purple
-
-			-- Quick-access buttons
-			dashboard.section.buttons.val = {
-				dashboard.button("n", "  New File", ":ene <BAR> startinsert <CR>"),
-				dashboard.button("f", "  Find File", ":Telescope find_files <CR>"),
-				dashboard.button("r", "  Recent Files", ":Telescope oldfiles <CR>"),
-				dashboard.button("g", "  Find Word", ":Telescope live_grep <CR>"),
-				dashboard.button("e", "  Open Yazi", ":Yazi <CR>"),
-				dashboard.button("q", "  Quit", ":qa<CR>"),
-			}
-
-			-- Footer
-			dashboard.section.footer.val =
-				"Life before death. Strength before weakness. Journey before destination. ⚔️"
-			dashboard.section.footer.opts.hl = "AlphaFooter"
-
-			for _, button in ipairs(dashboard.section.buttons.val) do
-				button.opts.hl = "AlphaButtons"
-				button.opts.hl_shortcut = "AlphaShortcut"
-			end
-
-			-- Apply padding between sections
-			dashboard.config.layout = {
-				{ type = "padding", val = 2 },
-				dashboard.section.header,
-				{ type = "padding", val = 2 },
-				dashboard.section.buttons,
-				{ type = "padding", val = 1 },
-				dashboard.section.footer,
-			}
-
-			alpha.setup(dashboard.config)
-
-			-- Don't show the statusline on the dashboard
-			vim.api.nvim_create_autocmd("FileType", {
-				pattern = "alpha",
-				callback = function()
-					vim.opt_local.laststatus = 0
-				end,
-			})
-		end,
-	},
-
-	-- ---------------------------------------------------------------------------
-	-- Edgy: Keep sidebars, terminals, and diagnostics panels organized
-	-- ---------------------------------------------------------------------------
-	{
-		"folke/edgy.nvim",
-		event = "VeryLazy",
-		init = function()
-			vim.opt.splitkeep = "screen"
-		end,
-		opts = {
-			animate = {
-				enabled = false,
-			},
-			options = {
-				left = { size = 34 },
-				right = { size = 36 },
-				bottom = { size = 12 },
-			},
-			left = {
-				{
-					title = "Project",
-					ft = "NvimTree",
-					pinned = true,
-					open = "NvimTreeOpen",
-				},
-			},
-			right = {
-				{
-					title = "Symbols",
-					ft = "aerial",
-					pinned = true,
-					open = "AerialOpen",
-				},
-			},
-			bottom = {
-				{
-					title = "Diagnostics",
-					ft = "trouble",
-					filter = function(_, win)
-						return vim.w[win].trouble
-					end,
-				},
-				{
-					title = "Quickfix",
-					ft = "qf",
-				},
-				{
-					title = "Terminal",
-					ft = "toggleterm",
-					size = { height = 0.35 },
-				},
-			},
-			keys = {
-				["q"] = function(win)
-					win:close()
-				end,
-				["<c-q>"] = false,
-			},
-		},
-		keys = {
-			{
-				"<leader>ue",
-				function()
-					require("edgy").toggle()
-				end,
-				desc = "[U]I [E]dgy toggle",
-			},
-			{
-				"<leader>uE",
-				function()
-					require("edgy").select()
-				end,
-				desc = "[U]I [E]dgy select window",
-			},
-		},
-	},
-
-	-- ---------------------------------------------------------------------------
 	-- Which-key: Keymap popup menu
 	-- ---------------------------------------------------------------------------
 	-- Displays a popup with possible keybindings of the command you started typing
@@ -512,8 +378,9 @@ return {
 				{ "<leader>s", group = "Search/Sort" },
 				{ "<leader>t", group = "Toggle/Terminal" },
 				{ "<leader>u", group = "UI / Toggles" },
-				{ "<leader>w", group = "Workspace" },
-				{ "<leader>x", group = "Trouble" },
+				{ "<leader>w", group = "Save" },
+				{ "<leader>W", group = "Workspaces (Tabnv)" },
+				{ "<leader>Wm", group = "Move Tab to Workspace" },
 				{ "<leader>z", desc = "Zen Mode" },
 				{ "<leader>c", group = "Code", mode = "v" },
 				{ "<leader>d", group = "Debug", mode = "v" },
@@ -527,22 +394,6 @@ return {
 					end,
 					desc = "Show All Keymaps (Which-Key)",
 				},
-			})
-		end,
-	},
-
-	-- ---------------------------------------------------------------------------
-	-- mini.animate: Smooth scrolling and window transitions
-	-- ---------------------------------------------------------------------------
-	{
-		"echasnovski/mini.animate",
-		version = "*",
-		event = "VeryLazy",
-		config = function()
-			require("mini.animate").setup({
-				cursor = { enable = false }, -- disable cursor animation as it can feel laggy
-				scroll = { enable = true },  -- smooth scrolling
-				window = { enable = true },  -- window opening/closing animations
 			})
 		end,
 	},
@@ -571,137 +422,17 @@ return {
 	},
 
 	-- ---------------------------------------------------------------------------
-	-- Colorizer: Show hex colors visually
+	-- Snacks.nvim: Notifier, Input, Terminal, Lazygit, Zen, Scratch, Bufdelete
 	-- ---------------------------------------------------------------------------
-	{
-		"NvChad/nvim-colorizer.lua",
-		event = { "BufReadPost", "BufNewFile" },
-		opts = {
-			user_default_options = {
-				css = true,
-				tailwind = true,
-			},
-		},
-	},
-
-	-- ---------------------------------------------------------------------------
-	-- Noice: Better UI for messages, cmdline, and popups
-	-- ---------------------------------------------------------------------------
-	-- Replaces the default command line at the bottom with a centered popup,
-	-- shows search results count, and makes notifications prettier.
-	{
-		"folke/noice.nvim",
-		event = "VeryLazy",
-		dependencies = {
-			"MunifTanjim/nui.nvim", -- UI components library
-			"rcarriga/nvim-notify", -- Pretty notification popups
-		},
-
-		config = function()
-			require("noice").setup({
-				lsp = {
-					-- Use Noice for LSP hover/signature instead of defaults
-					override = {
-						["vim.lsp.util.convert_input_to_markdown_lines"] = true,
-						["vim.lsp.util.stylize_markdown"] = true,
-						["cmp.entry.get_documentation"] = true,
-					},
-				},
-				presets = {
-					bottom_search = true, -- Classic search at bottom
-					command_palette = true, -- Centered command popup
-					long_message_to_split = true, -- Long messages go to a split
-					inc_rename = false, -- Don't use for rename
-					lsp_doc_border = true, -- Add border to LSP hover docs
-				},
-				routes = {
-					-- Skip "written" messages on save so they don't spam notifications
-					{
-						filter = {
-							event = "msg_show",
-							kind = "",
-							find = "written",
-						},
-						opts = { skip = true },
-					},
-				},
-			})
-		end,
-	},
-
-	-- ---------------------------------------------------------------------------
-	-- Dressing: Better vim.ui.select and vim.ui.input
-	-- ---------------------------------------------------------------------------
-	-- When Neovim asks you to pick something from a list or type input,
-	-- this makes those popups look much nicer.
-	{
-		"stevearc/dressing.nvim",
-		event = "VeryLazy",
-		opts = {}, -- Use defaults — they're already great
-	},
-
-	-- ---------------------------------------------------------------------------
-	-- Snacks.nvim: Quality of life and Dashboard (replaces Alpha)
-	-- ---------------------------------------------------------------------------
-	-- Using Snacks dashboard because it natively supports running terminal
-	-- commands (like ascii-image-converter) to render 24-bit ANSI colors!
 	{
 		"folke/snacks.nvim",
 		priority = 1000,
 		lazy = false,
 		opts = {
-			dashboard = {
-				width = 44,
-				sections = {
-					{
-						padding = 1,
-						text = {
-							-- Sleek centered Windrunner Neovim text art
-							{ [[               _   __               _                 ]].."\n", hl = "SnacksHeaderGradient1" },
-							{ [[              / | / /__  ____ _   _(_)____ ___        ]].."\n", hl = "SnacksHeaderGradient2" },
-							{ [[             /  |/ / _ \/ __ \ | / / / __ `__ \       ]].."\n", hl = "SnacksHeaderGradient3" },
-							{ [[            / /|  /  __/ /_/ / |/ / / / / / / /       ]].."\n", hl = "SnacksHeaderGradient4" },
-							{ [[           /_/ |_/\___/\____/|___/_/_/ /_/ /_/        ]].."\n", hl = "SnacksHeaderGradient5" },
-							{ [[                      ⚡ Windrunner ⚡                 ]].."\n", hl = "SnacksHeaderGradient7" },
-						},
-					},
-					{
-						section = "keys",
-						padding = 1,
-					},
-					{
-						icon = " ",
-						title = "Recent Files",
-						section = "recent_files",
-						indent = 1,
-						padding = 1,
-						limit = 6,
-					},
-					{
-						padding = 1,
-						align = "center",
-						text = {
-							{ "“Life before death. Strength before weakness. Journey before destination.” ⚔️", hl = "AlphaFooter" },
-						},
-					},
-				},
-				preset = {
-					keys = {
-						{ icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
-						{ icon = " ", key = "g", desc = "Find Text", action = ":lua Snacks.dashboard.pick('live_grep')" },
-						{ icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
-						{ icon = "󰙅 ", key = "t", desc = "File Tree", action = ":NvimTreeToggle" },
-						{ icon = " ", key = "e", desc = "Yazi", action = ":Yazi cwd" },
-						{ icon = "󰔎 ", key = "T", desc = "Themes", action = ":Themery" },
-						{ icon = " ", key = "s", desc = "Session", action = ":lua require('persistence').load()" },
-						{ icon = "󰒲 ", key = "L", desc = "Lazy", action = ":Lazy" },
-						{ icon = " ", key = "q", desc = "Quit", action = ":qa" },
-					},
-				},
-			},
-			-- You can enable other snacks features here if you'd like
-			picker = { enabled = true },
+			dashboard = { enabled = false },
+			picker = { enabled = false },
 			notifier = { enabled = true },
+			input = { enabled = true },
 			quickfile = { enabled = true },
 			terminal = { enabled = true },
 			lazygit = { enabled = true },
@@ -714,51 +445,19 @@ return {
 			bufdelete = { enabled = true },
 		},
 		keys = {
-			-- Snacks specific keymaps
-			{ "<leader>t", function() Snacks.terminal() end, desc = "[T]oggle Terminal" },
+			{ "<C-\\>", function() Snacks.terminal() end, mode = { "n", "t" }, desc = "Toggle Terminal" },
 			{ "<leader>gg", function() Snacks.lazygit() end, desc = "[G]it [G]ui (Lazygit)" },
 			{ "<leader>gb", function() Snacks.gitbrowse() end, desc = "[G]it [B]rowse" },
-			{ "<leader>gl", function() Snacks.picker.git_log() end, desc = "[G]it [L]og" },
-			{ "<leader>gS", function() Snacks.picker.git_status() end, desc = "[G]it [S]tatus" },
 			{ "<leader>z", function() Snacks.zen() end, desc = "[Z]en Mode" },
 			{ "<leader>d", function() Snacks.dim() end, desc = "[D]im Mode" },
 			{ "<leader>.", function() Snacks.scratch() end, desc = "[.] Scratch Buffer" },
 			{ "<leader>bd", function() Snacks.bufdelete() end, desc = "[B]uffer [D]elete" },
 			{ "<leader>rn", function() Snacks.rename.rename_file() end, desc = "[R]e[N]ame File" },
 			{ "<leader>nh", function() Snacks.notifier.show_history() end, desc = "[N]otification [H]istory" },
-			
-			-- Toggles
 			{ "<leader>uw", function() Snacks.toggle.line_wrap():toggle() end, desc = "Toggle [W]rap" },
 			{ "<leader>us", function() Snacks.toggle.spell():toggle() end, desc = "Toggle [S]pelling" },
 			{ "<leader>ud", function() Snacks.toggle.diagnostics():toggle() end, desc = "Toggle [D]iagnostics" },
 			{ "<leader>un", function() Snacks.toggle.line_number():toggle() end, desc = "Toggle Line [N]umber" },
 		},
-		config = function(_, opts)
-			local gradient = {
-				"#001f3f", "#003366", "#004080", "#0059b3", 
-				"#0073e6", "#008cff", "#33a6ff", "#66c0ff"
-			}
-			local function apply_gradient()
-				local tf = vim.g.theme_format
-				if tf and tf.colors then
-					local c = tf.colors
-					local g = { c.blue, c.primary, c.cyan, c.secondary, c.magenta, c.cyan, c.yellow, c.primary }
-					for i, color in ipairs(g) do
-						vim.api.nvim_set_hl(0, "SnacksHeaderGradient" .. i, { fg = color, bold = true })
-					end
-					return
-				end
-				for i, color in ipairs(gradient) do
-					vim.api.nvim_set_hl(0, "SnacksHeaderGradient" .. i, { fg = color, bold = true })
-				end
-			end
-			-- Apply immediately
-			apply_gradient()
-			-- Re-apply when colorscheme changes
-			vim.api.nvim_create_autocmd("ColorScheme", {
-				callback = apply_gradient,
-			})
-			require("snacks").setup(opts)
-		end,
 	},
 }

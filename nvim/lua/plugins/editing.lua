@@ -27,18 +27,6 @@ return {
   },
 
   -- ---------------------------------------------------------------------------
-  -- Comment.nvim: Toggle comments easily
-  -- ---------------------------------------------------------------------------
-  -- gcc → toggle comment on current line
-  -- gc  → toggle comment on selected lines (in visual mode)
-  -- Automatically uses the right comment syntax for each language.
-  {
-    "numToStr/Comment.nvim",
-    event = { "BufReadPost", "BufNewFile" },
-    opts = {}, -- Defaults are perfect
-  },
-
-  -- ---------------------------------------------------------------------------
   -- nvim-surround: Surround text with brackets/quotes
   -- ---------------------------------------------------------------------------
   -- Powerful motions for adding, changing, and deleting surroundings:
@@ -101,28 +89,6 @@ return {
           map("v", "<leader>gs", function() gs.stage_hunk({ vim.fn.line("."), vim.fn.line("v") }) end, "Stage selected")
           map("v", "<leader>gr", function() gs.reset_hunk({ vim.fn.line("."), vim.fn.line("v") }) end, "Reset selected")
         end,
-      })
-    end,
-  },
-
-  -- ---------------------------------------------------------------------------
-  -- Illuminate: Highlight other occurrences of the word under cursor
-  -- ---------------------------------------------------------------------------
-  -- When your cursor is on a variable, all other uses of that variable
-  -- get subtly highlighted. Great for tracking variable usage.
-  {
-    "RRethy/vim-illuminate",
-    event = { "BufReadPost", "BufNewFile" },
-    config = function()
-      require("illuminate").configure({
-        delay = 200,           -- Wait 200ms before highlighting
-        large_file_cutoff = 2000, -- Disable in very large files
-        filetypes_denylist = {    -- Don't run in these file types
-          "alpha",
-          "lazy",
-          "mason",
-          "help",
-        },
       })
     end,
   },

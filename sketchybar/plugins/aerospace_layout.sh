@@ -12,13 +12,18 @@ if [ "$SENDER" = "mouse.clicked" ]; then
 fi
 
 ROOT_LAYOUT=$(aerospace list-workspaces --focused --format '%{workspace-root-container-layout}' 2>/dev/null)
+WIN_LAYOUT=$(aerospace list-windows --focused --format '%{window-layout}' 2>/dev/null)
 FOCUSED_WS=$(aerospace list-workspaces --focused 2>/dev/null)
 
 ROOT_ICON="󰒡"
 ROOT_COLOR="$KAL_SURGE"
 LAYOUT_NAME="Horizontal"
 
-if [[ "$ROOT_LAYOUT" == *"accordion"* ]]; then
+if [ "$WIN_LAYOUT" = "floating" ]; then
+  ROOT_ICON="󰖲"
+  ROOT_COLOR="$SYL_ORCHID"
+  LAYOUT_NAME="Floating"
+elif [[ "$ROOT_LAYOUT" == *"accordion"* ]]; then
   ROOT_ICON="󰓩"
   ROOT_COLOR="$SYL_ORCHID"
   LAYOUT_NAME="Accordion"

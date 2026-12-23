@@ -24,6 +24,11 @@ case "${1:-}" in
   pick|fzf)
     sketchybar --set theme_picker popup.drawing=off
     cur=$(current_theme)
+    dlg_app=$(python3 -c '
+import pathlib, sys, tomllib
+p = pathlib.Path.home() / ".config/themes/palettes" / (sys.argv[1] + ".toml")
+print(tomllib.loads(p.read_text(encoding="utf-8")).get("appearance", "dark") if p.is_file() else "dark")
+' "$cur")
     select_cfg=$(python3 -c '
 import json, pathlib, sys, tomllib
 cur = sys.argv[1]
@@ -36,7 +41,7 @@ items.sort()
 vals = [x[2] for x in items]
 print(json.dumps({"title": "Theme", "name": "theme", "values": vals, "default": cur if cur in vals else vals[0]}, ensure_ascii=False))
 ' "$cur")
-    input_json=$("$DIALOG" --title "Theme Switcher" --titlefont "size=16,weight=bold" --appearance dark \
+    input_json=$("$DIALOG" --title "Theme Switcher" --titlefont "size=16,weight=bold" --appearance "$dlg_app" \
       --message "Select a theme to apply across all apps (current: $cur)." \
       --hideicon --selectitem "$select_cfg" --json --button1text "Apply" --button2text "Cancel" \
       --width 460 --height 240 --ontop 2>/dev/null) || exit 0

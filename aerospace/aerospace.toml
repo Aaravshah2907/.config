@@ -230,7 +230,7 @@ run = ['layout floating']
 
 # Space C: Code & Development
 [[on-window-detected]]
-if.app-name-regex-substring = '^Code$|VS Code|Cursor|Antigravity IDE|Claude|Xcode|Codeforces|LeetCode|takeUforward|Overleaf'
+if.app-name-regex-substring = '^Code$|VS Code|Cursor|Antigravity IDE|Claude|Xcode|^Zed$|Codeforces|LeetCode|takeUforward|Overleaf'
 run = 'move-node-to-workspace C'
 check-further-callbacks = true
 
@@ -251,11 +251,10 @@ check-further-callbacks = true
 if.app-name-regex-substring = 'Spotify'
 run = ['move-node-to-workspace S', 'layout floating']
 
-# Space V: Media & Streaming (force VLC back to tiling if macOS sizing floats it)
+# Space V: Media & Streaming (VLC stays floating in workspace V)
 [[on-window-detected]]
 if.app-name-regex-substring = '^VLC$'
-run = ['move-node-to-workspace V', 'layout tiling']
-check-further-callbacks = true
+run = ['move-node-to-workspace V', 'layout floating']
 
 [[on-window-detected]]
 if.app-name-regex-substring = '^Music$|^mpv$|YouTube|Prime Video|Twitch|Netflix'

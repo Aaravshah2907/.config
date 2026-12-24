@@ -1,0 +1,1435 @@
+#!/usr/bin/env python3
+"""Unified theme switcher & generator for ~/.config/themes -> ~/.local/share/theme-format/.
+
+Keeps all runtime state outside git so switching themes never modifies ~/.config.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import tomllib
+from pathlib import Path
+
+HOME = Path.home()
+THEMES_DIR = HOME / ".config/themes"
+PALETTES_DIR = THEMES_DIR / "palettes"
+GLOBAL_CFG_PATH = THEMES_DIR / "config.toml"
+HEX_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
+REQUIRED_COLORS = (
+    "bg", "bg_alt", "surface", "overlay", "border",
+    "fg", "subtext", "muted",
+    "primary", "secondary",
+    "red", "red_bg", "orange", "yellow", "green", "cyan", "blue", "magenta",
+)
+SUPPORTED_BG_EXTS = (".png", ".jpg", ".jpeg")
+UNSUPPORTED_BG_EXTS = (".svg", ".webp", ".gif", ".heic", ".avif")
+
+
+# ── Color math & conversion helpers ──────────────────────────────────────────
+
+def hex_to_rgb(h: str) -> tuple[int, int, int]:
+    h = h.lstrip("#")
+    return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+
+
+def argb(h: str, alpha: str = "ff") -> str:
+    return f"0x{alpha.lower()}{h.lstrip('#').upper()}"
+
+
+def rgba_css(h: str, alpha: str = "cc") -> str:
+    return f"#{h.lstrip('#').upper()}{alpha.lower()}"
+
+
+def rel_luminance(h: str) -> float:
+    def ch(v: int) -> float:
+        c = v / 255.0
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = hex_to_rgb(h)
+    return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b)
+
+
+def contrast_ratio(a: str, b: str) -> float:
+    la, lb = rel_luminance(a), rel_luminance(b)
+    hi, lo = max(la, lb), min(la, lb)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def nearest_xterm256(h: str) -> int:
+    """Map #RRGGBB to the closest xterm 256-color index (colors 16..255)."""
+    r, g, b = hex_to_rgb(h)
+    levels = (0, 95, 135, 175, 215, 255)
+    best_i, best_d = 16, 10**9
+    for idx in range(16, 232):
+        n = idx - 16
+        cr, cg, cb = levels[n // 36], levels[(n // 6) % 6], levels[n % 6]
+        d = (r - cr) ** 2 + (g - cg) ** 2 + (b - cb) ** 2
+        if d < best_d:
+            best_i, best_d = idx, d
+    for idx in range(232, 256):
+        v = 8 + (idx - 232) * 10
+        d = (r - v) ** 2 + (g - v) ** 2 + (b - v) ** 2
+        if d < best_d:
+            best_i, best_d = idx, d
+    return best_i
+
+
+def ansi_esc(h: str) -> str:
+    return f"\\033[38;5;{nearest_xterm256(h)}m"
+
+
+def ansi16(p: dict) -> list[str]:
+    if "ansi" in p and len(p["ansi"]) == 16:
+        return list(p["ansi"])
+    c = p["colors"]
+    if p["appearance"] == "light":
+        return [
+            c["surface"], c["red"], c["green"], c["yellow"],
+            c["blue"], c["magenta"], c["cyan"], c["subtext"],
+            c["muted"], c["red"], c["green"], c["orange"],
+            c["primary"], c["secondary"], c["cyan"], c["fg"],
+        ]
+    return [
+        c["bg_alt"], c["red"], c["green"], c["yellow"],
+        c["blue"], c["magenta"], c["cyan"], c["subtext"],
+        c["muted"], c["red"], c["green"], c["orange"],
+        c["primary"], c["secondary"], c["cyan"], c["fg"],
+    ]
+
+
+def atomic_write(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(content)
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, path)
+    except Exception:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+
+
+def ensure_symlink(link: Path, target: Path) -> None:
+    link.parent.mkdir(parents=True, exist_ok=True)
+    if link.is_symlink() and os.readlink(link) == str(target):
+        return
+    if link.is_symlink() or link.is_file():
+        link.unlink()
+    elif link.is_dir():
+        raise RuntimeError(f"Refusing to replace real directory with symlink: {link}")
+    link.symlink_to(target)
+
+
+# ── Loading & validation ─────────────────────────────────────────────────────
+
+def load_global_cfg() -> dict:
+    defaults = {
+        "default_theme": "kaladin-sylphrena",
+        "bg_opacity": 0.93,
+        "bg_opacity_light": 0.97,
+        "bg_image_opacity": 0.10,
+        "bg_image_opacity_light": 0.04,
+        "bg_images_dir": str(HOME / ".config/bg-images"),
+        "runtime_dir": str(HOME / ".local/share/theme-format"),
+    }
+    if GLOBAL_CFG_PATH.is_file():
+        with GLOBAL_CFG_PATH.open("rb") as f:
+            defaults.update(tomllib.load(f))
+    defaults["bg_images_dir"] = Path(os.path.expanduser(defaults["bg_images_dir"]))
+    defaults["runtime_dir"] = Path(os.path.expanduser(defaults["runtime_dir"]))
+    return defaults
+
+
+def load_palette(theme_id: str) -> dict:
+    path = PALETTES_DIR / f"{theme_id}.toml"
+    if not path.is_file():
+        raise FileNotFoundError(f"Unknown theme '{theme_id}' (expected {path})")
+    with path.open("rb") as f:
+        data = tomllib.load(f)
+    data.setdefault("id", theme_id)
+    data.setdefault("name", theme_id)
+    data.setdefault("category", "classic")
+    data.setdefault("appearance", "dark")
+    data.setdefault("description", "")
+    return data
+
+
+def list_palettes() -> list[dict]:
+    if not PALETTES_DIR.is_dir():
+        return []
+    items = [load_palette(p.stem) for p in sorted(PALETTES_DIR.glob("*.toml"))]
+    items.sort(key=lambda d: (0 if d["category"] == "lore" else 1, d["appearance"] == "light", d["name"].lower()))
+    return items
+
+
+def find_bg_image(theme_id: str, bg_dir: Path) -> tuple[Path | None, Path | None]:
+    """Return (supported_path, unsupported_warning_path)."""
+    if not bg_dir.is_dir():
+        return None, None
+    lower_map = {p.name.lower(): p for p in bg_dir.iterdir() if p.is_file()}
+    for ext in SUPPORTED_BG_EXTS:
+        cand = lower_map.get(f"{theme_id.lower()}{ext}")
+        if cand:
+            return cand, None
+    for ext in UNSUPPORTED_BG_EXTS:
+        cand = lower_map.get(f"{theme_id.lower()}{ext}")
+        if cand:
+            return None, cand
+    return None, None
+
+
+# ── Renderers (one small function per app) ───────────────────────────────────
+
+def render_cosmere_colors_sh(p: dict) -> str:
+    c = p["colors"]
+    is_light = p["appearance"] == "light"
+    label_hex = c["fg"] if is_light else "#FFFFFF"
+    pill_text_on_primary = c["bg"] if contrast_ratio(c["bg"], c["primary"]) >= contrast_ratio("#FFFFFF", c["primary"]) else "#FFFFFF"
+    lines = [
+        "#!/bin/bash",
+        f"# Generated by theme-switch for '{p['id']}' ({p['name']}) — DO NOT EDIT",
+        "",
+        f"export THEME_ID='{p['id']}'",
+        f"export THEME_APPEARANCE='{p['appearance']}'",
+        "",
+        "# Neutrals",
+        f"export WHITE={argb(label_hex)}",
+        f"export WHITE_TRANSLUCENT={argb(label_hex, 'aa')}",
+        f"export BLACK={argb(c['bg'])}",
+        f"export BLACK_TRANSLUCENT={argb(c['bg'], 'aa')}",
+        "",
+        "# Core / Stormlight aliases (semantically mapped for every theme)",
+        f"export SAPPHIRE={argb(c['primary'])}",
+        f"export SAPPHIRE_TRANSLUCENT={argb(c['primary'], 'bb')}",
+        f"export HONOR_GOLD={argb(c['yellow'])}",
+        f"export HONOR_GOLD_TRANSLUCENT={argb(c['yellow'], '99')}",
+        f"export SLATE={argb(c['muted'])}",
+        f"export DEEP_NIGHT={argb(c['bg'], 'cc')}",
+        f"export DEEP_SAPPHIRE={argb(c['surface'])}",
+        f"export EMERALD={argb(c['green'])}",
+        f"export EMERALD_TRANSLUCENT={argb(c['green'], '88')}",
+        f"export AMBER={argb(c['orange'])}",
+        f"export AMBER_TRANSLUCENT={argb(c['orange'], '99')}",
+        f"export CRIMSON={argb(c['red'])}",
+        f"export CRIMSON_TRANSLUCENT={argb(c['red'], '99')}",
+        f"export VIOLET={argb(c['magenta'])}",
+        f"export VIOLET_TRANSLUCENT={argb(c['magenta'], '99')}",
+        "",
+        "# Scadrial — Ruin aliases",
+        f"export RUIN_ASH={argb(c['surface'])}",
+        f"export RUIN_ASH_TRANSLUCENT={argb(c['surface'], 'bb')}",
+        f"export RUIN_BRONZE={argb(c['orange'])}",
+        f"export RUIN_BRONZE_TRANSLUCENT={argb(c['orange'], '99')}",
+        f"export RUIN_OBSIDIAN={argb(c['bg_alt'])}",
+        f"export RUIN_OBSIDIAN_TRANSLUCENT={argb(c['bg_alt'], 'bb')}",
+        f"export RUIN_MAROON={argb(c['red_bg'])}",
+        f"export RUIN_MAROON_TRANSLUCENT={argb(c['red_bg'], '99')}",
+        f"export RUIN_MIST={argb(c['overlay'])}",
+        f"export RUIN_MIST_TRANSLUCENT={argb(c['overlay'], '99')}",
+        f"export RUIN_SPIKE={argb(c['orange'])}",
+        f"export RUIN_SPIKE_TRANSLUCENT={argb(c['orange'], '99')}",
+        "",
+        "# Scadrial — Preservation aliases",
+        f"export PRES_MIST={argb(c['fg'])}",
+        f"export PRES_MIST_TRANSLUCENT={argb(c['fg'], 'aa')}",
+        f"export PRES_MIST_DIM={argb(c['fg'], '55')}",
+        f"export PRES_SILVER={argb(c['subtext'])}",
+        f"export PRES_SILVER_TRANSLUCENT={argb(c['subtext'], '99')}",
+        f"export PRES_GLACIAL={argb(c['cyan'])}",
+        f"export PRES_GLACIAL_TRANSLUCENT={argb(c['cyan'], 'bb')}",
+        f"export PRES_LAVENDER={argb(c['magenta'])}",
+        f"export PRES_LAVENDER_TRANSLUCENT={argb(c['magenta'], '99')}",
+        f"export PRES_ATIUM={argb(c['yellow'])}",
+        f"export PRES_ATIUM_TRANSLUCENT={argb(c['yellow'], '99')}",
+        f"export PRES_DEEP={argb(c['bg_alt'])}",
+        f"export PRES_DEEP_TRANSLUCENT={argb(c['bg_alt'], 'cc')}",
+        "",
+        "# Spren aliases",
+        f"export SPREN_HONOR={argb(c['blue'])}",
+        f"export SPREN_HONOR_T={argb(c['blue'], 'bb')}",
+        f"export SPREN_CRYPTIC={argb(c['magenta'])}",
+        f"export SPREN_CRYPTIC_T={argb(c['magenta'], 'bb')}",
+        f"export SPREN_CULTIVATION={argb(c['green'])}",
+        f"export SPREN_CULTIVATION_T={argb(c['green'], 'bb')}",
+        f"export SPREN_MIST={argb(c['green'])}",
+        f"export SPREN_MIST_T={argb(c['green'], 'aa')}",
+        f"export SPREN_INK={argb(c['magenta'])}",
+        f"export SPREN_INK_T={argb(c['magenta'], 'bb')}",
+        f"export SPREN_HIGH={argb(c['fg'])}",
+        f"export SPREN_HIGH_T={argb(c['fg'], 'aa')}",
+        f"export SPREN_ASH={argb(c['red'])}",
+        f"export SPREN_ASH_T={argb(c['red'], 'bb')}",
+        f"export SPREN_PEAK={argb(c['orange'])}",
+        f"export SPREN_PEAK_T={argb(c['orange'], '99')}",
+        f"export SPREN_WILL={argb(c['magenta'])}",
+        f"export SPREN_WILL_T={argb(c['magenta'], 'bb')}",
+        f"export SPREN_STORM={argb(c['muted'])}",
+        f"export SPREN_STORM_T={argb(c['muted'], 'aa')}",
+        f"export SPREN_NIGHT={argb(c['cyan'])}",
+        f"export SPREN_NIGHT_T={argb(c['cyan'], 'bb')}",
+        f"export SPREN_SIBLING={argb(c['orange'])}",
+        f"export SPREN_SIBLING_T={argb(c['orange'], 'bb')}",
+        f"export SPREN_GLORY={argb(c['yellow'])}",
+        f"export SPREN_GLORY_T={argb(c['yellow'], '99')}",
+        f"export SPREN_PAIN={argb(c['orange'])}",
+        f"export SPREN_PAIN_T={argb(c['orange'], 'bb')}",
+        f"export SPREN_FEAR={argb(c['magenta'])}",
+        f"export SPREN_FEAR_T={argb(c['magenta'], 'aa')}",
+        f"export SPREN_LOGIC={argb(c['subtext'])}",
+        f"export SPREN_LOGIC_T={argb(c['subtext'], 'aa')}",
+        "",
+        "# Sylphrena, Kaladin & House Kholin aliases",
+        f"export SYL_CYAN={argb(c['primary'])}",
+        f"export SYL_CYAN_T={argb(c['primary'], 'bb')}",
+        f"export SYL_MINT={argb(c['cyan'])}",
+        f"export SYL_MINT_T={argb(c['cyan'], 'bb')}",
+        f"export SYL_LEAF={argb(c['orange'])}",
+        f"export SYL_LEAF_T={argb(c['orange'], 'bb')}",
+        f"export SYL_ORCHID={argb(c['magenta'])}",
+        f"export SYL_ORCHID_T={argb(c['magenta'], 'bb')}",
+        f"export SYL_GLORY={argb(c['yellow'])}",
+        f"export KAL_SURGE={argb(c['blue'])}",
+        f"export KAL_COBALT={argb(c['secondary'])}",
+        f"export KAL_SPEAR={argb(c['subtext'])}",
+        f"export KAL_CHARCOAL={argb(c['surface'])}",
+        f"export KHOLIN_BLUE={argb(c['blue'])}",
+        f"export KHOLIN_ADOLIN={argb(c['yellow'])}",
+        f"export KHOLIN_JASNAH={argb(c['magenta'])}",
+        f"export KHOLIN_NAVANI={argb(c['red'])}",
+        f"export KHOLIN_DALINAR={argb(c['muted'])}",
+        "",
+        "# Functional role mappings (Sketchybar / Borders / Dinky)",
+        f"export BAR_COLOR={argb(c['bg'], 'cc')}",
+        f"export ITEM_BG_COLOR={argb(c['surface'])}",
+        f"export POPUP_BG_COLOR={argb(c['bg_alt'])}",
+        f"export ACCENT_COLOR={argb(c['primary'])}",
+        f"export ACCENT_TEXT_COLOR={argb(pill_text_on_primary)}",
+        f"export RADIANT_GOLD={argb(c['yellow'])}",
+        f"export RADIANT_PURPLE={argb(c['magenta'])}",
+        f"export RADIANT_SAPPHIRE={argb(c['primary'])}",
+        f"export RADIANT_SAPPHIRE_T={argb(c['primary'], 'bb')}",
+        f"export PILL_BORDER={argb(c['primary'], 'bb')}",
+        f"export PILL_BORDER_RUIN={argb(c['orange'], '99')}",
+        f"export PILL_BORDER_PRES={argb(c['cyan'], 'bb')}",
+        f"export RELOAD_COLOR={argb(c['red_bg'])}",
+        f"export WARN_COLOR={argb(c['yellow'])}",
+        f"export OK_COLOR={argb(c['green'])}",
+        f"export LABEL_COLOR={argb(c['fg'] if is_light else '#FFFFFF')}",
+        f"export ICON_COLOR={argb(c['fg'] if is_light else '#FFFFFF')}",
+        f"export MUSIC_ACCENT={argb(c['magenta'])}",
+        f"export MUSIC_ACCENT_T={argb(c['magenta'], 'bb')}",
+        f"export SYS_ACCENT={argb(c['cyan'])}",
+        f"export SYS_CPU_COLOR={argb(c['orange'])}",
+        f"export SYS_RAM_COLOR={argb(c['yellow'])}",
+        f"export SYS_DISK_COLOR={argb(c['subtext'])}",
+        f"export NET_ACCENT={argb(c['cyan'])}",
+        f"export NET_ACCENT_T={argb(c['cyan'], 'bb')}",
+        f"export BT_CONNECTED={argb(c['orange'])}",
+        f"export BT_IDLE={argb(c['yellow'])}",
+        f"export BATT_ACCENT={argb(c['fg'])}",
+        f"export BATT_ACCENT_T={argb(c['fg'], 'aa')}",
+        f"export CLOCK_ACCENT={argb(c['primary'])}",
+        f"export CLOCK_ACCENT_T={argb(c['primary'], 'bb')}",
+        f"export NOTIF_ACCENT={argb(c['yellow'])}",
+        f"export NOTIF_ACCENT_T={argb(c['yellow'], '99')}",
+        f"export SPACE_ACCENT={argb(c['muted'])}",
+        f"export SPACE_ACCENT_T={argb(c['muted'], 'aa')}",
+        f"export FRONTAPP_ACCENT={argb(c['blue'])}",
+        f"export FRONTAPP_ACCENT_T={argb(c['blue'], 'bb')}",
+        "",
+        "# 256-color ANSI escapes (for radiant-player & shell UIs)",
+        "export T_RESET='\\033[0m'",
+        "export T_BOLD='\\033[1m'",
+        "export T_DIM='\\033[2m'",
+        f"export T_SAPPHIRE='{ansi_esc(c['primary'])}'",
+        f"export T_HONOR_GOLD='{ansi_esc(c['yellow'])}'",
+        f"export T_EMERALD='{ansi_esc(c['green'])}'",
+        f"export T_VIOLET='{ansi_esc(c['magenta'])}'",
+        f"export T_AMBER='{ansi_esc(c['orange'])}'",
+        f"export T_CRIMSON='{ansi_esc(c['red'])}'",
+        f"export T_RUIN_MAROON='{ansi_esc(c['red'])}'",  # readable fg (not dark red_bg)
+        f"export T_RUIN_SPIKE='{ansi_esc(c['orange'])}'",
+        f"export T_RUIN_BRONZE='{ansi_esc(c['orange'])}'",
+        f"export T_RUIN_ASH='{ansi_esc(c['muted'])}'",
+        f"export T_PRES_MIST='{ansi_esc(c['fg'])}'",
+        f"export T_PRES_SILVER='{ansi_esc(c['subtext'])}'",
+        f"export T_PRES_GLACIAL='{ansi_esc(c['cyan'])}'",
+        f"export T_PRES_LAVENDER='{ansi_esc(c['magenta'])}'",
+        f"export T_PRES_ATIUM='{ansi_esc(c['yellow'])}'",
+        f"export T_SPREN_HONOR='{ansi_esc(c['blue'])}'",
+        f"export T_SPREN_CRYPTIC='{ansi_esc(c['magenta'])}'",
+        f"export T_SPREN_CULTIVATION='{ansi_esc(c['green'])}'",
+        f"export T_SPREN_WILL='{ansi_esc(c['magenta'])}'",
+        f"export T_SPREN_SIBLING='{ansi_esc(c['orange'])}'",
+        f"export T_SPREN_GLORY='{ansi_esc(c['yellow'])}'",
+        f"export T_SPREN_ASH='{ansi_esc(c['red'])}'",
+        f"export T_SPREN_STORM='{ansi_esc(c['muted'])}'",
+        f"export T_SPREN_PEAK='{ansi_esc(c['orange'])}'",
+        f"export T_SPREN_INK='{ansi_esc(c['magenta'])}'",
+        f"export T_SPREN_HIGH='{ansi_esc(c['fg'])}'",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def render_ghostty(p: dict, cfg: dict, bg_link: Path | None) -> str:
+    c = p["colors"]
+    default_op = cfg["bg_opacity_light"] if p["appearance"] == "light" else cfg["bg_opacity"]
+    op = p.get("bg_opacity", default_op)
+    search_fg = c["bg"] if contrast_ratio(c["bg"], c["yellow"]) >= 4.5 else "#FFFFFF"
+    search_sel_fg = c["bg"] if contrast_ratio(c["bg"], c["orange"]) >= 4.5 else "#FFFFFF"
+    icon_frame = "aluminum" if p["appearance"] == "light" else "plastic"
+    lines = [
+        f"# Generated by theme-switch for '{p['id']}' ({p['name']})",
+        f"background-opacity = {op}",
+        f"background = {c['bg']}",
+        f"foreground = {c['fg']}",
+        f"selection-background = {c['surface']}",
+        f"selection-foreground = {c['fg']}",
+        f"cursor-color = {c['primary']}",
+        f"split-divider-color = {c['border']}",
+        f"search-foreground = {search_fg}",
+        f"search-background = {c['yellow']}",
+        f"search-selected-foreground = {search_sel_fg}",
+        f"search-selected-background = {c['orange']}",
+        "macos-icon = custom-style",
+        f"macos-icon-frame = {icon_frame}",
+        f"macos-icon-screen-color = {c['bg']}",
+        f"macos-icon-ghost-color = {c['primary']}",
+    ]
+    if bg_link is not None:
+        default_img_op = cfg["bg_image_opacity_light"] if p["appearance"] == "light" else cfg["bg_image_opacity"]
+        img_op = p.get("bg_image_opacity", default_img_op)
+        lines.append(f"background-image = {bg_link}")
+        lines.append(f"background-image-opacity = {img_op}")
+    else:
+        lines.append("background-image =")
+    for idx, col in enumerate(ansi16(p)):
+        lines.append(f"palette = {idx}={col}")
+    return "\n".join(lines) + "\n"
+
+
+def render_tmux(p: dict) -> str:
+    c = p["colors"]
+    hi_fg = c["bg"] if contrast_ratio(c["bg"], c["primary"]) >= 4.5 else "#FFFFFF"
+    return "\n".join([
+        f"# Generated by theme-switch for '{p['id']}'",
+        f'set -g status-style "bg={c["bg_alt"]},fg={c["fg"]}"',
+        f'set -g status-left "#[bg={c["primary"]},fg={hi_fg},bold] 💠 #S #[bg={c["bg_alt"]},fg={c["primary"]}] "',
+        f'set -g window-status-format "#[fg={c["muted"]}] #I:#W "',
+        f'set -g window-status-current-format "#[bg={c["surface"]},fg={c["primary"]},bold] #I:#W "',
+        f'set -g status-right "#[fg={c["cyan"]}] #(cat /tmp/sketchybar_weather_cache 2>/dev/null | cut -d\'|\' -f2,4 | sed \'s/|/ /\') #[fg={c["muted"]}] %H:%M "',
+        f'set -g pane-border-style "fg={c["border"]}"',
+        f'set -g pane-active-border-style "fg={c["primary"]}"',
+        f'set -g message-style "bg={c["surface"]},fg={c["primary"]},bold"',
+        f'set -g mode-style "bg={c["overlay"]},fg={c["fg"]}"',
+        "",
+    ])
+
+
+def render_nvim(p: dict) -> str:
+    c = p["colors"]
+    hi_fg = c["bg"] if contrast_ratio(c["bg"], c["primary"]) >= 4.5 else "#FFFFFF"
+    sec_fg = c["bg"] if contrast_ratio(c["bg"], c["secondary"]) >= 4.5 else "#FFFFFF"
+    red_fg = c["fg"] if contrast_ratio(c["fg"], c["red_bg"]) >= 4.5 else "#FFFFFF"
+    fields = "\n".join(f'  {k} = "{v}",' for k, v in c.items())
+    return f"""-- Generated by theme-switch for '{p['id']}' ({p['name']})
+local M = {{
+  id = "{p['id']}",
+  name = "{p['name']}",
+  appearance = "{p['appearance']}",
+  colors = {{
+{fields}
+  }},
+  hi_fg = "{hi_fg}",
+  sec_fg = "{sec_fg}",
+  red_fg = "{red_fg}",
+}}
+
+function M.apply()
+  local c = M.colors
+  vim.o.background = M.appearance
+  vim.g.colors_name = "theme_format"
+  vim.g.theme_format = M
+
+  local function hl(group, spec)
+    vim.api.nvim_set_hl(0, group, spec)
+  end
+
+  -- Core UI (transparent Normal so Ghostty bg/opacity shows cleanly)
+  hl("Normal", {{ fg = c.fg, bg = "NONE" }})
+  hl("NormalNC", {{ fg = c.subtext, bg = "NONE" }})
+  hl("NormalFloat", {{ fg = c.fg, bg = c.bg_alt }})
+  hl("FloatBorder", {{ fg = c.primary, bg = c.bg_alt }})
+  hl("FloatTitle", {{ fg = c.yellow, bg = c.bg_alt, bold = true }})
+  hl("Cursor", {{ fg = M.hi_fg, bg = c.primary }})
+  hl("CursorLine", {{ bg = c.bg_alt }})
+  hl("CursorColumn", {{ bg = c.bg_alt }})
+  hl("CursorLineNr", {{ fg = c.yellow, bold = true }})
+  hl("LineNr", {{ fg = c.muted }})
+  hl("SignColumn", {{ bg = "NONE" }})
+  hl("Visual", {{ bg = c.overlay }})
+  hl("Search", {{ fg = c.bg, bg = c.yellow, bold = true }})
+  hl("IncSearch", {{ fg = M.hi_fg, bg = c.primary, bold = true }})
+  hl("MatchParen", {{ fg = c.orange, bg = c.surface, bold = true }})
+  hl("WinSeparator", {{ fg = c.border }})
+  hl("Pmenu", {{ fg = c.fg, bg = c.bg_alt }})
+  hl("PmenuSel", {{ fg = M.hi_fg, bg = c.primary, bold = true }})
+  hl("PmenuThumb", {{ bg = c.border }})
+  hl("StatusLine", {{ fg = c.fg, bg = c.surface }})
+  hl("StatusLineNC", {{ fg = c.muted, bg = c.bg_alt }})
+  hl("TabLine", {{ fg = c.muted, bg = c.bg_alt }})
+  hl("TabLineSel", {{ fg = M.hi_fg, bg = c.primary, bold = true }})
+  hl("TabLineFill", {{ bg = c.bg_alt }})
+  hl("ColorColumn", {{ bg = c.bg_alt }})
+  hl("Folded", {{ fg = c.muted, bg = c.surface }})
+
+  -- Syntax & Treesitter
+  hl("Comment", {{ fg = c.muted, italic = true }})
+  hl("Constant", {{ fg = c.orange }})
+  hl("String", {{ fg = c.green }})
+  hl("Character", {{ fg = c.green }})
+  hl("Number", {{ fg = c.orange }})
+  hl("Boolean", {{ fg = c.orange, bold = true }})
+  hl("Float", {{ fg = c.orange }})
+  hl("Identifier", {{ fg = c.fg }})
+  hl("Function", {{ fg = c.primary, bold = true }})
+  hl("Statement", {{ fg = c.magenta }})
+  hl("Conditional", {{ fg = c.magenta, italic = true }})
+  hl("Repeat", {{ fg = c.magenta, italic = true }})
+  hl("Operator", {{ fg = c.cyan }})
+  hl("Keyword", {{ fg = c.secondary, italic = true }})
+  hl("PreProc", {{ fg = c.cyan }})
+  hl("Type", {{ fg = c.yellow }})
+  hl("Special", {{ fg = c.orange }})
+  hl("Delimiter", {{ fg = c.subtext }})
+  hl("Underlined", {{ fg = c.blue, underline = true }})
+  hl("Todo", {{ fg = M.hi_fg, bg = c.yellow, bold = true }})
+  hl("Error", {{ fg = c.red, bold = true }})
+  hl("NonText", {{ fg = c.muted }})
+  hl("Whitespace", {{ fg = c.border }})
+  hl("SpecialKey", {{ fg = c.muted }})
+  hl("EndOfBuffer", {{ fg = c.border }})
+  hl("MsgArea", {{ fg = c.fg }})
+
+  -- Treesitter captures (explicitly set so dark/light live-reload never leaves stale fg)
+  hl("@variable", {{ fg = c.fg }})
+  hl("@variable.builtin", {{ fg = c.red, italic = true }})
+  hl("@variable.parameter", {{ fg = c.subtext }})
+  hl("@variable.member", {{ fg = c.blue }})
+  hl("@constant", {{ link = "Constant" }})
+  hl("@constant.builtin", {{ fg = c.orange, bold = true }})
+  hl("@string", {{ link = "String" }})
+  hl("@number", {{ link = "Number" }})
+  hl("@boolean", {{ link = "Boolean" }})
+  hl("@function", {{ link = "Function" }})
+  hl("@function.builtin", {{ fg = c.cyan, bold = true }})
+  hl("@function.method", {{ link = "Function" }})
+  hl("@keyword", {{ link = "Keyword" }})
+  hl("@keyword.conditional", {{ link = "Conditional" }})
+  hl("@keyword.repeat", {{ link = "Repeat" }})
+  hl("@operator", {{ link = "Operator" }})
+  hl("@type", {{ link = "Type" }})
+  hl("@type.builtin", {{ fg = c.yellow, italic = true }})
+  hl("@property", {{ fg = c.blue }})
+  hl("@punctuation", {{ fg = c.subtext }})
+  hl("@punctuation.bracket", {{ fg = c.subtext }})
+  hl("@punctuation.delimiter", {{ fg = c.subtext }})
+  hl("@comment", {{ link = "Comment" }})
+  hl("ErrorMsg", {{ fg = M.red_fg, bg = c.red_bg, bold = true }})
+  hl("WarningMsg", {{ fg = c.yellow, bold = true }})
+  hl("Directory", {{ fg = c.blue, bold = true }})
+  hl("Title", {{ fg = c.primary, bold = true }})
+
+  -- Diagnostics & Git
+  hl("DiagnosticError", {{ fg = c.red }})
+  hl("DiagnosticWarn", {{ fg = c.yellow }})
+  hl("DiagnosticInfo", {{ fg = c.blue }})
+  hl("DiagnosticHint", {{ fg = c.cyan }})
+  hl("DiagnosticUnderlineError", {{ undercurl = true, sp = c.red }})
+  hl("DiagnosticUnderlineWarn", {{ undercurl = true, sp = c.yellow }})
+  hl("DiagnosticUnderlineInfo", {{ undercurl = true, sp = c.blue }})
+  hl("DiagnosticUnderlineHint", {{ undercurl = true, sp = c.cyan }})
+  hl("DiffAdd", {{ fg = c.green, bg = c.bg_alt }})
+  hl("DiffChange", {{ fg = c.yellow, bg = c.bg_alt }})
+  hl("DiffDelete", {{ fg = c.red, bg = c.bg_alt }})
+  hl("DiffText", {{ fg = c.primary, bg = c.surface, bold = true }})
+  hl("GitSignsAdd", {{ fg = c.green }})
+  hl("GitSignsChange", {{ fg = c.yellow }})
+  hl("GitSignsDelete", {{ fg = c.red }})
+
+  -- Plugins
+  hl("TelescopeBorder", {{ fg = c.primary, bg = "NONE" }})
+  hl("TelescopeSelection", {{ fg = c.fg, bg = c.surface, bold = true }})
+  hl("TelescopeMatching", {{ fg = c.yellow, bold = true }})
+  hl("InclineNormal", {{ fg = c.fg, bg = c.surface, bold = true }})
+  hl("InclineNormalNC", {{ fg = c.muted, bg = c.bg_alt }})
+  hl("WhichKeyBorder", {{ fg = c.primary, bg = c.bg_alt }})
+  hl("SnacksNotifierInfo", {{ fg = c.blue, bg = c.bg_alt }})
+  hl("SnacksNotifierWarn", {{ fg = c.yellow, bg = c.bg_alt }})
+  hl("SnacksNotifierError", {{ fg = c.red, bg = c.bg_alt }})
+  hl("SnacksNotifierDebug", {{ fg = c.muted, bg = c.bg_alt }})
+  hl("SnacksNotifierTrace", {{ fg = c.magenta, bg = c.bg_alt }})
+  hl("SnacksNotifierBorderInfo", {{ fg = c.blue, bg = c.bg_alt }})
+  hl("SnacksNotifierBorderWarn", {{ fg = c.yellow, bg = c.bg_alt }})
+  hl("SnacksNotifierBorderError", {{ fg = c.red, bg = c.bg_alt }})
+  hl("SnacksNotifierBorderDebug", {{ fg = c.muted, bg = c.bg_alt }})
+  hl("SnacksNotifierBorderTrace", {{ fg = c.magenta, bg = c.bg_alt }})
+  hl("RainbowDelimiterRed", {{ fg = c.red }})
+  hl("RainbowDelimiterYellow", {{ fg = c.yellow }})
+  hl("RainbowDelimiterBlue", {{ fg = c.blue }})
+  hl("RainbowDelimiterOrange", {{ fg = c.orange }})
+  hl("RainbowDelimiterGreen", {{ fg = c.green }})
+  hl("RainbowDelimiterViolet", {{ fg = c.magenta }})
+  hl("RainbowDelimiterCyan", {{ fg = c.cyan }})
+
+  -- Terminal ANSI colors (for tabnv & Snacks terminal buffers)
+  vim.g.terminal_color_0 = c.bg
+  vim.g.terminal_color_1 = c.red
+  vim.g.terminal_color_2 = c.green
+  vim.g.terminal_color_3 = c.yellow
+  vim.g.terminal_color_4 = c.blue
+  vim.g.terminal_color_5 = c.magenta
+  vim.g.terminal_color_6 = c.cyan
+  vim.g.terminal_color_7 = c.subtext
+  vim.g.terminal_color_8 = c.muted
+  vim.g.terminal_color_9 = c.red
+  vim.g.terminal_color_10 = c.green
+  vim.g.terminal_color_11 = c.yellow
+  vim.g.terminal_color_12 = c.primary
+  vim.g.terminal_color_13 = c.magenta
+  vim.g.terminal_color_14 = c.cyan
+  vim.g.terminal_color_15 = c.fg
+end
+
+return M
+"""
+
+
+def render_yazi(p: dict) -> str:
+    c = p["colors"]
+    hi_fg = c["bg"] if contrast_ratio(c["bg"], c["primary"]) >= 4.5 else "#FFFFFF"
+    sec_fg = c["bg"] if contrast_ratio(c["bg"], c["secondary"]) >= 4.5 else "#FFFFFF"
+    ok_fg = c["bg"] if contrast_ratio(c["bg"], c["green"]) >= 4.5 else "#FFFFFF"
+    warn_fg = c["bg"] if contrast_ratio(c["bg"], c["yellow"]) >= 4.5 else "#FFFFFF"
+    err_fg = c["fg"] if contrast_ratio(c["fg"], c["red_bg"]) >= 4.5 else "#FFFFFF"
+    return f"""# Generated by theme-switch for '{p['id']}' ({p['name']})
+
+[mgr]
+cwd = {{ fg = "{c['primary']}", bold = true }}
+hovered = {{ fg = "{c['fg']}", bg = "{c['surface']}", bold = true }}
+preview_hovered = {{ bg = "{c['surface']}" }}
+find_keyword = {{ fg = "{c['yellow']}", bold = true, italic = true, underline = true }}
+find_position = {{ fg = "{c['cyan']}", bg = "reset", bold = true, italic = true }}
+marker_copied = {{ fg = "{c['green']}", bg = "{c['green']}" }}
+marker_cut = {{ fg = "{c['red']}", bg = "{c['red']}" }}
+marker_marked = {{ fg = "{c['primary']}", bg = "{c['primary']}" }}
+marker_selected = {{ fg = "{c['yellow']}", bg = "{c['yellow']}" }}
+count_copied = {{ fg = "{ok_fg}", bg = "{c['green']}" }}
+count_cut = {{ fg = "{err_fg}", bg = "{c['red_bg']}" }}
+count_selected = {{ fg = "{warn_fg}", bg = "{c['yellow']}" }}
+border_symbol = "│"
+border_style = {{ fg = "{c['border']}" }}
+
+[tabs]
+active = {{ fg = "{hi_fg}", bg = "{c['primary']}", bold = true }}
+inactive = {{ fg = "{c['muted']}", bg = "{c['bg_alt']}" }}
+
+[mode]
+normal_main = {{ fg = "{hi_fg}", bg = "{c['primary']}", bold = true }}
+normal_alt = {{ fg = "{c['primary']}", bg = "{c['bg_alt']}" }}
+select_main = {{ fg = "{sec_fg}", bg = "{c['secondary']}", bold = true }}
+select_alt = {{ fg = "{c['secondary']}", bg = "{c['bg_alt']}" }}
+unset_main = {{ fg = "{warn_fg}", bg = "{c['yellow']}", bold = true }}
+unset_alt = {{ fg = "{c['yellow']}", bg = "{c['bg_alt']}" }}
+
+[status]
+perm_sep = {{ fg = "{c['border']}" }}
+perm_type = {{ fg = "{c['blue']}" }}
+perm_read = {{ fg = "{c['yellow']}" }}
+perm_write = {{ fg = "{c['red']}" }}
+perm_exec = {{ fg = "{c['green']}" }}
+progress_label = {{ fg = "{c['fg']}", bold = true }}
+progress_normal = {{ fg = "{c['primary']}", bg = "{c['surface']}" }}
+progress_error = {{ fg = "{err_fg}", bg = "{c['red_bg']}" }}
+
+[pick]
+border = {{ fg = "{c['primary']}" }}
+active = {{ fg = "{c['yellow']}", bold = true }}
+inactive = {{}}
+
+[input]
+border = {{ fg = "{c['primary']}" }}
+title = {{ fg = "{c['yellow']}", bold = true }}
+value = {{}}
+selected = {{ reversed = true }}
+
+[cmp]
+border = {{ fg = "{c['primary']}" }}
+
+[tasks]
+border = {{ fg = "{c['primary']}" }}
+title = {{ fg = "{c['cyan']}", bold = true }}
+hovered = {{ fg = "{c['yellow']}", bold = true }}
+
+[which]
+mask = {{ bg = "{c['bg_alt']}" }}
+cand = {{ fg = "{c['primary']}" }}
+rest = {{ fg = "{c['muted']}" }}
+desc = {{ fg = "{c['subtext']}" }}
+separator = "  "
+separator_style = {{ fg = "{c['border']}" }}
+
+[help]
+on = {{ fg = "{c['yellow']}", bold = true }}
+run = {{ fg = "{c['primary']}" }}
+hovered = {{ reversed = true, bold = true }}
+footer = {{ fg = "{hi_fg}", bg = "{c['primary']}" }}
+
+[spot]
+border = {{ fg = "{c['primary']}" }}
+title = {{ fg = "{c['primary']}" }}
+tbl_col = {{ fg = "{c['cyan']}" }}
+tbl_cell = {{ fg = "{c['fg']}", bg = "{c['surface']}" }}
+
+[notify]
+title_info = {{ fg = "{c['blue']}", bold = true }}
+title_warn = {{ fg = "{c['yellow']}", bold = true }}
+title_error = {{ fg = "{c['red']}", bold = true }}
+
+[filetype]
+rules = [
+    {{ mime = "image/*", fg = "{c['magenta']}" }},
+    {{ mime = "video/*", fg = "{c['secondary']}" }},
+    {{ mime = "audio/*", fg = "{c['orange']}" }},
+    {{ mime = "application/{{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}}", fg = "{c['yellow']}" }},
+    {{ mime = "application/{{pdf,doc,rtf}}", fg = "{c['red']}" }},
+    {{ mime = "text/x-shellscript", fg = "{c['green']}" }},
+    {{ mime = "vfs/{{absent,stale}}", fg = "{c['muted']}" }},
+    {{ url = "*/", fg = "{c['blue']}" }},
+    {{ url = "*", fg = "{c['fg']}" }},
+]
+"""
+
+
+def render_rmpc(p: dict) -> str:
+    c = p["colors"]
+    hi_fg = c["bg"] if contrast_ratio(c["bg"], c["primary"]) >= 4.5 else "#FFFFFF"
+    sec_fg = c["bg"] if contrast_ratio(c["bg"], c["cyan"]) >= 4.5 else "#FFFFFF"
+    ins_fg = c["bg"] if contrast_ratio(c["bg"], c["orange"]) >= 4.5 else "#FFFFFF"
+    return f"""#![enable(implicit_some)]
+#![enable(unwrap_newtypes)]
+#![enable(unwrap_variant_newtypes)]
+// Generated by theme-switch for '{p['id']}' ({p['name']})
+(
+    default_album_art_path: None,
+    format_tag_separator: " | ",
+    browser_column_widths: [20, 38, 42],
+    background_color: None,
+    text_color: "{c['fg']}",
+    header_background_color: None,
+    modal_background_color: "{c['bg_alt']}",
+    modal_backdrop: true,
+    preview_label_style: (fg: "{c['yellow']}"),
+    preview_metadata_group_style: (fg: "{c['primary']}", modifiers: "Bold"),
+    highlighted_item_style: (fg: "{c['yellow']}", modifiers: "Bold"),
+    current_item_style: (fg: "{sec_fg}", bg: "{c['cyan']}", modifiers: "Bold"),
+    borders_style: (fg: "{c['border']}"),
+    highlight_border_style: (fg: "{c['primary']}"),
+    symbols: (
+        song: "󰎈 ",
+        dir: "󰉋 ",
+        playlist: "󰲸 ",
+        marker: "✦ ",
+        ellipsis: "...",
+        song_style: None,
+        dir_style: None,
+        playlist_style: None,
+    ),
+    level_styles: (
+        info: (fg: "{c['primary']}", bg: "{c['bg_alt']}"),
+        warn: (fg: "{c['orange']}", bg: "{c['bg_alt']}"),
+        error: (fg: "{c['red']}", bg: "{c['bg_alt']}"),
+        debug: (fg: "{c['cyan']}", bg: "{c['bg_alt']}"),
+        trace: (fg: "{c['magenta']}", bg: "{c['bg_alt']}"),
+    ),
+    progress_bar: (
+        symbols: ["┄", "┅", "━", " ", "✦"],
+        track_style: (fg: "{c['surface']}"),
+        elapsed_style: (fg: "{c['cyan']}"),
+        thumb_style: (fg: "{c['yellow']}"),
+        use_track_when_empty: true,
+    ),
+    scrollbar: (
+        symbols: ["│", "█", "▲", "▼"],
+        track_style: (fg: "{c['border']}"),
+        ends_style: (fg: "{c['border']}"),
+        thumb_style: (fg: "{c['primary']}"),
+    ),
+    tab_bar: (
+        active_style: (fg: "{hi_fg}", bg: "{c['primary']}", modifiers: "Bold"),
+        inactive_style: (fg: "{c['muted']}"),
+    ),
+    lyrics: (timestamp: false),
+    cava: (
+        bar_symbols: ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'],
+        bar_width: 1,
+        bar_spacing: 1,
+        orientation: Bottom,
+        bar_color: Gradient({{
+              0: "{c['blue']}",
+             45: "{c['cyan']}",
+             80: "{c['primary']}",
+            100: "{c['magenta']}",
+        }}),
+    ),
+    browser_song_format: [
+        (kind: Group([(kind: Property(Track)), (kind: Text(" "))])),
+        (kind: Group([(kind: Property(Artist)), (kind: Text(" - ")), (kind: Property(Title))]),
+            default: (kind: Property(Filename))),
+    ],
+    song_table_format: [
+        (prop: (kind: Property(Artist), style: (fg: "{c['blue']}"),
+            default: (kind: Text("Unknown"), style: (fg: "{c['muted']}"))),
+         label_prop: (kind: Text("Artist"), style: (fg: "{c['cyan']}")), width: "20%"),
+        (prop: (kind: Property(Title), style: (fg: "{c['fg']}"),
+            default: (kind: Property(Filename), style: (fg: "{c['muted']}"))),
+         label_prop: (kind: Text("Title"), style: (fg: "{c['cyan']}")), width: "35%"),
+        (prop: (kind: Property(Album), style: (fg: "{c['magenta']}"),
+            default: (kind: Text("Unknown Album"), style: (fg: "{c['muted']}"))),
+         label_prop: (kind: Text("Album"), style: (fg: "{c['cyan']}")), width: "30%"),
+        (prop: (kind: Property(Duration), style: (fg: "{c['orange']}"),
+            default: (kind: Text("-"), style: (fg: "{c['muted']}"))),
+         label_prop: (kind: Text("Duration"), style: (fg: "{c['cyan']}")), width: "15%", alignment: Right),
+    ],
+    layout: Split(
+        direction: Vertical,
+        panes: [
+            (size: "4", pane: Split(direction: Horizontal, panes: [
+                (size: "35", borders: "LEFT | TOP | BOTTOM", border_symbols: Inherited(parent: Rounded, bottom_left: "├"), pane: Component("header_left")),
+                (size: "100%", borders: "ALL", border_symbols: Inherited(parent: Rounded, top_left: "┬", top_right: "┬", bottom_left: "┴", bottom_right: "┴"), pane: Component("header_center")),
+                (size: "35", borders: "RIGHT | TOP | BOTTOM", border_symbols: Inherited(parent: Rounded, bottom_right: "┤"), pane: Component("header_right")),
+            ])),
+            (pane: Pane(Tabs), borders: "RIGHT | LEFT | BOTTOM", border_symbols: Rounded, size: "2"),
+            (pane: Pane(TabContent), size: "100%"),
+            (size: "3", pane: Split(direction: Horizontal, panes: [
+                (size: "12", borders: "ALL", border_symbols: Inherited(parent: Rounded, top_right: "┬", bottom_right: "┴"), pane: Component("input_mode")),
+                (size: "100%", borders: "TOP | BOTTOM | RIGHT", border_symbols: Rounded,
+                 border_title: [(kind: Text(" ")), (kind: Property(Status(QueueLength()))), (kind: Text(" songs / ")), (kind: Property(Status(QueueTimeTotal()))), (kind: Text(" total time "))],
+                 border_title_alignment: Right, pane: Component("progress_bar")),
+            ])),
+        ],
+    ),
+    components: {{
+        "state": Pane(Property(content: [
+            (kind: Text("["), style: (fg: "{c['primary']}", modifiers: "Bold")),
+            (kind: Property(Status(StateV2(playing_label: "󰐊 SURGING", paused_label: "󰏤 RESTING", stopped_label: "󰓛 STILL"))), style: (fg: "{c['primary']}", modifiers: "Bold")),
+            (kind: Text("]"), style: (fg: "{c['primary']}", modifiers: "Bold")),
+        ], align: Left)),
+        "title": Pane(Property(content: [
+            (kind: Property(Song(Title)), style: (fg: "{c['fg']}", modifiers: "Bold"),
+             default: (kind: Text("No Song"), style: (fg: "{c['muted']}", modifiers: "Bold"))),
+        ], align: Center, scroll_speed: 1)),
+        "volume": Split(direction: Horizontal, panes: [
+            (size: "1", pane: Pane(Property(content: [(kind: Text(""))]))),
+            (size: "100%", pane: Pane(Volume(kind: Slider(symbols: (filled: "━", thumb: "✦", track: "┄"))))),
+            (size: "3", pane: Pane(Property(content: [(kind: Property(Status(Volume)), style: (fg: "{c['yellow']}"))], align: Right))),
+            (size: "2", pane: Pane(Property(content: [(kind: Text("%"), style: (fg: "{c['yellow']}"))]))),
+        ]),
+        "elapsed_and_bitrate": Pane(Property(content: [
+            (kind: Property(Status(Elapsed)), style: (fg: "{c['fg']}")),
+            (kind: Text(" / "), style: (fg: "{c['muted']}")),
+            (kind: Property(Status(Duration)), style: (fg: "{c['fg']}")),
+            (kind: Group([(kind: Text(" ("), style: (fg: "{c['muted']}")), (kind: Property(Status(Bitrate)), style: (fg: "{c['orange']}")), (kind: Text(" kbps)"), style: (fg: "{c['muted']}"))])),
+        ], align: Left)),
+        "artist_and_album": Pane(Property(content: [
+            (kind: Property(Song(Artist)), style: (fg: "{c['cyan']}", modifiers: "Bold"), default: (kind: Text("Unknown"), style: (fg: "{c['muted']}", modifiers: "Bold"))),
+            (kind: Text(" - "), style: (fg: "{c['muted']}")),
+            (kind: Property(Song(Album)), style: (fg: "{c['magenta']}"), default: (kind: Text("Unknown Album"), style: (fg: "{c['muted']}"))),
+            (kind: Group([(kind: Text(" (Cover: "), style: (fg: "{c['muted']}")), (kind: Property(Song(Other("composer"))), style: (fg: "{c['orange']}")), (kind: Text(")"), style: (fg: "{c['muted']}"))])),
+        ], align: Center, scroll_speed: 1)),
+        "states": Split(direction: Horizontal, panes: [
+            (size: "1", pane: Pane(Empty())),
+            (size: "100%", pane: Pane(Property(content: [(kind: Property(Status(InputBuffer())), style: (fg: "{c['primary']}"), align: Left)]))),
+            (size: "6", pane: Pane(Property(content: [
+                (kind: Text("["), style: (fg: "{c['blue']}", modifiers: "Bold")),
+                (kind: Property(Status(RepeatV2(on_label: "z", off_label: "z", on_style: (fg: "{c['yellow']}", modifiers: "Bold"), off_style: (fg: "{c['muted']}", modifiers: "Dim"))))),
+                (kind: Property(Status(RandomV2(on_label: "x", off_label: "x", on_style: (fg: "{c['yellow']}", modifiers: "Bold"), off_style: (fg: "{c['muted']}", modifiers: "Dim"))))),
+                (kind: Property(Status(ConsumeV2(on_label: "c", off_label: "c", oneshot_label: "c", on_style: (fg: "{c['yellow']}", modifiers: "Bold"), off_style: (fg: "{c['muted']}", modifiers: "Dim"), oneshot_style: (fg: "{c['orange']}", modifiers: "Dim"))))),
+                (kind: Property(Status(SingleV2(on_label: "v", off_label: "v", oneshot_label: "v", on_style: (fg: "{c['yellow']}", modifiers: "Bold"), off_style: (fg: "{c['muted']}", modifiers: "Dim"), oneshot_style: (fg: "{c['orange']}", modifiers: "Bold"))))),
+                (kind: Text("]"), style: (fg: "{c['blue']}", modifiers: "Bold")),
+            ], align: Right))),
+        ]),
+        "input_mode": Pane(Property(content: [
+            (kind: Transform(Replace(content: (kind: Property(Status(InputMode()))), replacements: [
+                (match: "Normal", replace: (kind: Text(" NORMAL "), style: (fg: "{hi_fg}", bg: "{c['primary']}", modifiers: "Bold"))),
+                (match: "Insert", replace: (kind: Text(" INSERT "), style: (fg: "{ins_fg}", bg: "{c['orange']}", modifiers: "Bold"))),
+            ])))
+        ], align: Center)),
+        "header_left": Split(direction: Vertical, panes: [(size: "1", pane: Component("state")), (size: "1", pane: Component("elapsed_and_bitrate"))]),
+        "header_center": Split(direction: Vertical, panes: [(size: "1", pane: Component("title")), (size: "1", pane: Component("artist_and_album"))]),
+        "header_right": Split(direction: Vertical, panes: [(size: "1", pane: Component("volume")), (size: "1", pane: Component("states"))]),
+        "progress_bar": Split(direction: Horizontal, panes: [(size: "1", pane: Pane(Empty())), (size: "100%", pane: Pane(ProgressBar)), (size: "1", pane: Pane(Empty()))]),
+    }},
+)
+"""
+
+
+def render_walnut(p: dict) -> str:
+    c = p["colors"]
+    return "\n".join([
+        f"# Generated by theme-switch for '{p['id']}' ({p['name']})",
+        'name = "active"',
+        f'bg = "{c["bg_alt"]}"',
+        f'surface = "{c["surface"]}"',
+        f'border = "{c["border"]}"',
+        f'text = "{c["fg"]}"',
+        f'muted = "{c["muted"]}"',
+        f'accent = "{c["primary"]}"',
+        f'good = "{c["green"]}"',
+        f'warn = "{c["yellow"]}"',
+        f'bad = "{c["red"]}"',
+        f'income = "{c["green"]}"',
+        f'expense = "{c["red"]}"',
+        f'selection_bg = "{c["overlay"]}"',
+        "colour = true",
+        "",
+    ])
+
+
+def render_ruytdl(p: dict) -> str:
+    c = p["colors"]
+    return "\n".join([
+        f"# Generated by theme-switch for '{p['id']}' ({p['name']})",
+        f'bg_base = "{c["bg"]}"',
+        f'bg_surface = "{c["bg_alt"]}"',
+        f'bg_highlight = "{c["surface"]}"',
+        f'border = "{c["border"]}"',
+        f'border_focus = "{c["primary"]}"',
+        f'text_primary = "{c["fg"]}"',
+        f'text_muted = "{c["muted"]}"',
+        f'accent = "{c["primary"]}"',
+        f'secondary = "{c["secondary"]}"',
+        f'success = "{c["green"]}"',
+        f'warning = "{c["yellow"]}"',
+        f'danger = "{c["red"]}"',
+        "",
+    ])
+
+
+def render_cava(p: dict) -> str:
+    c = p["colors"]
+    return "\n".join([
+        f"# Generated by theme-switch for '{p['id']}'",
+        "[color]",
+        "gradient = 1",
+        f"gradient_color_1 = '{c['blue']}'",
+        f"gradient_color_2 = '{c['cyan']}'",
+        f"gradient_color_3 = '{c['green']}'",
+        f"gradient_color_4 = '{c['primary']}'",
+        f"gradient_color_5 = '{c['yellow']}'",
+        f"gradient_color_6 = '{c['magenta']}'",
+        "",
+    ])
+
+
+def render_shell_sh(p: dict, rt: Path) -> str:
+    c = p["colors"]
+    fzf_colors = ",".join([
+        f"bg+:{c['surface']}", f"fg:{c['fg']}", f"fg+:{c['fg']}",
+        f"hl:{c['yellow']}", f"hl+:{c['yellow']}", f"info:{c['cyan']}",
+        f"marker:{c['green']}", f"pointer:{c['primary']}", f"prompt:{c['primary']}",
+        f"spinner:{c['magenta']}", f"header:{c['muted']}", f"border:{c['border']}",
+        f"label:{c['subtext']}", f"query:{c['fg']}",
+    ])
+    ls_colors = ":".join([
+        f"di=1;38;5;{nearest_xterm256(c['blue'])}",
+        f"ln=38;5;{nearest_xterm256(c['cyan'])}",
+        f"ex=1;38;5;{nearest_xterm256(c['green'])}",
+        f"so=38;5;{nearest_xterm256(c['magenta'])}",
+        f"pi=38;5;{nearest_xterm256(c['yellow'])}",
+        f"bd=38;5;{nearest_xterm256(c['orange'])}",
+        f"cd=38;5;{nearest_xterm256(c['orange'])}",
+        f"*.tar=38;5;{nearest_xterm256(c['orange'])}",
+        f"*.zip=38;5;{nearest_xterm256(c['orange'])}",
+        f"*.gz=38;5;{nearest_xterm256(c['orange'])}",
+        f"*.mp3=38;5;{nearest_xterm256(c['magenta'])}",
+        f"*.flac=38;5;{nearest_xterm256(c['magenta'])}",
+        f"*.opus=38;5;{nearest_xterm256(c['magenta'])}",
+        f"*.mp4=38;5;{nearest_xterm256(c['secondary'])}",
+        f"*.mkv=38;5;{nearest_xterm256(c['secondary'])}",
+        f"*.png=38;5;{nearest_xterm256(c['cyan'])}",
+        f"*.jpg=38;5;{nearest_xterm256(c['cyan'])}",
+        f"*.pdf=38;5;{nearest_xterm256(c['red'])}",
+        f"*.md=38;5;{nearest_xterm256(c['subtext'])}",
+    ])
+    lg_base = next(
+        (cand for cand in (HOME / ".config/lazygit/config.yml", HOME / "Library/Application Support/lazygit/config.yml") if cand.exists()),
+        None,
+    )
+    lg_config = f"{lg_base},{rt / 'lazygit.yml'}" if lg_base else f"{rt / 'lazygit.yml'}"
+    return "\n".join([
+        f"# Generated by theme-switch for '{p['id']}' ({p['name']})",
+        f"export THEME_FORMAT_ID='{p['id']}'",
+        f"export THEME_FORMAT_APPEARANCE='{p['appearance']}'",
+        f"export STARSHIP_CONFIG='{rt / 'starship.toml'}'",
+        f"export LG_CONFIG_FILE='{lg_config}'",
+        f"export FZF_DEFAULT_OPTS='--extended --color={fzf_colors}'",
+        f"export LS_COLORS='{ls_colors}'",
+        "export BAT_THEME='theme-format'",
+        f"export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg={c['muted']}'",
+        "",
+    ])
+
+
+def render_delta_gitconfig(p: dict) -> str:
+    is_light = "true" if p["appearance"] == "light" else "false"
+    c = p["colors"]
+    return "\n".join([
+        f"# Generated by theme-switch for '{p['id']}'",
+        "[delta]",
+        f"    light = {is_light}",
+        "    syntax-theme = theme-format",
+        f'    line-numbers-left-style = "{c["muted"]}"',
+        f'    line-numbers-right-style = "{c["muted"]}"',
+        f'    line-numbers-plus-style = "{c["green"]}"',
+        f'    line-numbers-minus-style = "{c["red"]}"',
+        f'    file-style = "{c["primary"]} bold"',
+        f'    file-decoration-style = "{c["border"]} ul"',
+        f'    hunk-header-style = "{c["cyan"]} bold"',
+        f'    hunk-header-decoration-style = "{c["border"]} box"',
+        "",
+    ])
+
+
+def render_lazygit(p: dict) -> str:
+    c = p["colors"]
+    return "\n".join([
+        f"# Generated by theme-switch for '{p['id']}'",
+        "gui:",
+        "  theme:",
+        f'    activeBorderColor: ["{c["primary"]}", "bold"]',
+        f'    inactiveBorderColor: ["{c["border"]}"]',
+        f'    searchingActiveBorderColor: ["{c["yellow"]}", "bold"]',
+        f'    optionsTextColor: ["{c["cyan"]}"]',
+        f'    selectedLineBgColor: ["{c["surface"]}"]',
+        f'    cherryPickedCommitBgColor: ["{c["overlay"]}"]',
+        f'    cherryPickedCommitFgColor: ["{c["primary"]}"]',
+        f'    unstagedChangesColor: ["{c["red"]}"]',
+        f'    defaultFgColor: ["{c["fg"]}"]',
+        "",
+    ])
+
+
+def render_bat_tmtheme(p: dict) -> str:
+    c = p["colors"]
+    def rule(name: str, scope: str, fg: str, style: str = "") -> str:
+        style_xml = f"<key>fontStyle</key><string>{style}</string>" if style else ""
+        return (
+            f"    <dict><key>name</key><string>{name}</string>"
+            f"<key>scope</key><string>{scope}</string>"
+            f"<key>settings</key><dict><key>foreground</key><string>{fg}</string>{style_xml}</dict></dict>"
+        )
+    rules = "\n".join([
+        rule("Comment", "comment", c["muted"], "italic"),
+        rule("String", "string", c["green"]),
+        rule("Constant", "constant, constant.numeric", c["orange"]),
+        rule("Keyword", "keyword, storage", c["magenta"]),
+        rule("Function", "entity.name.function, support.function", c["primary"]),
+        rule("Type", "entity.name.type, support.type", c["yellow"]),
+        rule("Variable", "variable", c["fg"]),
+        rule("Invalid", "invalid", c["red"]),
+        rule("Heading", "markup.heading", c["blue"], "bold"),
+    ])
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key><string>theme-format</string>
+  <key>uuid</key><string>00000000-0000-0000-0000-000000000001</string>
+  <key>settings</key>
+  <array>
+    <dict>
+      <key>settings</key>
+      <dict>
+        <key>background</key><string>{c['bg']}</string>
+        <key>foreground</key><string>{c['fg']}</string>
+        <key>caret</key><string>{c['primary']}</string>
+        <key>selection</key><string>{c['surface']}</string>
+        <key>lineHighlight</key><string>{c['bg_alt']}</string>
+      </dict>
+    </dict>
+{rules}
+  </array>
+</dict>
+</plist>
+"""
+
+
+def render_starship(p: dict) -> str | None:
+    base = THEMES_DIR / "starship.base.toml"
+    if not base.is_file():
+        return None
+    c = p["colors"]
+    # Choose dark/light text for bright filled capsules (sapphire/violet/crimson)
+    dir_fg = c["bg"] if contrast_ratio(c["bg"], c["primary"]) >= 4.5 else "#FFFFFF"
+    git_fg = c["bg"] if contrast_ratio(c["bg"], c["magenta"]) >= 4.5 else "#FFFFFF"
+    err_fg = c["fg"] if contrast_ratio(c["fg"], c["red_bg"]) >= 4.5 else "#FFFFFF"
+    palette_block = "\n".join([
+        f"# Active palette injected by theme-switch ('{p['id']}')",
+        "[palettes.cosmere]",
+        f'sapphire = "{c["primary"]}"',
+        f'gold     = "{c["yellow"]}"',
+        f'emerald  = "{c["green"]}"',
+        f'violet   = "{c["magenta"]}"',
+        f'amber    = "{c["orange"]}"',
+        f'crimson  = "{c["red"]}"',
+        f'crimson_bg = "{c["red_bg"]}"',
+        f'honor    = "{c["blue"]}"',
+        f'glacial  = "{c["cyan"]}"',
+        f'lavender = "{c["secondary"]}"',
+        f'amethyst = "{c["magenta"]}"',
+        f'mist     = "{c["fg"]}"',
+        f'slate    = "{c["muted"]}"',
+        f'panel    = "{c["surface"]}"',
+        f'deep     = "{dir_fg}"',
+        f'git_fg   = "{git_fg}"',
+        f'err_fg   = "{err_fg}"',
+        "",
+    ])
+    raw = base.read_text(encoding="utf-8")
+    return raw.replace("# __THEME_FORMAT_PALETTE__", palette_block)
+
+
+def render_herdr(p: dict) -> str | None:
+    base = THEMES_DIR / "herdr.base.toml"
+    if not base.is_file():
+        return None
+    c = p["colors"]
+    block = "\n".join([
+        f"# Active palette injected by theme-switch ('{p['id']}')",
+        "[theme.custom]",
+        f'panel_bg    = "{c["bg"]}"',
+        f'surface0    = "{c["surface"]}"',
+        f'surface1    = "{c["bg_alt"]}"',
+        f'surface_dim = "{c["bg_alt"]}"',
+        f'overlay0    = "{c["border"]}"',
+        f'overlay1    = "{c["subtext"]}"',
+        f'text        = "{c["fg"]}"',
+        f'subtext0    = "{c["muted"]}"',
+        f'accent      = "{c["primary"]}"',
+        f'red         = "{c["red"]}"',
+        f'green       = "{c["green"]}"',
+        f'yellow      = "{c["yellow"]}"',
+        f'blue        = "{c["blue"]}"',
+        f'mauve       = "{c["magenta"]}"',
+        f'teal        = "{c["cyan"]}"',
+        f'peach       = "{c["orange"]}"',
+        "",
+    ])
+    return base.read_text(encoding="utf-8").replace("# __THEME_FORMAT_PALETTE__", block)
+
+
+def render_atuin(p: dict) -> str | None:
+    base = THEMES_DIR / "atuin.base.toml"
+    if not base.is_file():
+        return None
+    c = p["colors"]
+    block = "\n".join([
+        f"# Active palette injected by theme-switch ('{p['id']}')",
+        "[colors]",
+        f'tag_color = "{c["primary"]}"',
+        f'cursor_color = "{c["primary"]}"',
+        f'command_color = "{c["fg"]}"',
+        f'time_color = "{c["cyan"]}"',
+        "",
+    ])
+    return base.read_text(encoding="utf-8").replace("# __THEME_FORMAT_PALETTE__", block)
+
+
+def render_dinky(p: dict) -> str | None:
+    base = THEMES_DIR / "dinky.base.toml"
+    if not base.is_file():
+        return None
+    c = p["colors"]
+    block = "\n".join([
+        f"# Active palette injected by theme-switch ('{p['id']}')",
+        "[borders]",
+        "enabled = true",
+        "width = 3",
+        f"active-color = '{c['primary']}'",
+        f"inactive-color = '{rgba_css(c['bg_alt'], 'cc')}'",
+        "exclude-apps = [",
+        "  'com.apple.controlcenter',",
+        "  'pl.maketheweb.cleanshotx',",
+        "]",
+        "",
+    ])
+    return base.read_text(encoding="utf-8").replace("# __THEME_FORMAT_PALETTE__", block)
+
+
+def render_chrome_theme(p: dict) -> str:
+    c = p["colors"]
+    rgb = lambda k: list(hex_to_rgb(c[k]))
+    return json.dumps({
+        p["id"]: {
+            "name": p["name"],
+            "description": p["description"],
+            "colors": {
+                "frame": rgb("bg"),
+                "frame_inactive": rgb("bg_alt"),
+                "frame_incognito": rgb("bg_alt"),
+                "frame_incognito_inactive": rgb("bg"),
+                "toolbar": rgb("surface"),
+                "toolbar_text": rgb("fg"),
+                "toolbar_button_icon": rgb("primary"),
+                "tab_text": rgb("yellow"),
+                "tab_background_text": rgb("muted"),
+                "tab_background_text_inactive": rgb("muted"),
+                "background_tab": rgb("bg"),
+                "background_tab_inactive": rgb("bg_alt"),
+                "bookmark_text": rgb("subtext"),
+                "ntp_background": rgb("bg"),
+                "ntp_text": rgb("fg"),
+                "ntp_link": rgb("primary"),
+                "button_background": rgb("surface"),
+                "omnibox_background": rgb("bg_alt"),
+                "omnibox_text": rgb("fg"),
+            },
+        }
+    }, indent=2) + "\n"
+
+
+# ── Symlink wiring & live reloads ────────────────────────────────────────────
+
+def sync_symlinks(rt: Path) -> None:
+    links = [
+        (HOME / ".local/bin/cosmere_colors.sh", rt / "cosmere_colors.sh"),
+        (HOME / ".config/yazi/flavors/active.yazi", rt / "yazi.yazi"),
+        (HOME / ".config/rmpc/themes/active.ron", rt / "rmpc.ron"),
+        (HOME / ".config/walnut/themes/active.toml", rt / "walnut.toml"),
+        (HOME / ".config/cava/themes/active", rt / "cava"),
+        (HOME / ".config/bat/themes/theme-format.tmTheme", rt / "bat.tmTheme"),
+        (HOME / ".config/ruytdl-tui/themes/active.toml", rt / "ruytdl.toml"),
+    ]
+    for base_name, link in (
+        ("herdr.base.toml", HOME / ".config/herdr/config.toml"),
+        ("atuin.base.toml", HOME / ".config/atuin/config.toml"),
+        ("dinky.base.toml", HOME / ".config/dinky/dinky.toml"),
+    ):
+        if (THEMES_DIR / base_name).is_file():
+            links.append((link, rt / base_name.replace(".base.toml", ".toml")))
+    for link, target in links:
+        try:
+            ensure_symlink(link, target)
+        except Exception as e:
+            print(f"warn: symlink {link} -> {target}: {e}", file=sys.stderr)
+
+
+def run_quiet(cmd: list[str]) -> bool:
+    try:
+        res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=4)
+        return res.returncode == 0
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return False
+
+
+def reload_live_apps(p: dict) -> list[str]:
+    reloaded = []
+    if run_quiet(["pkill", "-USR2", "-x", "ghostty"]) or run_quiet(["osascript", "-e", 'tell application "Ghostty" to perform action "reload_config" on focused terminal of selected tab of front window']):
+        reloaded.append("ghostty")
+    if run_quiet(["sketchybar", "--reload"]):
+        reloaded.append("sketchybar")
+    c = p["colors"]
+    if run_quiet(["pgrep", "-x", "borders"]):
+        run_quiet([
+            "borders",
+            f"active_color={argb(c['primary'])}",
+            f"inactive_color={argb(c['bg_alt'], '44')}",
+        ])
+        reloaded.append("borders")
+    if run_quiet(["tmux", "list-sessions"]):
+        run_quiet(["tmux", "source-file", str(HOME / ".local/share/theme-format/tmux.conf")])
+        reloaded.append("tmux")
+    if (HOME / ".config/bat/themes/theme-format.tmTheme").exists():
+        # Run bat cache rebuild in background so theme switching stays snappy
+        try:
+            subprocess.Popen(
+                ["bat", "cache", "--build"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
+            reloaded.append("bat-cache(bg)")
+        except FileNotFoundError:
+            pass
+    reloaded.append("cava(live-config)/nvim(fs_event)/rmpc(hot-reload)")
+    return reloaded
+
+
+# ── Commands ─────────────────────────────────────────────────────────────────
+
+def cmd_set(theme_id: str, no_reload: bool = False) -> int:
+    cfg = load_global_cfg()
+    rt: Path = cfg["runtime_dir"]
+    rt.mkdir(parents=True, exist_ok=True)
+    p = load_palette(theme_id)
+
+    # Background image symlink (supports PNG/JPEG only per Ghostty 1.4.0 docs)
+    bg_src, bg_warn = find_bg_image(p["id"], cfg["bg_images_dir"])
+    for old in rt.glob("bg-image.*"):
+        old.unlink()
+    bg_link: Path | None = None
+    if bg_src is not None:
+        bg_link = rt / f"bg-image{bg_src.suffix.lower()}"
+        bg_link.symlink_to(bg_src)
+    elif bg_warn is not None:
+        print(
+            f"warn: '{bg_warn.name}' ignored — Ghostty 1.4.0 only supports PNG/JPEG background images.",
+            file=sys.stderr,
+        )
+
+    atomic_write(rt / "current", p["id"] + "\n")
+    atomic_write(rt / "current.json", json.dumps(p, indent=2) + "\n")
+    atomic_write(rt / "cosmere_colors.sh", render_cosmere_colors_sh(p))
+    atomic_write(rt / "ghostty.conf", render_ghostty(p, cfg, bg_link))
+    atomic_write(rt / "tmux.conf", render_tmux(p))
+    atomic_write(rt / "nvim.lua", render_nvim(p))
+    atomic_write(rt / "yazi.yazi" / "flavor.toml", render_yazi(p))
+    atomic_write(rt / "rmpc.ron", render_rmpc(p))
+    atomic_write(rt / "walnut.toml", render_walnut(p))
+    atomic_write(rt / "ruytdl.toml", render_ruytdl(p))
+    atomic_write(rt / "cava", render_cava(p))
+    atomic_write(rt / "shell.sh", render_shell_sh(p, rt))
+    atomic_write(rt / "delta.gitconfig", render_delta_gitconfig(p))
+    atomic_write(rt / "lazygit.yml", render_lazygit(p))
+    atomic_write(rt / "bat.tmTheme", render_bat_tmtheme(p))
+    atomic_write(rt / "chrome-theme.json", render_chrome_theme(p))
+
+    for renderer, out_name in (
+        (render_starship, "starship.toml"),
+        (render_herdr, "herdr.toml"),
+        (render_atuin, "atuin.toml"),
+        (render_dinky, "dinky.toml"),
+    ):
+        rendered = renderer(p)
+        if rendered is not None:
+            atomic_write(rt / out_name, rendered)
+
+    sync_symlinks(rt)
+
+    bg_note = f" (bg: {bg_src.name})" if bg_src else ""
+    print(f"Theme set: {p['name']} [{p['id']} · {p['appearance']}]{bg_note}")
+    if not no_reload:
+        reloaded = reload_live_apps(p)
+        print("Reloaded: " + ", ".join(reloaded))
+    return 0
+
+
+def cmd_check(target: str | None = None) -> int:
+    palettes = [load_palette(target)] if target else list_palettes()
+    if not palettes:
+        print("No palettes found.", file=sys.stderr)
+        return 1
+    bad_hex = 0
+    lore_fail = 0
+    classic_warn = 0
+    for p in palettes:
+        c = p["colors"]
+        missing = [k for k in REQUIRED_COLORS if k not in c]
+        invalid = [k for k, v in c.items() if not isinstance(v, str) or not HEX_RE.match(v)]
+        if missing or invalid:
+            print(f"FAIL {p['id']}: missing={missing} invalid={invalid}")
+            bad_hex += 1
+            continue
+        low = []
+        check_bgs = [c["bg"], c["bg_alt"], c["surface"]] if p["category"] == "lore" else [c["bg"]]
+        if p["category"] == "lore":
+            bg_src, _ = find_bg_image(p["id"], load_global_cfg()["bg_images_dir"])
+            if bg_src is not None:
+                try:
+                    from PIL import Image
+                    op = p.get("bg_image_opacity", 0.04 if p["appearance"] == "light" else 0.10)
+                    with Image.open(bg_src) as im:
+                        pxs = list(im.convert("RGB").resize((64, 64)).get_flattened_data())
+                        bright = max(pxs, key=lambda x: 0.2126 * x[0] + 0.7152 * x[1] + 0.0722 * x[2])
+                        dark = min(pxs, key=lambda x: 0.2126 * x[0] + 0.7152 * x[1] + 0.0722 * x[2])
+                        for px in (bright, dark):
+                            br, bg_c, bb = hex_to_rgb(c["bg"])
+                            check_bgs.append(f"#{int(round(br*(1-op)+px[0]*op)):02X}{int(round(bg_c*(1-op)+px[1]*op)):02X}{int(round(bb*(1-op)+px[2]*op)):02X}")
+                except ImportError:
+                    pass
+        for k in ("fg", "subtext", "muted", "primary", "secondary", "red", "orange", "yellow", "green", "cyan", "blue", "magenta"):
+            r = min(contrast_ratio(c[k], b) for b in check_bgs)
+            if r < 4.5:
+                low.append((k, round(r, 2)))
+        if p["category"] == "lore" and low:
+            print(f"FAIL [lore] {p['id']}: {low}")
+            lore_fail += 1
+        elif low:
+            classic_warn += 1
+            print(f"WARN [classic upstream] {p['id']}: {low}")
+    print(f"Checked {len(palettes)} palettes: bad_hex={bad_hex}, lore_failures={lore_fail}, classic_upstream_warnings={classic_warn}")
+    return 1 if (bad_hex or lore_fail) else 0
+
+
+def cmd_list() -> int:
+    for p in list_palettes():
+        print(f"{p['id']:24s}  [{p['category']:7s} · {p['appearance']:5s}]  {p['name']}")
+    return 0
+
+
+def cmd_current() -> int:
+    cur = load_global_cfg()["runtime_dir"] / "current"
+    if not cur.is_file():
+        print("(none)")
+        return 1
+    print(cur.read_text(encoding="utf-8").strip())
+    return 0
+
+
+def cmd_pick() -> int:
+    items = list_palettes()
+    if not items:
+        print("No palettes found.", file=sys.stderr)
+        return 1
+    lines = [f"{p['id']}\t[{p['category']:7s} · {p['appearance']:5s}]  {p['name']} — {p['description']}" for p in items]
+    try:
+        res = subprocess.run(
+            ["fzf", "--prompt=Theme > ", "--with-nth=1,2", "--delimiter=\t"],
+            input="\n".join(lines),
+            text=True,
+            capture_output=True,
+        )
+    except FileNotFoundError:
+        return cmd_list()
+    if res.returncode != 0 or not res.stdout.strip():
+        return 0
+    return cmd_set(res.stdout.strip().split("\t", 1)[0])
+
+
+def main(argv: list[str]) -> int:
+    if not argv:
+        return cmd_pick()
+    cmd = argv[0]
+    if cmd == "set" and len(argv) >= 2:
+        return cmd_set(argv[1], no_reload="--no-reload" in argv[2:])
+    if cmd == "init":
+        return cmd_set(load_global_cfg()["default_theme"], no_reload="--no-reload" in argv[1:])
+    if cmd == "list":
+        return cmd_list()
+    if cmd == "current":
+        return cmd_current()
+    if cmd == "check":
+        return cmd_check(argv[1] if len(argv) >= 2 else None)
+    print("Usage: theme-switch [set <id> [--no-reload] | init | list | current | check [id]]", file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

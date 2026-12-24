@@ -33,12 +33,7 @@ print(tomllib.loads(p.read_text(encoding="utf-8")).get("appearance", "dark") if 
 import json, pathlib, sys, tomllib
 cur = sys.argv[1]
 pdir = pathlib.Path.home() / ".config/themes/palettes"
-items = []
-for p in sorted(pdir.glob("*.toml")):
-    d = tomllib.loads(p.read_text(encoding="utf-8"))
-    items.append((0 if d.get("category") == "lore" else 1, d.get("appearance") == "light", d["id"]))
-items.sort()
-vals = [x[2] for x in items]
+vals = sorted((tomllib.loads(p.read_text(encoding="utf-8"))["id"] for p in pdir.glob("*.toml")), key=str.lower)
 print(json.dumps({"title": "Theme", "name": "theme", "values": vals, "default": cur if cur in vals else vals[0]}, ensure_ascii=False))
 ' "$cur")
     input_json=$("$DIALOG" --title "Theme Switcher" --titlefont "size=16,weight=bold" --appearance "$dlg_app" \

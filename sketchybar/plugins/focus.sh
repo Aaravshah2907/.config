@@ -11,6 +11,7 @@ if [ "$SENDER" = "mouse.clicked" ]; then
     sketchybar --bar color=$DEEP_NIGHT
     # Try to disable DND
     /usr/bin/shortcuts run "Turn Off Do Not Disturb" 2>/dev/null
+    sketchybar --trigger active_modes_update
     alert "🟢 Focus Mode OFF — DND disabled, you're back online." &
   else
     touch "$STATE_FILE"
@@ -20,6 +21,7 @@ if [ "$SENDER" = "mouse.clicked" ]; then
     osascript -e 'set volume with output muted' 2>/dev/null
     # Try to enable DND
     /usr/bin/shortcuts run "Turn On Do Not Disturb" 2>/dev/null
+    sketchybar --trigger active_modes_update
     alert "🔴 Focus Mode ON — Volume muted, DND enabled. Go deep." &
   fi
 fi

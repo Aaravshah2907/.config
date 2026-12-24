@@ -1,7 +1,6 @@
 source "$CONFIG_DIR/colors.sh"
 PLUGIN_DIR="$CONFIG_DIR/plugins"
 rm -f /tmp/bluetooth_pinned
-rm -f /tmp/dinky_disabled
 rm -f /tmp/aerospace_disabled
 
 # Custom Events for event-driven updates
@@ -13,13 +12,11 @@ sketchybar --add event window_focus \
            --add event window_title_change \
            --add event space_change \
            --add event app_switcher_update \
-           --add event dinky_workspace_change \
-           --add event dinky_layout_change \
-           --add event dinky_mode_changed \
            --add event space_windows_change \
            --add event aerospace_workspace_change \
            --add event aerospace_layout_change \
            --add event aerospace_mode_changed \
+           --add event active_modes_update \
            --add event hyper_mode_change \
            --add event hyper_sublayer_change
 
@@ -108,13 +105,16 @@ sketchybar --add item apple left \
            --subscribe apple mouse.exited.global \
   \
            --add item apple.lock popup.apple \
-           --set apple.lock icon=󰌾 icon.color=$SYL_CYAN label="Lock" width=220 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="pmset displaysleepnow; sketchybar --set apple popup.drawing=off" \
+           --set apple.lock icon=󰌾 icon.color=$SYL_CYAN label="Lock" width=220 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" click_script="pmset displaysleepnow; sketchybar --set apple popup.drawing=off" \
+           --subscribe apple.lock mouse.entered mouse.exited \
   \
            --add item apple.sleep popup.apple \
-           --set apple.sleep icon=󰒲 icon.color=$KAL_SURGE label="Sleep" width=220 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="pmset sleepnow; sketchybar --set apple popup.drawing=off" \
+           --set apple.sleep icon=󰒲 icon.color=$KAL_SURGE label="Sleep" width=220 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" click_script="pmset sleepnow; sketchybar --set apple popup.drawing=off" \
+           --subscribe apple.sleep mouse.entered mouse.exited \
   \
            --add item apple.restart popup.apple \
-           --set apple.restart icon=󰑓 icon.color=$SYL_LEAF label="Restart Sketchybar" width=220 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="$PLUGIN_DIR/reload.sh; sketchybar --set apple popup.drawing=off" \
+           --set apple.restart icon=󰑓 icon.color=$SYL_LEAF label="Restart Sketchybar" width=220 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" click_script="$PLUGIN_DIR/reload.sh; sketchybar --set apple popup.drawing=off" \
+           --subscribe apple.restart mouse.entered mouse.exited \
   \
   --add item guilt left \
     --set guilt update_freq=20 \
@@ -172,16 +172,24 @@ sketchybar --add item aero_root_layout left \
            --set aero_layout.header icon=󰒡 label="LAYOUT CONTROLS" width=260 align=center label.font="JetBrainsMono Nerd Font:Bold:13.0" label.color=$SYL_CYAN icon.color=$SYL_CYAN \
   \
            --add item aero_layout.horiz popup.aero_root_layout \
-           --set aero_layout.horiz icon=󰒡 icon.color=$KAL_SURGE label="Horizontal Split (Ctrl+Alt+B)" width=260 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="aerospace layout horizontal; sketchybar --set aero_root_layout popup.drawing=off --trigger aerospace_layout_change" \
+           --set aero_layout.horiz icon=󰒡 icon.color=$KAL_SURGE label="Horizontal Split (Ctrl+Alt+B)" width=260 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" click_script="aerospace layout horizontal; sketchybar --set aero_root_layout popup.drawing=off --trigger aerospace_layout_change" \
+           --subscribe aero_layout.horiz mouse.entered mouse.exited \
   \
            --add item aero_layout.vert popup.aero_root_layout \
-           --set aero_layout.vert icon=󰕰 icon.color=$SYL_MINT label="Vertical Split (Ctrl+Alt+V)" width=260 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="aerospace layout vertical; sketchybar --set aero_root_layout popup.drawing=off --trigger aerospace_layout_change" \
+           --set aero_layout.vert icon=󰕰 icon.color=$SYL_MINT label="Vertical Split (Ctrl+Alt+V)" width=260 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" click_script="aerospace layout vertical; sketchybar --set aero_root_layout popup.drawing=off --trigger aerospace_layout_change" \
+           --subscribe aero_layout.vert mouse.entered mouse.exited \
   \
            --add item aero_layout.accordion popup.aero_root_layout \
-           --set aero_layout.accordion icon=󰓩 icon.color=$SYL_ORCHID label="Toggle Accordion (Alt+.)" width=260 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="aerospace layout tiles accordion; sketchybar --set aero_root_layout popup.drawing=off --trigger aerospace_layout_change" \
+           --set aero_layout.accordion icon=󰓩 icon.color=$SYL_ORCHID label="Toggle Accordion (Alt+.)" width=260 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" click_script="aerospace layout tiles accordion; sketchybar --set aero_root_layout popup.drawing=off --trigger aerospace_layout_change" \
+           --subscribe aero_layout.accordion mouse.entered mouse.exited \
+  \
+           --add item aero_layout.float popup.aero_root_layout \
+           --set aero_layout.float icon=󰖲 icon.color=$SYL_ORCHID label="Toggle Float (Ctrl+Alt+T)" width=260 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" click_script="aerospace layout floating tiling; sketchybar --set aero_root_layout popup.drawing=off --trigger aerospace_layout_change" \
+           --subscribe aero_layout.float mouse.entered mouse.exited \
   \
            --add item aero_layout.balance popup.aero_root_layout \
-           --set aero_layout.balance icon=󰓢 icon.color=$SYL_GLORY label="Balance Window Sizes (Ctrl+Alt+E)" width=260 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="aerospace balance-sizes; sketchybar --set aero_root_layout popup.drawing=off"
+           --set aero_layout.balance icon=󰓢 icon.color=$SYL_GLORY label="Balance Window Sizes (Ctrl+Alt+E)" width=260 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" click_script="aerospace balance-sizes; sketchybar --set aero_root_layout popup.drawing=off" \
+           --subscribe aero_layout.balance mouse.entered mouse.exited
 
 sketchybar --add bracket aero.pill aero_toggle aero_root_layout \
            --set aero.pill background.color=$BAR_COLOR \
@@ -613,31 +621,6 @@ sketchybar --add item ntfy right \
                    background.color=$DEEP_SAPPHIRE background.corner_radius=8 background.height=26 background.drawing=on \
                    click_script="SENDER=mouse.clicked NAME=ntfy $PLUGIN_DIR/ntfy.sh"
 
-# Slack Notifications: Cryptic Whispers
-# sketchybar --add item slack right \
-#            --set slack update_freq=300 \
-#                         icon=󰒱 \
-#                         icon.color=$SPREN_CRYPTIC \
-#                         label.drawing=off \
-#                         script="$PLUGIN_DIR/slack.sh" \
-#                         click_script="sketchybar --set slack popup.drawing=toggle" \
-#                         popup.align=right \
-#            --subscribe slack mouse.clicked mouse.exited.global \
-#   \
-#            --add item slack.header popup.slack \
-#            --set slack.header label.font="JetBrainsMono Nerd Font:Bold:14.0" click_script="open -a Slack" \
-#   \
-#            --add item slack.status popup.slack \
-#            --add item slack.dnd popup.slack \
-#            --add item slack.unreads popup.slack \
-#            --add item slack.mentions popup.slack \
-#   \
-#            --add item slack.ch1 popup.slack \
-#            --add item slack.ch2 popup.slack \
-#            --add item slack.ch3 popup.slack \
-#            --add item slack.ch4 popup.slack \
-#            --add item slack.ch5 popup.slack
-# 
 # Bluetooth: Spiritweb
 sketchybar --add item bluetooth right \
            --set bluetooth update_freq=60 \
@@ -770,33 +753,6 @@ sketchybar --add item volume_icon right \
                              background.corner_radius=12 \
                              background.drawing=on
 
-# Notification: Spren Message
-# sketchybar --add item notif right \
-#            --set notif update_freq=30 \
-#                        padding_left=8 \
-#                        padding_right=8 \
-#                        script="$PLUGIN_DIR/notif.sh" \
-#                        popup.align=right \
-#                        popup.y_offset=12 \
-#            --subscribe notif mouse.entered mouse.exited \
-#   \
-#            --add bracket notif.pill notif \
-#            --set notif.pill background.color=$BAR_COLOR \
-#                            background.border_color=$NOTIF_ACCENT_T \
-#                            background.borderWidth=1 \
-#                            background.corner_radius=10 \
-#                            background.drawing=on \
-#   \
-#            --add item notif.messages popup.notif \
-#            --set notif.messages icon=󰍦 \
-#                                icon.color=$NOTIF_ACCENT \
-#                                label.color=$WHITE \
-#                                label.font="JetBrainsMono Nerd Font:Bold:14.0" \
-#   \
-#            --add item notif.mail popup.notif \
-#            --set notif.mail icon=󰇮 \
-#                             icon.color=$PRES_GLACIAL \
-#                             label.color=$WHITE \
 # Utilities Menu
 sketchybar --add item utilities right \
            --set utilities icon=󰔡 \
@@ -818,20 +774,33 @@ sketchybar --add item utilities right \
                               script="$PLUGIN_DIR/focus.sh" \
            --subscribe utilities.focus mouse.clicked
 
-# Upcoming Meeting Alert
-#sketchybar --add item upcoming_alert right \
-#           --set upcoming_alert update_freq=120 \
-#                                icon=󰃭 \
-#                                icon.color=$SPREN_GLORY \
-#                                label.color=$SPREN_GLORY \
-#                                drawing=off \
-#                                script="$PLUGIN_DIR/upcoming.sh"
+# Active-only Mode Badges (visible only while Caffeine or Focus Mode is ON)
+sketchybar --add item caffeine_badge right \
+           --set caffeine_badge icon=󰅶 icon.color=$HONOR_GOLD label.drawing=off drawing=off \
+                                script="$PLUGIN_DIR/active_modes.sh" update_freq=30 \
+                                click_script="$PLUGIN_DIR/caffeine.sh click" \
+           --subscribe caffeine_badge active_modes_update mouse.clicked \
+  \
+           --add item focus_badge right \
+           --set focus_badge icon=󰈉 icon.color=$RUIN_MAROON label.drawing=off drawing=off \
+                             click_script="SENDER=mouse.clicked $PLUGIN_DIR/focus.sh" \
+           --subscribe focus_badge mouse.clicked
 
-# RunCat
-#sketchybar --add item runcat right \
-#           --set runcat icon.font="Hack Nerd Font:Bold:18.0" \
-#                        icon.color=$WHITE \
-#                        label.drawing=off
+# Local Dev Server / Port Watcher (appears only when dev ports are listening)
+sketchybar --add item dev_ports right \
+           --set dev_ports icon=󰒍 icon.color=$SYL_MINT label="0" label.color=$WHITE \
+                           drawing=off update_freq=10 popup.align=right \
+                           script="$PLUGIN_DIR/dev_ports.sh" \
+           --subscribe dev_ports mouse.clicked mouse.exited.global \
+  \
+           --add item dev_ports.header popup.dev_ports \
+           --set dev_ports.header icon=󰒍 label="DEV SERVERS" width=230 align=center label.font="JetBrainsMono Nerd Font:Bold:12.0" icon.color=$SYL_MINT label.color=$SYL_MINT \
+  \
+           --add item dev_ports.slot1 popup.dev_ports --set dev_ports.slot1 drawing=off icon=󰖟 icon.color=$KAL_SURGE width=230 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" --subscribe dev_ports.slot1 mouse.entered mouse.exited \
+           --add item dev_ports.slot2 popup.dev_ports --set dev_ports.slot2 drawing=off icon=󰖟 icon.color=$KAL_SURGE width=230 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" --subscribe dev_ports.slot2 mouse.entered mouse.exited \
+           --add item dev_ports.slot3 popup.dev_ports --set dev_ports.slot3 drawing=off icon=󰖟 icon.color=$KAL_SURGE width=230 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" --subscribe dev_ports.slot3 mouse.entered mouse.exited \
+           --add item dev_ports.slot4 popup.dev_ports --set dev_ports.slot4 drawing=off icon=󰖟 icon.color=$KAL_SURGE width=230 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" --subscribe dev_ports.slot4 mouse.entered mouse.exited \
+           --add item dev_ports.slot5 popup.dev_ports --set dev_ports.slot5 drawing=off icon=󰖟 icon.color=$KAL_SURGE width=230 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" --subscribe dev_ports.slot5 mouse.entered mouse.exited
 
 # Drawer
 sketchybar --add item drawer right \
@@ -922,6 +891,9 @@ sketchybar --add item audio_toggle right \
            --subscribe audio_toggle mouse.clicked
 
 # Theme Picker (hidden in drawer by default; popup matches weather widget)
+ACTIVE_THEME_ID=$(cat "$HOME/.local/share/theme-format/current" 2>/dev/null | tr -d '[:space:]')
+[ -z "$ACTIVE_THEME_ID" ] && ACTIVE_THEME_ID="kaladin-sylphrena"
+
 sketchybar --add item theme_picker right \
            --set theme_picker icon=󰔎 \
                               icon.color=$SYL_ORCHID \
@@ -933,25 +905,31 @@ sketchybar --add item theme_picker right \
            --subscribe theme_picker mouse.exited.global \
   \
            --add item theme_picker.current popup.theme_picker \
-           --set theme_picker.current icon=󰏘 icon.color=$SYL_CYAN width=250 align=center padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on label="Active: kaladin-sylphrena" label.color=$WHITE label.font="JetBrainsMono Nerd Font:Bold:13.0" \
+           --set theme_picker.current icon=󰏘 icon.color=$SYL_CYAN width=250 align=center padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on label="Active: $ACTIVE_THEME_ID" label.color=$WHITE label.font="JetBrainsMono Nerd Font:Bold:13.0" \
   \
            --add item theme_picker.fzf popup.theme_picker \
-           --set theme_picker.fzf icon=󰍉 icon.color=$HONOR_GOLD width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on label="Browse All 62 Themes..." click_script="$PLUGIN_DIR/theme_picker.sh pick" \
+           --set theme_picker.fzf icon=󰍉 icon.color=$HONOR_GOLD width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on label="Browse All 62 Themes..." script="$PLUGIN_DIR/popup_hover.sh" click_script="$PLUGIN_DIR/theme_picker.sh pick" \
+           --subscribe theme_picker.fzf mouse.entered mouse.exited \
   \
            --add item theme_picker.toggle_mode popup.theme_picker \
-           --set theme_picker.toggle_mode icon=󰔎 icon.color=$SYL_MINT width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on label="Toggle Dark / Light" click_script="$PLUGIN_DIR/theme_picker.sh toggle_mode" \
+           --set theme_picker.toggle_mode icon=󰔎 icon.color=$SYL_MINT width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on label="Toggle Dark / Light" script="$PLUGIN_DIR/popup_hover.sh" click_script="$PLUGIN_DIR/theme_picker.sh toggle_mode" \
+           --subscribe theme_picker.toggle_mode mouse.entered mouse.exited \
   \
            --add item theme_picker.kaladin popup.theme_picker \
-           --set theme_picker.kaladin icon=󰈸 icon.color=$SYL_CYAN width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on label="Kaladin & Sylphrena" click_script="$PLUGIN_DIR/theme_picker.sh set kaladin-sylphrena" \
+           --set theme_picker.kaladin icon=󰈸 icon.color=$SYL_CYAN width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on label="Kaladin & Sylphrena" script="$PLUGIN_DIR/popup_hover.sh" click_script="$PLUGIN_DIR/theme_picker.sh set kaladin-sylphrena" \
+           --subscribe theme_picker.kaladin mouse.entered mouse.exited \
   \
            --add item theme_picker.stormlight popup.theme_picker \
-           --set theme_picker.stormlight icon=󰖝 icon.color=$KAL_SURGE width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on label="Stormlight Archive" click_script="$PLUGIN_DIR/theme_picker.sh set stormlight-archive" \
+           --set theme_picker.stormlight icon=󰖝 icon.color=$KAL_SURGE width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on label="Stormlight Archive" script="$PLUGIN_DIR/popup_hover.sh" click_script="$PLUGIN_DIR/theme_picker.sh set stormlight-archive" \
+           --subscribe theme_picker.stormlight mouse.entered mouse.exited \
   \
            --add item theme_picker.mistborn popup.theme_picker \
-           --set theme_picker.mistborn icon=󰖑 icon.color=$PRES_SILVER width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on label="Mistborn" click_script="$PLUGIN_DIR/theme_picker.sh set mistborn" \
+           --set theme_picker.mistborn icon=󰖑 icon.color=$PRES_SILVER width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on label="Mistborn" script="$PLUGIN_DIR/popup_hover.sh" click_script="$PLUGIN_DIR/theme_picker.sh set mistborn" \
+           --subscribe theme_picker.mistborn mouse.entered mouse.exited \
   \
            --add item theme_picker.dune popup.theme_picker \
-           --set theme_picker.dune icon=󰆧 icon.color=$SYL_LEAF width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on label="Dune (Arrakis)" click_script="$PLUGIN_DIR/theme_picker.sh set dune"
+           --set theme_picker.dune icon=󰆧 icon.color=$SYL_LEAF width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on label="Dune (Arrakis)" script="$PLUGIN_DIR/popup_hover.sh" click_script="$PLUGIN_DIR/theme_picker.sh set dune" \
+           --subscribe theme_picker.dune mouse.entered mouse.exited
 
 # Trash Purger
 sketchybar --add item trash right \
@@ -1002,7 +980,7 @@ sketchybar --add item battery_saver right \
            --subscribe battery_saver mouse.clicked
 
 # Reorder right items logically (first is rightmost)
-sketchybar --reorder battery_saver volume volume_icon audio_toggle battery bluetooth control_center net_speed warp bwifi drawer theme_picker sysmon pomodoro cpkb mic bitwarden clipboard trash ntfy github utilities clock
+sketchybar --reorder battery_saver volume volume_icon audio_toggle battery bluetooth control_center net_speed warp bwifi caffeine_badge focus_badge dev_ports drawer theme_picker sysmon pomodoro cpkb mic bitwarden clipboard trash ntfy github utilities clock
 ##### Finalize #####
 sketchybar --update
 sketchybar --trigger space_windows_change
@@ -1011,8 +989,5 @@ sketchybar --trigger wifi_change
 sketchybar --trigger media_change
 sketchybar --trigger app_switcher_update
 sketchybar --trigger window_focus
-
-# Run scripts once on startup/reload to populate values immediately
-#pkill -f runcat.sh
-#NAME=runcat $PLUGIN_DIR/runcat.sh &
+sketchybar --trigger active_modes_update
 

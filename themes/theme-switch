@@ -1424,12 +1424,12 @@ def cmd_set(theme_id: str, no_reload: bool = False, skip_macos: bool = False) ->
     bg_note = f" (bg: {bg_src.name})" if bg_src else ""
     print(f"Theme set: {p['name']} [{p['id']} · {p['appearance']}]{bg_note}")
     if not no_reload:
-        reloaded = reload_live_apps(p)
-        print("Reloaded: " + ", ".join(reloaded))
         if not skip_macos:
             synced = sync_macos(p, cfg)
             if synced:
                 print("macOS: " + ", ".join(synced))
+        reloaded = reload_live_apps(p)
+        print("Reloaded: " + ", ".join(reloaded))
     return 0
 
 

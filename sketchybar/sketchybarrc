@@ -1,3 +1,14 @@
+# Ensure overlapping `sketchybar --reload` calls cannot interleave sketchybarrc
+SKETCHYBARRC_PIDFILE="/tmp/sketchybarrc.pid"
+if [ -f "$SKETCHYBARRC_PIDFILE" ]; then
+  OLD_PID=$(cat "$SKETCHYBARRC_PIDFILE" 2>/dev/null)
+  if [ -n "$OLD_PID" ] && [ "$OLD_PID" != "$$" ] && kill -0 "$OLD_PID" 2>/dev/null; then
+    kill -TERM "$OLD_PID" 2>/dev/null || true
+    sleep 0.1
+  fi
+fi
+echo "$$" > "$SKETCHYBARRC_PIDFILE"
+
 source "$CONFIG_DIR/colors.sh"
 PLUGIN_DIR="$CONFIG_DIR/plugins"
 rm -f /tmp/bluetooth_pinned

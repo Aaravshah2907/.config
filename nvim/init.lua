@@ -103,7 +103,7 @@ vim.opt.termguicolors = true
 do
 	local rt_dir = vim.fn.expand("~/.local/share/theme-format")
 	local theme_file = rt_dir .. "/nvim.lua"
-	local last_id = nil
+	local last_id = vim.g.theme_format and vim.g.theme_format.id or nil
 	local function maybe_reload()
 		if vim.fn.filereadable(theme_file) ~= 1 then return end
 		local ok, mod = pcall(dofile, theme_file)
@@ -112,15 +112,20 @@ do
 			if vim.g.colors_name == "theme_format" or vim.g.colors_name == nil then
 				mod.apply()
 				vim.api.nvim_exec_autocmds("ColorScheme", { modeline = false })
+				vim.cmd("redraw!")
 			end
 		end
 	end
-	vim.api.nvim_create_autocmd("FocusGained", { callback = maybe_reload })
+	vim.api.nvim_create_autocmd({ "FocusGained", "VimResume" }, { callback = maybe_reload })
 	if vim.uv and vim.uv.new_fs_event and vim.fn.isdirectory(rt_dir) == 1 then
 		local handle = vim.uv.new_fs_event()
 		if handle then
+			-- Store globally so LuaJIT GC cannot collect the fs_event watcher
+			_G._theme_format_watcher = handle
 			handle:start(rt_dir, {}, vim.schedule_wrap(function(_, filename)
-				if filename == "nvim.lua" then maybe_reload() end
+				if not filename or filename == "nvim.lua" or filename == "current" then
+					maybe_reload()
+				end
 			end))
 		end
 	end

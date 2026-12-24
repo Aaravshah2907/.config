@@ -77,6 +77,59 @@ def nearest_xterm256(h: str) -> int:
     return best_i
 
 
+MACOS_ACCENTS: tuple[tuple[int, tuple[int, int, int]], ...] = (
+    (-1, (142, 142, 147)),  # Graphite
+    (0, (255, 59, 48)),     # Red
+    (1, (255, 149, 0)),     # Orange
+    (2, (255, 204, 0)),     # Yellow
+    (3, (52, 199, 89)),     # Green
+    (4, (0, 122, 255)),     # Blue
+    (5, (175, 82, 222)),    # Purple
+    (6, (255, 45, 85)),     # Pink
+)
+
+
+def nearest_macos_accent(p: dict) -> int:
+    """Return explicit palette macos_accent or closest Apple preset (-1..6) to primary."""
+    if "macos_accent" in p:
+        return int(p["macos_accent"])
+    r, g, b = hex_to_rgb(p["colors"]["primary"])
+    return min(
+        MACOS_ACCENTS,
+        key=lambda item: (r - item[1][0]) ** 2 + (g - item[1][1]) ** 2 + (b - item[1][2]) ** 2,
+    )[0]
+
+
+def blend_hex(a: str, b: str, t: float) -> str:
+    ar, ag, ab = hex_to_rgb(a)
+    br, bg, bb = hex_to_rgb(b)
+    return f"#{int(round(ar + (br - ar) * t)):02X}{int(round(ag + (bg - ag) * t)):02X}{int(round(ab + (bb - ab) * t)):02X}"
+
+
+def pick_highlight_hex(p: dict) -> str:
+    """Pick a readable macOS selection highlight color against light/dark system text."""
+    c = p["colors"]
+    is_light = p["appearance"] == "light"
+    text_hex = "#000000" if is_light else "#FFFFFF"
+    for key in ("primary", "secondary", "blue"):
+        if contrast_ratio(text_hex, c[key]) >= 3.0:
+            return c[key]
+    # Soften toward surface/bg_alt so selected text remains legible
+    anchor = c["surface"] if is_light else c["bg_alt"]
+    best = c["primary"]
+    for step in range(1, 14):
+        cand = blend_hex(c["primary"], anchor, step * 0.05)
+        best = cand
+        if contrast_ratio(text_hex, cand) >= 3.0:
+            return cand
+    return best
+
+
+def rgb_floats(h: str) -> str:
+    r, g, b = hex_to_rgb(h)
+    return f"{r / 255.0:.6f} {g / 255.0:.6f} {b / 255.0:.6f}"
+
+
 def ansi_esc(h: str) -> str:
     return f"\\033[38;5;{nearest_xterm256(h)}m"
 
@@ -136,10 +189,20 @@ def load_global_cfg() -> dict:
         "bg_image_opacity_light": 0.04,
         "bg_images_dir": str(HOME / ".config/bg-images"),
         "runtime_dir": str(HOME / ".local/share/theme-format"),
+        "macos": {
+            "sync_appearance": True,
+            "sync_highlight": True,
+            "sync_accent": True,
+            "restart_ui": True,
+        },
     }
     if GLOBAL_CFG_PATH.is_file():
         with GLOBAL_CFG_PATH.open("rb") as f:
-            defaults.update(tomllib.load(f))
+            loaded = tomllib.load(f)
+        macos_override = loaded.pop("macos", None)
+        defaults.update(loaded)
+        if isinstance(macos_override, dict):
+            defaults["macos"].update(macos_override)
     defaults["bg_images_dir"] = Path(os.path.expanduser(defaults["bg_images_dir"]))
     defaults["runtime_dir"] = Path(os.path.expanduser(defaults["runtime_dir"]))
     return defaults
@@ -1272,9 +1335,44 @@ def reload_live_apps(p: dict) -> list[str]:
     return reloaded
 
 
+def sync_macos(p: dict, cfg: dict) -> list[str]:
+    """Sync macOS appearance, highlight color, and accent color when enabled."""
+    m = cfg.get("macos", {})
+    synced: list[str] = []
+    if m.get("sync_appearance", False):
+        run_quiet(["defaults", "write", "-g", "AppleInterfaceStyleSwitchesAutomatically", "-bool", "false"])
+        dark = "true" if p["appearance"] == "dark" else "false"
+        if run_quiet([
+            "osascript",
+            "-e",
+            f'tell application "System Events" to tell appearance preferences to set dark mode to {dark}',
+        ]):
+            synced.append(f"appearance({p['appearance']})")
+    if m.get("sync_highlight", False):
+        hl_hex = pick_highlight_hex(p)
+        if run_quiet([
+            "defaults",
+            "write",
+            "-g",
+            "AppleHighlightColor",
+            "-string",
+            f"{rgb_floats(hl_hex)} Custom",
+        ]):
+            synced.append("highlight")
+    if m.get("sync_accent", False):
+        acc = nearest_macos_accent(p)
+        if run_quiet(["defaults", "write", "-g", "AppleAccentColor", "-int", str(acc)]):
+            synced.append(f"accent({acc})")
+    if m.get("restart_ui", False) and (m.get("sync_accent", False) or m.get("sync_highlight", False)):
+        for proc in ("Finder", "Dock", "SystemUIServer"):
+            run_quiet(["killall", proc])
+        synced.append("ui-refresh")
+    return synced
+
+
 # ── Commands ─────────────────────────────────────────────────────────────────
 
-def cmd_set(theme_id: str, no_reload: bool = False) -> int:
+def cmd_set(theme_id: str, no_reload: bool = False, skip_macos: bool = False) -> int:
     cfg = load_global_cfg()
     rt: Path = cfg["runtime_dir"]
     rt.mkdir(parents=True, exist_ok=True)
@@ -1328,6 +1426,10 @@ def cmd_set(theme_id: str, no_reload: bool = False) -> int:
     if not no_reload:
         reloaded = reload_live_apps(p)
         print("Reloaded: " + ", ".join(reloaded))
+        if not skip_macos:
+            synced = sync_macos(p, cfg)
+            if synced:
+                print("macOS: " + ", ".join(synced))
     return 0
 
 
@@ -1418,16 +1520,24 @@ def main(argv: list[str]) -> int:
         return cmd_pick()
     cmd = argv[0]
     if cmd == "set" and len(argv) >= 2:
-        return cmd_set(argv[1], no_reload="--no-reload" in argv[2:])
+        return cmd_set(
+            argv[1],
+            no_reload="--no-reload" in argv[2:],
+            skip_macos="--no-macos" in argv[2:],
+        )
     if cmd == "init":
-        return cmd_set(load_global_cfg()["default_theme"], no_reload="--no-reload" in argv[1:])
+        return cmd_set(
+            load_global_cfg()["default_theme"],
+            no_reload="--no-reload" in argv[1:],
+            skip_macos=True,
+        )
     if cmd == "list":
         return cmd_list()
     if cmd == "current":
         return cmd_current()
     if cmd == "check":
         return cmd_check(argv[1] if len(argv) >= 2 else None)
-    print("Usage: theme-switch [set <id> [--no-reload] | init | list | current | check [id]]", file=sys.stderr)
+    print("Usage: theme-switch [set <id> [--no-reload] [--no-macos] | init | list | current | check [id]]", file=sys.stderr)
     return 2
 
 

@@ -14,3 +14,9 @@ bg_images_dir = "~/.config/bg-images"
 
 # Runtime hub (outside git — switching themes never modifies ~/.config)
 runtime_dir = "~/.local/share/theme-format"
+
+[macos]
+sync_appearance = true      # Light/Dark mode via osascript + disable auto-switch
+sync_highlight = true       # Smart contrast-checked AppleHighlightColor
+sync_accent = true          # Nearest AppleAccentColor preset (or palette macos_accent)
+restart_ui = true           # Quietly restart Finder, Dock, SystemUIServer after accent change

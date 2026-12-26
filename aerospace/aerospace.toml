@@ -6,6 +6,9 @@
 # Fallback value (if you omit the key): config-version = 1
 config-version = 2
 
+# Temporary: experimental macOS native tabs support (requires AeroSpace restart)
+experimental-native-tabs = true
+
 # You can use it to add commands that run after AeroSpace startup.
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
 after-startup-command = ['exec-and-forget ~/.config/borders/bordersrc']

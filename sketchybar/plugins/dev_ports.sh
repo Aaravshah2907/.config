@@ -12,7 +12,7 @@ if [ "$SENDER" = "mouse.clicked" ]; then
 fi
 
 # Watch common local dev server ports
-PORTS="3000,3001,4000,5173,8000,8080,8888"
+PORTS="3000,3001,4000,5173,6262,6263,8000,8080,8888"
 ENTRIES=$(lsof -nP -iTCP:"$PORTS" -sTCP:LISTEN 2>/dev/null | awk 'NR>1 {
   split($9, a, ":");
   port = a[length(a)];

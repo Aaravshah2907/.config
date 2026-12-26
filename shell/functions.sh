@@ -528,18 +528,30 @@ alias cts='cosmere_theme sylphrena'
 
 # --- BookOrbit On-Demand Launcher ---
 bookorbit() {
-    echo "🚀 Starting background services (PostgreSQL & Redis)..."
-    /opt/homebrew/bin/brew services start postgresql@17
-    /opt/homebrew/bin/brew services start redis
+    if [ ! -d "$HOME/bookorbit" ]; then
+        echo "❌ BookOrbit directory not found at $HOME/bookorbit"
+        return 1
+    fi
 
-    # Stop services on exit/Ctrl+C
-    trap '/opt/homebrew/bin/brew services stop postgresql@17 >/dev/null 2>&1; /opt/homebrew/bin/brew services stop redis >/dev/null 2>&1; echo "\n🛑 Stopped background services (PostgreSQL & Redis)."' EXIT INT TERM
+    setopt localtraps
+    local pg_bin="/opt/homebrew/opt/postgresql@17/bin"
+
+    echo "🚀 Starting background services (PostgreSQL & Redis)..."
+    "$pg_bin/pg_isready" -h localhost -p 5432 >/dev/null 2>&1 || /opt/homebrew/bin/brew services start postgresql@17
+    /opt/homebrew/bin/redis-cli ping >/dev/null 2>&1 || /opt/homebrew/bin/brew services start redis
+
+    trap '/opt/homebrew/bin/brew services stop postgresql@17 >/dev/null 2>&1; /opt/homebrew/opt/postgresql@17/bin/pg_ctl -D /opt/homebrew/var/postgresql@17 stop >/dev/null 2>&1; /opt/homebrew/bin/brew services stop redis >/dev/null 2>&1; echo "\n🛑 Stopped background services (PostgreSQL & Redis)."' EXIT INT TERM
+
+    local retries=20
+    until "$pg_bin/pg_isready" -h localhost -p 5432 >/dev/null 2>&1; do
+        ((retries--)) || { echo "❌ PostgreSQL failed to become ready"; return 1; }
+        sleep 0.5
+    done
+
+    "$pg_bin/psql" -h localhost -p 5432 -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='bookorbit'" | grep -q 1 \
+        || "$pg_bin/createdb" -h localhost -p 5432 bookorbit
 
     echo "📚 Starting BookOrbit..."
-    if [ -d "$HOME/bookorbit" ]; then
-        cd "$HOME/bookorbit" && /opt/homebrew/bin/pnpm run dev
-    else
-        echo "❌ BookOrbit directory not found at $HOME/bookorbit"
-    fi
+    (cd "$HOME/bookorbit" && /opt/homebrew/bin/pnpm --filter server db:migrate && /opt/homebrew/bin/pnpm run dev)
 }
 

@@ -1015,7 +1015,7 @@ sketchybar --reorder battery_saver volume volume_icon audio_toggle battery bluet
 # Adjust AeroSpace gaps when display resolution changes
 sketchybar --add item aerospace_gaps left \
            --set aerospace_gaps drawing=off \
-                                script="$HOME/.config/aerospace/adjust-gaps.sh" \
+                                script="$PLUGIN_DIR/aerospace_gaps.sh" \
            --subscribe aerospace_gaps display_change
 ##### Finalize #####
 sketchybar --update

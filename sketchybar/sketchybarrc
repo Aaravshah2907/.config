@@ -1009,14 +1009,14 @@ sketchybar --add item battery_saver right \
                                script="$PLUGIN_DIR/battery_saver.sh" \
            --subscribe battery_saver mouse.clicked
 
-# Reorder right items logically (first is rightmost)
-sketchybar --reorder battery_saver volume volume_icon audio_toggle battery bluetooth control_center net_speed warp bwifi caffeine_badge focus_badge dev_ports drawer theme_picker sysmon pomodoro cpkb mic bitwarden clipboard trash ntfy github utilities weather clock
-
 # Adjust AeroSpace gaps when display resolution changes
-sketchybar --add item aerospace_gaps left \
+sketchybar --add item aerospace_gaps right \
            --set aerospace_gaps drawing=off \
                                 script="$PLUGIN_DIR/aerospace_gaps.sh" \
            --subscribe aerospace_gaps display_change
+
+# Reorder right items logically (first is rightmost)
+sketchybar --reorder battery_saver volume volume_icon audio_toggle battery bluetooth control_center net_speed warp bwifi caffeine_badge focus_badge dev_ports drawer theme_picker sysmon pomodoro cpkb mic bitwarden clipboard trash ntfy github utilities weather clock aerospace_gaps
 ##### Finalize #####
 sketchybar --update
 sketchybar --trigger space_windows_change

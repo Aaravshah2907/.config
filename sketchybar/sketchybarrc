@@ -225,11 +225,6 @@ sketchybar --add item hyper_mode left \
                             background.height=28 \
                             background.drawing=on \
                             popup.align=left \
-                            popup.background.color=$BAR_COLOR \
-                            popup.background.border_color=$SYL_CYAN_T \
-                            popup.background.border_width=1 \
-                            popup.background.corner_radius=10 \
-                            popup.background.drawing=on \
                             script="$PLUGIN_DIR/hyper_mode.sh" \
                             click_script="sketchybar --set hyper_mode drawing=off popup.drawing=off" \
            --subscribe hyper_mode hyper_mode_change hyper_sublayer_change aerospace_mode_changed mouse.exited.global \
@@ -316,7 +311,6 @@ sketchybar --add item music center \
                        background.padding_right=5 \
                        background.height=38 \
                        background.drawing=on \
-                       y_offset=-2 \
            --subscribe music media_change system_woke front_app_switched mouse.clicked mouse.exited.global
 
 # Secondary player badges — only visible when another player is paused in the background
@@ -328,7 +322,6 @@ sketchybar --add item music.badge.spotify center \
                        drawing=off \
                        padding_left=2 \
                        padding_right=2 \
-                       y_offset=-2 \
                        background.color=$BAR_COLOR \
                        background.border_color=$SPREN_CULTIVATION_T \
                        background.border_width=1 \
@@ -345,7 +338,6 @@ sketchybar --add item music.badge.spotify center \
                        drawing=off \
                        padding_left=2 \
                        padding_right=2 \
-                       y_offset=-2 \
                        background.color=$BAR_COLOR \
                        background.border_color=$AMBER_TRANSLUCENT \
                        background.border_width=1 \
@@ -362,7 +354,6 @@ sketchybar --add item music.badge.spotify center \
                        drawing=off \
                        padding_left=2 \
                        padding_right=2 \
-                       y_offset=-2 \
                        background.color=$BAR_COLOR \
                        background.border_color=$HONOR_GOLD_TRANSLUCENT \
                        background.border_width=1 \
@@ -380,7 +371,6 @@ sketchybar --add item music.mpv_window center \
                        drawing=off \
                        padding_left=2 \
                        padding_right=2 \
-                       y_offset=-2 \
                        background.color=$BAR_COLOR \
                        background.border_color=$PRES_GLACIAL_TRANSLUCENT \
                        background.border_width=2 \
@@ -446,7 +436,9 @@ sketchybar --add item media.header popup.music \
                             background.corner_radius=8 \
                             background.height=28 \
                             background.drawing=on \
+                            script="$PLUGIN_DIR/popup_hover.sh" \
                             click_script="$PLUGIN_DIR/media_control.sh prev" \
+           --subscribe media.prev mouse.entered mouse.exited \
   \
            --add item media.play popup.music \
            --set media.play icon=󰐊 label="Lash/Rest" \
@@ -473,7 +465,9 @@ sketchybar --add item media.header popup.music \
                             background.corner_radius=8 \
                             background.height=28 \
                             background.drawing=on \
+                            script="$PLUGIN_DIR/popup_hover.sh" \
                             click_script="$PLUGIN_DIR/media_control.sh next" \
+           --subscribe media.next mouse.entered mouse.exited \
   \
            --add item media.rewind popup.music \
            --set media.rewind icon=󰑟 label="Rewind 15s" \
@@ -487,7 +481,9 @@ sketchybar --add item media.header popup.music \
                               background.corner_radius=8 \
                               background.height=26 \
                               background.drawing=on \
+                              script="$PLUGIN_DIR/popup_hover.sh" \
                               click_script="$PLUGIN_DIR/media_control.sh seek -15" \
+           --subscribe media.rewind mouse.entered mouse.exited \
   \
            --add item media.ffwd popup.music \
            --set media.ffwd icon=󰴪 label="Forward 15s" \
@@ -501,7 +497,9 @@ sketchybar --add item media.header popup.music \
                             background.corner_radius=8 \
                             background.height=26 \
                             background.drawing=on \
+                            script="$PLUGIN_DIR/popup_hover.sh" \
                             click_script="$PLUGIN_DIR/media_control.sh seek +15" \
+           --subscribe media.ffwd mouse.entered mouse.exited \
   \
            --add item media.modes popup.music \
            --set media.modes drawing=off \
@@ -516,13 +514,16 @@ sketchybar --add item media.header popup.music \
                              click_script="$PLUGIN_DIR/media_control.sh random" \
   \
            --add item media.slot.spotify popup.music \
-           --set media.slot.spotify drawing=off width=260 padding_left=10 padding_right=10 icon= icon.color=$SPREN_CULTIVATION label="" label.color=$PRES_MIST label.font="JetBrainsMono Nerd Font:Regular:11.0" label.max_chars=26 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on click_script="$PLUGIN_DIR/media_control.sh switch spotify" \
+           --set media.slot.spotify drawing=off width=260 padding_left=10 padding_right=10 icon= icon.color=$SPREN_CULTIVATION label="" label.color=$PRES_MIST label.font="JetBrainsMono Nerd Font:Regular:11.0" label.max_chars=26 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" click_script="$PLUGIN_DIR/media_control.sh switch spotify" \
+           --subscribe media.slot.spotify mouse.entered mouse.exited \
   \
            --add item media.slot.vlc popup.music \
-           --set media.slot.vlc drawing=off width=260 padding_left=10 padding_right=10 icon=󰋋 icon.color=$AMBER label="" label.color=$PRES_MIST label.font="JetBrainsMono Nerd Font:Regular:11.0" label.max_chars=26 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on click_script="$PLUGIN_DIR/media_control.sh switch vlc" \
+           --set media.slot.vlc drawing=off width=260 padding_left=10 padding_right=10 icon=󰋋 icon.color=$AMBER label="" label.color=$PRES_MIST label.font="JetBrainsMono Nerd Font:Regular:11.0" label.max_chars=26 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" click_script="$PLUGIN_DIR/media_control.sh switch vlc" \
+           --subscribe media.slot.vlc mouse.entered mouse.exited \
   \
            --add item media.slot.mpd popup.music \
-           --set media.slot.mpd drawing=off width=260 padding_left=10 padding_right=10 icon=󰎈 icon.color=$RADIANT_GOLD label="" label.color=$PRES_MIST label.font="JetBrainsMono Nerd Font:Regular:11.0" label.max_chars=26 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on click_script="$PLUGIN_DIR/media_control.sh switch mpd"
+           --set media.slot.mpd drawing=off width=260 padding_left=10 padding_right=10 icon=󰎈 icon.color=$RADIANT_GOLD label="" label.color=$PRES_MIST label.font="JetBrainsMono Nerd Font:Regular:11.0" label.max_chars=26 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" click_script="$PLUGIN_DIR/media_control.sh switch mpd" \
+           --subscribe media.slot.mpd mouse.entered mouse.exited
 
 # Control Center: Spren Bond (Wifi)
 sketchybar --add item control_center right \
@@ -540,10 +541,12 @@ sketchybar --add item control_center right \
            --set control_center.ssid icon=󰤨 icon.color=$SYL_CYAN label="SSID: ..." width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
   \
            --add item control_center.ip popup.control_center \
-           --set control_center.ip icon=󰩟 icon.color=$KAL_SURGE label="Local IP: ..." width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on click_script="ifconfig en0 | awk '/inet /{print \$2}' | tr -d '\n' | pbcopy; sketchybar --set control_center popup.drawing=off" \
+           --set control_center.ip icon=󰩟 icon.color=$KAL_SURGE label="Local IP: ..." width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" click_script="ifconfig en0 | awk '/inet /{print \$2}' | tr -d '\n' | pbcopy; sketchybar --set control_center popup.drawing=off" \
+           --subscribe control_center.ip mouse.entered mouse.exited \
   \
            --add item control_center.public_ip popup.control_center \
-           --set control_center.public_ip icon=󰇧 icon.color=$SYL_ORCHID label="Public IP: Loading..." width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on click_script="curl -s https://ifconfig.me | pbcopy; sketchybar --set control_center popup.drawing=off" \
+           --set control_center.public_ip icon=󰇧 icon.color=$SYL_ORCHID label="Public IP: Loading..." width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" click_script="curl -s https://ifconfig.me | pbcopy; sketchybar --set control_center popup.drawing=off" \
+           --subscribe control_center.public_ip mouse.entered mouse.exited \
   \
            --add item control_center.down popup.control_center \
            --set control_center.down icon=󰇚 icon.color=$SYL_MINT label="Download: ..." width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
@@ -593,7 +596,8 @@ sketchybar --add item github right \
            --subscribe github mouse.clicked mouse.exited.global \
   \
            --add item github.notifications popup.github \
-           --set github.notifications icon=󰂚 icon.color=$SYL_ORCHID label="No token" width=240 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="open https://github.com/notifications; sketchybar --set github popup.drawing=off"
+           --set github.notifications icon=󰂚 icon.color=$SYL_ORCHID label="No token" width=240 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" click_script="open https://github.com/notifications; sketchybar --set github popup.drawing=off" \
+           --subscribe github.notifications mouse.entered mouse.exited
 
 # Ntfy.sh Notifications: Windspren Whispers
 sketchybar --add item ntfy right \
@@ -661,7 +665,15 @@ sketchybar --add item battery right \
            --set battery.status icon=󰁹 \
                                 icon.color=$BATT_ACCENT \
                                 label.color=$WHITE \
-                                label.font="JetBrainsMono Nerd Font:Bold:14.0"
+                                label.font="JetBrainsMono Nerd Font:Bold:14.0" \
+                                width=240 \
+                                align=center \
+                                padding_left=10 \
+                                padding_right=10 \
+                                background.color=$PRES_DEEP_TRANSLUCENT \
+                                background.corner_radius=8 \
+                                background.height=28 \
+                                background.drawing=on
 
 
 
@@ -675,7 +687,8 @@ sketchybar --add item weather right \
            --subscribe weather mouse.clicked mouse.exited.global \
   \
            --add item weather.location popup.weather \
-           --set weather.location icon=󰍎 icon.color=$SYL_CYAN width=240 align=center padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on label.color=$WHITE label.font="JetBrainsMono Nerd Font:Bold:14.0" click_script="$PLUGIN_DIR/weather_widget.sh pick_location" \
+           --set weather.location icon=󰍎 icon.color=$SYL_CYAN width=240 align=center padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on label.color=$WHITE label.font="JetBrainsMono Nerd Font:Bold:14.0" script="$PLUGIN_DIR/popup_hover.sh" click_script="$PLUGIN_DIR/weather_widget.sh pick_location" \
+           --subscribe weather.location mouse.entered mouse.exited \
   \
            --add item weather.condition popup.weather \
            --set weather.condition width=240 align=center icon.font="JetBrainsMono Nerd Font:Bold:14.0" label.font="JetBrainsMono Nerd Font:Bold:13.0" \
@@ -693,7 +706,8 @@ sketchybar --add item weather right \
            --set weather.moon icon=󰽥 icon.color=$KHOLIN_ADOLIN width=240 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
   \
            --add item weather.updated popup.weather \
-           --set weather.updated icon=󰑐 icon.color=$SYL_CYAN width=240 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on label="Updated: --" label.color=$PRES_SILVER click_script="$PLUGIN_DIR/weather_widget.sh refresh"
+           --set weather.updated icon=󰑐 icon.color=$SYL_CYAN width=240 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on label="Updated: --" label.color=$PRES_SILVER script="$PLUGIN_DIR/popup_hover.sh" click_script="$PLUGIN_DIR/weather_widget.sh refresh" \
+           --subscribe weather.updated mouse.entered mouse.exited
 
 sketchybar --add bracket weather.pill weather \
            --set weather.pill background.color=$BAR_COLOR \
@@ -776,12 +790,16 @@ sketchybar --add item utilities right \
   \
            --add item utilities.caffeine popup.utilities \
            --set utilities.caffeine icon=󰅶 label="Caffeine" \
+                          width=220 padding_left=10 padding_right=10 \
+                          background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on \
                           script="$PLUGIN_DIR/caffeine.sh" \
                           click_script="$PLUGIN_DIR/caffeine.sh click" \
            --subscribe utilities.caffeine mouse.clicked \
   \
            --add item utilities.focus popup.utilities \
            --set utilities.focus icon=󰈈 label="Focus Mode" \
+                              width=220 padding_left=10 padding_right=10 \
+                              background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on \
                               script="$PLUGIN_DIR/focus.sh" \
            --subscribe utilities.focus mouse.clicked
 
@@ -919,7 +937,7 @@ sketchybar --add item theme_picker right \
            --set theme_picker.current icon=󰏘 icon.color=$SYL_CYAN width=250 align=center padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on label="Active: $ACTIVE_THEME_ID" label.color=$WHITE label.font="JetBrainsMono Nerd Font:Bold:13.0" \
   \
            --add item theme_picker.fzf popup.theme_picker \
-           --set theme_picker.fzf icon=󰍉 icon.color=$HONOR_GOLD width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on label="Browse All 62 Themes..." script="$PLUGIN_DIR/popup_hover.sh" click_script="$PLUGIN_DIR/theme_picker.sh pick" \
+           --set theme_picker.fzf icon=󰍉 icon.color=$HONOR_GOLD width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on label="Browse All Themes..." script="$PLUGIN_DIR/popup_hover.sh" click_script="$PLUGIN_DIR/theme_picker.sh pick" \
            --subscribe theme_picker.fzf mouse.entered mouse.exited \
   \
            --add item theme_picker.toggle_mode popup.theme_picker \
@@ -957,7 +975,8 @@ sketchybar --add item trash right \
            --set trash.status icon=󰩹 icon.color=$SYL_LEAF label="Trash: 0 MB" width=220 padding_left=10 padding_right=10 \
   \
            --add item trash.empty popup.trash \
-           --set trash.empty icon=󰃢 icon.color=$KHOLIN_NAVANI label="Empty Trash Now" label.color=$KHOLIN_NAVANI width=220 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on click_script="rm -rf ~/.Trash/*; sketchybar --set trash popup.drawing=off --set trash drawing=off"
+           --set trash.empty icon=󰃢 icon.color=$KHOLIN_NAVANI label="Empty Trash Now" label.color=$KHOLIN_NAVANI width=220 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" click_script="rm -rf ~/.Trash/*; sketchybar --set trash popup.drawing=off --set trash drawing=off" \
+           --subscribe trash.empty mouse.entered mouse.exited
 
 # Network and System Brackets
 sketchybar --add bracket network.pill control_center bwifi warp net_speed \
@@ -967,7 +986,7 @@ sketchybar --add bracket network.pill control_center bwifi warp net_speed \
                               background.corner_radius=12 \
                               background.drawing=on
 
-sketchybar --add bracket system.pill sysmon battery \
+sketchybar --add bracket system.pill battery \
            --set system.pill background.color=$BAR_COLOR \
                              background.border_color=$SYL_MINT_T \
                              background.border_width=1 \
@@ -981,8 +1000,8 @@ sketchybar --add item battery_saver right \
                                icon.font="Hack Nerd Font:Bold:14.0" \
                                label.drawing=off \
                                background.color=$PRES_DEEP_TRANSLUCENT \
-                               background.corner_radius=6 \
-                               background.height=24 \
+                               background.corner_radius=10 \
+                               background.height=28 \
                                padding_left=4 \
                                padding_right=4 \
                                icon.padding_left=7 \
@@ -991,7 +1010,7 @@ sketchybar --add item battery_saver right \
            --subscribe battery_saver mouse.clicked
 
 # Reorder right items logically (first is rightmost)
-sketchybar --reorder battery_saver volume volume_icon audio_toggle battery bluetooth control_center net_speed warp bwifi caffeine_badge focus_badge dev_ports drawer theme_picker sysmon pomodoro cpkb mic bitwarden clipboard trash ntfy github utilities clock
+sketchybar --reorder battery_saver volume volume_icon audio_toggle battery bluetooth control_center net_speed warp bwifi caffeine_badge focus_badge dev_ports drawer theme_picker sysmon pomodoro cpkb mic bitwarden clipboard trash ntfy github utilities weather clock
 ##### Finalize #####
 sketchybar --update
 sketchybar --trigger space_windows_change

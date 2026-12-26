@@ -11,7 +11,10 @@ experimental-native-tabs = true
 
 # You can use it to add commands that run after AeroSpace startup.
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
-after-startup-command = ['exec-and-forget ~/.config/borders/bordersrc']
+after-startup-command = [
+    'exec-and-forget ~/.config/borders/bordersrc',
+    'exec-and-forget ~/.config/aerospace/adjust-gaps.sh',
+]
 
 # Start AeroSpace at login
 start-at-login = true
@@ -77,12 +80,12 @@ key-mapping.preset = 'qwerty'
 
 # Gaps between windows (inner-*) and between monitor edges (outer-*).
 # See: https://nikitabobko.github.io/AeroSpace/guide#gaps
-gaps.inner.horizontal = 8
-gaps.inner.vertical = 8
-gaps.outer.left = 8
-gaps.outer.bottom = 12
-gaps.outer.top = 56
-gaps.outer.right = 8
+gaps.inner.horizontal = 6
+gaps.inner.vertical = 6
+gaps.outer.left = 6
+gaps.outer.bottom = 8
+gaps.outer.top = 50
+gaps.outer.right = 6
 
 # 'main' binding mode declaration
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes

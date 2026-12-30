@@ -1099,15 +1099,28 @@ def render_bat_tmtheme(p: dict) -> str:
             f"<key>settings</key><dict><key>foreground</key><string>{fg}</string>{style_xml}</dict></dict>"
         )
     rules = "\n".join([
-        rule("Comment", "comment", c["muted"], "italic"),
-        rule("String", "string", c["green"]),
-        rule("Constant", "constant, constant.numeric", c["orange"]),
-        rule("Keyword", "keyword, storage", c["magenta"]),
-        rule("Function", "entity.name.function, support.function", c["primary"]),
-        rule("Type", "entity.name.type, support.type", c["yellow"]),
-        rule("Variable", "variable", c["fg"]),
-        rule("Invalid", "invalid", c["red"]),
-        rule("Heading", "markup.heading", c["blue"], "bold"),
+        rule("Comment", "comment, punctuation.definition.comment", c["muted"], "italic"),
+        rule("String", "string, punctuation.definition.string", c["green"]),
+        rule("Constant", "constant, constant.numeric, constant.language", c["orange"]),
+        rule("Keyword", "keyword, storage, keyword.operator.word", c["magenta"]),
+        rule("Operator", "keyword.operator", c["cyan"]),
+        rule("Punctuation", "punctuation.separator, punctuation.terminator, punctuation.section", c["muted"]),
+        rule("Function", "entity.name.function, support.function, meta.function-call", c["primary"]),
+        rule("Type", "entity.name.type, support.type, entity.other.inherited-class", c["yellow"]),
+        rule("Tag", "entity.name.tag", c["red"]),
+        rule("Attribute", "entity.other.attribute-name", c["yellow"]),
+        rule("Property", "support.type.property-name, entity.name.section, meta.object-literal.key", c["blue"]),
+        rule("Variable", "variable, variable.parameter", c["fg"]),
+        rule("Invalid", "invalid, invalid.illegal", c["red"]),
+        rule("Heading", "markup.heading, entity.name.section", c["blue"], "bold"),
+        rule("Bold", "markup.bold", c["orange"], "bold"),
+        rule("Italic", "markup.italic", c["secondary"], "italic"),
+        rule("Inline Code", "markup.inline.raw, markup.raw", c["cyan"]),
+        rule("Link", "markup.underline.link, string.other.link", c["primary"]),
+        rule("List and Quote", "markup.list, markup.quote", c["muted"]),
+        rule("Diff Added", "markup.inserted", c["green"]),
+        rule("Diff Deleted", "markup.deleted", c["red"]),
+        rule("Diff Changed", "markup.changed", c["yellow"]),
     ])
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

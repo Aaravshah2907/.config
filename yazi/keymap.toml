@@ -112,6 +112,7 @@ keymap = [
 	{ on = [ "c", "d" ], run = "copy dirname",          desc = "Copy the directory path" },
 	{ on = [ "c", "f" ], run = "copy filename",         desc = "Copy the filename" },
 	{ on = [ "c", "n" ], run = "copy name_without_ext", desc = "Copy the filename without extension" },
+	{ on = [ "c", "I" ], run = '''shell "osascript -l JavaScript -e 'function run(argv) { ObjC.import(\"AppKit\"); const pb = \$.NSPasteboard.generalPasteboard; pb.clearContents; const img = \$.NSImage.alloc.initWithContentsOfFile(\$(argv[0])); if (!img.isNil()) pb.writeObjects(\$([img])); }' %s1"''', desc = "Copy image to clipboard (macOS)" },
 	{ on = [ "c", "m" ], run = "plugin chmod",          desc = "Chmod on files"},
 	
 	# Filter & Find

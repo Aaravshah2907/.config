@@ -177,14 +177,17 @@ prepend_previewers = [
     { mime = "application/{csv,tsv}", run = "miller", group = "data" },
     { mime = "audio/*", run = "exifaudio", group = "preview" },
     { url = '**/.git/', run = 'preview-git', group = "preview" },
-    #{ mime = 'application/epub+zip', run = 'preview-epub', group = "preview" },
+    { mime = 'application/epub+zip', run = 'preview-epub', group = "preview" },
+]
+prepend_preloaders = [
+    { mime = 'application/epub+zip', run = 'preview-epub', group = "preview-epub" },
 ]
 append_previewers = [
     { url = "*", run = 'piper -- hexyl --border=none --terminal-width=$w "$1"' },
 ]
 prepend_fetchers = [
-    #{id  = "mactag", url = "*/", run = "mactag", group = "tag" },
-    #{id  = "mactag", url = "*/", run = "mactag", group = "tag" },
+    { id = "git", url = "*", run = "git", group = "git" },
+    { id = "git", url = "*/", run = "git", group = "git" },
     { id = "simple-tag", url = "*", run = "simple-tag", group = "tag" },
     { id = "simple-tag", url = "*/", run = "simple-tag", group = "tag" },
 ]

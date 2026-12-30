@@ -1,4 +1,6 @@
 require("music-widget")
+require("git"):setup({ order = 1500 })
+require("relative-motions"):setup({ show_numbers = "relative", show_motion = true, enter_mode = "cache_or_first" })
 
 require("simple-tag"):setup({
 	-- UI display mode (icon, text, hidden)

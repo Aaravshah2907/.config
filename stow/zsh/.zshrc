@@ -160,7 +160,7 @@ chpwd # Set title on shell start
 # =============================================================================
 # ZSH-ONLY: Atuin (history) — must be near end
 # =============================================================================
-eval "$(atuin init zsh)"
+eval "$(atuin init zsh --disable-up-arrow)"
 # Keep up-arrow as native history (not Atuin)
 bindkey '^[[A' up-line-or-history
 bindkey '^[OA' up-line-or-history

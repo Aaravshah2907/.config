@@ -109,14 +109,14 @@ ps.sub("cd", function()
 				status_f:close()
 				if out and #out > 0 then
 					local count = select(2, out:gsub("[^\n]+", ""))
-					ya.manager_emit("plugin", {
+					ya.emit("plugin", {
 						"syl-notify",
 						args = ya.quote("custom") .. " " .. ya.quote("󰊢 Memories") .. " " .. ya.quote(
 							"This place holds memories... " .. count .. " of them are changing!"
 						),
 					})
 				else
-					ya.manager_emit("plugin", {
+					ya.emit("plugin", {
 						"syl-notify",
 						args = ya.quote("custom") .. " " .. ya.quote("󰊢 Memories") .. " " .. ya.quote(
 							"All patterns are stable here. No unsynced changes."

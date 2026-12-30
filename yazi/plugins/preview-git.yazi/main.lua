@@ -4,8 +4,9 @@ local M = {}
 -- TODO: show all branches
 -- TODO: show all stash
 function M:peek(job)
-  local color = { '-c', 'color.ui=always' }
-  local rmt = Command('git'):arg({ 'remote', '-v' }):output()
+  local repo = tostring(job.file.url):gsub('/%.git/?$', '')
+  local color = { '-C', repo, '-c', 'color.ui=always' }
+  local rmt = Command('git'):arg({ '-C', repo, 'remote', '-v' }):output()
   local sts = Command('git'):arg(color):arg({ '--no-optional-locks', 'status', '-bs' }):output()
   local log = Command('git')
     :arg(color)

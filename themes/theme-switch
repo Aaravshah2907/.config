@@ -1344,7 +1344,9 @@ def reload_live_apps(p: dict) -> list[str]:
             reloaded.append("bat-cache(bg)")
         except FileNotFoundError:
             pass
-    reloaded.append("cava(live-config)/nvim(fs_event)/rmpc(hot-reload)")
+    if run_quiet(["pkill", "-USR1", "-x", "cava"]):
+        reloaded.append("cava")
+    reloaded.append("nvim(fs_event)/rmpc(hot-reload)")
     return reloaded
 
 

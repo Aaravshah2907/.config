@@ -1089,6 +1089,41 @@ def render_lazygit(p: dict) -> str:
     ])
 
 
+def render_agy(p: dict) -> str:
+    c = p["colors"]
+    base = "light" if p.get("appearance") == "light" else "dark"
+    return json.dumps({
+        "name": f"theme-format ({p['name']})",
+        "base": base,
+        "paintScreen": False,
+        "colors": {
+            "bg": c["bg"],
+            "background": c["bg"],
+            "surface": c["surface"],
+            "foreground": c["fg"],
+            "muted": c["muted"],
+            "border": c["border"],
+            "accent": c["primary"],
+            "cursor": c["primary"],
+            "userFg": c["blue"],
+            "success": c["green"],
+            "warning": c["yellow"],
+            "error": c["red"],
+            "info": c["cyan"],
+        },
+        "code": {
+            "comment": c["muted"],
+            "keyword": c["magenta"],
+            "string": c["green"],
+            "number": c["orange"],
+            "function": c["primary"],
+            "type": c["yellow"],
+            "variable": c["fg"],
+            "operator": c["cyan"],
+        },
+    }, indent=2) + "\n"
+
+
 def render_bat_tmtheme(p: dict) -> str:
     c = p["colors"]
     def rule(name: str, scope: str, fg: str, style: str = "") -> str:
@@ -1291,6 +1326,7 @@ def sync_symlinks(rt: Path) -> None:
         (HOME / ".config/walnut/themes/active.toml", rt / "walnut.toml"),
         (HOME / ".config/cava/themes/active", rt / "cava"),
         (HOME / ".config/bat/themes/theme-format.tmTheme", rt / "bat.tmTheme"),
+        (HOME / ".gemini/antigravity-cli/themes/theme-format.json", rt / "agy.json"),
         (HOME / ".config/ruytdl-tui/themes/active.toml", rt / "ruytdl.toml"),
     ]
     for base_name, link in (
@@ -1422,6 +1458,7 @@ def cmd_set(theme_id: str, no_reload: bool = False, skip_macos: bool = False) ->
     atomic_write(rt / "delta.gitconfig", render_delta_gitconfig(p))
     atomic_write(rt / "lazygit.yml", render_lazygit(p))
     atomic_write(rt / "bat.tmTheme", render_bat_tmtheme(p))
+    atomic_write(rt / "agy.json", render_agy(p))
     atomic_write(rt / "chrome-theme.json", render_chrome_theme(p))
 
     for renderer, out_name in (

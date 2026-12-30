@@ -17,7 +17,7 @@ if [ "$SENDER" = "mouse.clicked" ]; then
   else
     # Turn ON Battery Saver → Ultra Eco Mode
     touch "$STATE_FILE"
-    pkill -f borders 2>/dev/null
+    pkill -x borders 2>/dev/null
     sketchybar --bar blur_radius=0 \
       --animate tanh 15 \
       --set battery_saver icon="󰌪" \

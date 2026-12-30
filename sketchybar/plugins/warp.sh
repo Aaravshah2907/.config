@@ -12,6 +12,7 @@
 # ──────────────────────────────────────────────
 
 source "$HOME/.local/bin/cosmere_colors.sh"
+source "$(dirname "$0")/battery_power.sh"
 
 ICON_CONNECTED="󰒄"     # shield-check
 ICON_CONNECTING="󰒅"    # shield-half (transitional)
@@ -50,6 +51,11 @@ else
   ICON="$ICON_DISCONNECTED"
   COLOR="$RUIN_MAROON"
   FREQ=10
+fi
+
+# Throttle polling on battery when not actively connecting
+if on_battery && [ "$FREQ" -ne 5 ]; then
+  FREQ=$((FREQ * 3))
 fi
 
 sketchybar --set "$NAME" icon="$ICON" icon.color="$COLOR" update_freq="$FREQ"

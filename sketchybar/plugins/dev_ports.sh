@@ -1,5 +1,6 @@
 #!/bin/bash
 source "$HOME/.local/bin/cosmere_colors.sh"
+source "$(dirname "$0")/battery_power.sh"
 
 if [ "$SENDER" = "mouse.exited.global" ]; then
   sketchybar --set "$NAME" popup.drawing=off
@@ -9,6 +10,12 @@ fi
 if [ "$SENDER" = "mouse.clicked" ]; then
   sketchybar --set "$NAME" popup.drawing=toggle
   exit 0
+fi
+
+if on_battery; then
+  sketchybar --set dev_ports update_freq=30
+else
+  sketchybar --set dev_ports update_freq=10
 fi
 
 # Watch common local dev server ports

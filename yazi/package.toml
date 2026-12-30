@@ -33,6 +33,11 @@ use = "pakhromov/localsend"
 rev = "900aa77"
 hash = "25f91b7dc5282ed65a94e1be02ee6265"
 
+[[plugin.deps]]
+use = "yazi-rs/plugins:piper"
+rev = "67cefda"
+hash = "d1e0499cae5f3aeb628c267616d4b682"
+
 [[flavor.deps]]
 use = "yazi-rs/flavors:dracula"
 rev = "0f9204b"

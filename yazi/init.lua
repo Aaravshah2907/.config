@@ -103,7 +103,7 @@ ps.sub("cd", function()
 		local is_git = f:read("*all")
 		f:close()
 		if is_git:match("true") then
-			local status_f = io.popen("git status -s 2>/dev/null")
+			local status_f = io.popen("git --no-optional-locks status -s 2>/dev/null")
 			if status_f then
 				local out = status_f:read("*all")
 				status_f:close()
@@ -127,3 +127,13 @@ ps.sub("cd", function()
 		end
 	end
 end)
+
+-- Show symlink target in status bar
+Status:children_add(function(self)
+	local h = self._current.hovered
+	if h and h.link_to then
+		return " -> " .. tostring(h.link_to)
+	else
+		return ""
+	end
+end, 3300, Status.LEFT)

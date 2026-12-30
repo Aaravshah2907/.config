@@ -207,11 +207,11 @@ fetch_weather() {
     local forecast
     forecast=$(curl -s -m 4 "https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m" 2>/dev/null)
     local temp feels hum wind code
-    temp=$(printf '%s' "$forecast" | jq -r '.current.temperature_2m // empty' 2>/dev/null)
-    feels=$(printf '%s' "$forecast" | jq -r '.current.apparent_temperature // empty' 2>/dev/null)
-    hum=$(printf '%s' "$forecast" | jq -r '.current.relative_humidity_2m // empty' 2>/dev/null)
-    wind=$(printf '%s' "$forecast" | jq -r '.current.wind_speed_10m // empty' 2>/dev/null)
-    code=$(printf '%s' "$forecast" | jq -r '.current.weather_code // empty' 2>/dev/null)
+    temp=$(printf '%s' "$forecast" | "$JQ" -r '.current.temperature_2m // empty' 2>/dev/null)
+    feels=$(printf '%s' "$forecast" | "$JQ" -r '.current.apparent_temperature // empty' 2>/dev/null)
+    hum=$(printf '%s' "$forecast" | "$JQ" -r '.current.relative_humidity_2m // empty' 2>/dev/null)
+    wind=$(printf '%s' "$forecast" | "$JQ" -r '.current.wind_speed_10m // empty' 2>/dev/null)
+    code=$(printf '%s' "$forecast" | "$JQ" -r '.current.weather_code // empty' 2>/dev/null)
     if [ -n "$temp" ] && [ -n "$code" ]; then
       local cond moon
       cond=$(wmo_to_condition "$code")

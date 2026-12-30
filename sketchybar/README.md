@@ -1,55 +1,33 @@
 # Sketchybar Configuration
 
-## Overview
-Sketchybar is a highly customizable status bar for macOS. This configuration provides a floating, translucent bar with dynamic workspace integration, music controls, system monitoring, and Bluetooth device handling.
-
-## Usage
-After installing Sketchybar and its dependencies, enable the bar with `brew services start sketchybar` or reload with `sketchybar --reload`. The scripts in `plugins/` drive the bar items; customize them as needed.
-
-# Sketchybar Configuration
-
-My custom "Radiant Floating Bar" configuration for [Sketchybar](https://github.com/FelixKratz/SketchyBar) on macOS. It replaces the default macOS menu bar with a highly customizable, floating, theme-consistent alternative.
+My custom **Radiant Floating Bar** configuration for [Sketchybar](https://github.com/FelixKratz/SketchyBar) on macOS. It provides a floating, translucent bar themed with the central Cosmere palette (`~/.local/bin/cosmere_colors.sh`).
 
 ## Features
 
-- **Radiant Theme**: Styled with a dark "Deep Night" background, translucent borders, and custom Rosharan/Stormlight-inspired color palette.
-- **Dynamic Workspaces**: Integrates with `AeroSpace` to show active and inactive workspaces.
-- **Music Integration**: "The Radiant Song" module seamlessly displays currently playing music from the `radiant-player` and Spotify, complete with interactive play/pause controls.
-- **System Monitor (RAM & Disk Hover Popup)**: Displays a clean monitor icon (`󰍹`) on the bar which reveals detailed RAM pressure ("Investiture") and Disk usage ("Material World") in a popup when hovered.
-- **Interactive Bluetooth Module**: Supports mouse-hover peek to list connected devices, with a click-to-pin feature that keeps the popup open until clicked again.
-- **Auto-Hiding/Floating**: Designed to float slightly below the screen edge with rounded corners and blurred backgrounds.
+- **Cosmere Theme**: Styled with the active palette via `colors.sh` (shim to `~/.local/bin/cosmere_colors.sh`) and an in-bar `theme_picker` popup.
+- **Dynamic Workspaces & App Switcher**: Integrates with `AeroSpace` (`T C B M S V E A P`) and `borders` for workspace pills, layout controls, exam-mode toggle, and per-space app icons.
+- **Multi-Source Music**: Displays currently playing media from `rmpc` (MPD), `Spotify`, and `VLC`, with secondary player badges and playback controls.
+- **System Monitor (`sysmon`)**: CPU/RAM live graphs and free disk space in a drawer popup, plus dynamic bar border alerts.
+- **Interactive Bluetooth & Network**: Click-to-pin Bluetooth device list with battery levels (`blueutil`), Wi-Fi/IP/speed (`control_center` + `net_speed`), Cloudflare WARP toggle, and university portal login (`bwifi`).
+- **Productivity & Utilities**: Weather (`Open-Meteo` + `wttr.in` fallback), Calendar Chronicles (`icalBuddy`), Pomodoro (`swiftDialog`), CPKB snippets, Tuxedo tasks, Mic activity (`check_mic_active`), Caffeine/Focus badges, Dev Ports watcher, `ntfy.sh` notifications, and Eco/Battery Saver mode.
 
 ## Requirements
 
-- `sketchybar`
-- **Nerd Fonts**: Requires both `Hack Nerd Font` and `JetBrainsMono Nerd Font` for the icons and text styling to render correctly.
-- `jq` (For parsing JSON data in scripts)
-- `blueutil` (For displaying Bluetooth device names)
-- macOS tools (Uses `pmset`, `networksetup`, etc. natively)
+- `sketchybar`, `aerospace`, `borders`
+- **Fonts**: `Hack Nerd Font`, `JetBrainsMono Nerd Font`, `sketchybar-app-font`
+- **CLI Tools**: `jq`, `blueutil`, `SwitchAudioSource`, `icalBuddy`, `rmpc`, `nowplaying-cli`, `cpkb`, `dialog` (swiftDialog), `warp-cli`
 
-Install core dependencies via Homebrew:
+## Usage
+
+Reload after edits:
+
 ```bash
-brew tap FelixKratz/formulae
-brew install sketchybar jq blueutil
-brew install --cask font-hack-nerd-font font-jetbrains-mono-nerd-font
+sketchybar --reload
 ```
-
-## Installation
-
-1. Clone or copy this directory to `~/.config/sketchybar/`.
-2. Ensure all scripts in `~/.config/sketchybar/plugins/` are executable:
-   ```bash
-   chmod +x ~/.config/sketchybar/plugins/*.sh
-   ```
-3. Start or restart the sketchybar service:
-   ```bash
-   brew services start sketchybar
-   # or if already running
-   sketchybar --reload
-   ```
 
 ## Structure
 
-- `sketchybarrc`: The main configuration file defining the bar layout, items, and brackets.
-- `colors.sh`: Defines the global color palette (Stormlight inspired).
-- `plugins/`: Contains the bash scripts that drive the logic for battery, clock, music, volume, and spaces.
+- `sketchybarrc`: Main bar layout, global defaults, items, popups, and brackets.
+- `colors.sh`: Shim sourcing `~/.local/bin/cosmere_colors.sh`.
+- `hyper_hints.sh`: Auto-generated Karabiner hyper/sublayer hints.
+- `plugins/`: Event-driven and polled scripts powering each bar item.

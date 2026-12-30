@@ -5,7 +5,6 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PAT
 ACTION="$1" # toggle, next, prev, switch
 TARGET="$2" # spotify, vlc, mpd (when ACTION=switch)
 ACTIVE_FILE="/tmp/sketchybar_active_player"
-YAZI_SCRIPT="/Users/aaravshah2975/.config/radiant-player/queue.py"
 
 pause_player() {
   case "$1" in
@@ -59,12 +58,7 @@ control_player() {
   esac
 }
 
-# Route to radiant-player first only when it is playing a non-Spotify local stream
-QUEUE_STATUS=$(/opt/homebrew/bin/python3 "$YAZI_SCRIPT" status_json 2>/dev/null)
-QUEUE_SOURCE=$(echo "$QUEUE_STATUS" | /opt/homebrew/bin/jq -r '.source // "local"' 2>/dev/null)
-if [ -n "$QUEUE_STATUS" ] && [ "$(echo "$QUEUE_STATUS" | /opt/homebrew/bin/jq -r '.running // false')" = "true" ] && [ "$QUEUE_SOURCE" != "spotify" ]; then
-  /opt/homebrew/bin/python3 "$YAZI_SCRIPT" "$ACTION" >/dev/null 2>&1
-elif [ "$ACTION" = "random" ]; then
+if [ "$ACTION" = "random" ]; then
   rmpc random >/dev/null 2>&1
 elif [ "$ACTION" = "switch" ] && [ -n "$TARGET" ]; then
   CURRENT=$(cat "$ACTIVE_FILE" 2>/dev/null)

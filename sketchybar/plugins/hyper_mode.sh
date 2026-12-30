@@ -50,13 +50,14 @@ case "$SENDER" in
     "APP")
         FRONT_APP=$(/opt/homebrew/bin/aerospace list-windows --focused --format '%{app-name}' </dev/null 2>/dev/null)
         case "$FRONT_APP" in
-        *Ghostty* | *iTerm* | *Terminal* | *Alacritty* | *kitty*)
+        # Uninstalled apps kept for reference: *Alacritty* | *kitty* | *Zen* | *Cursor*
+        *Ghostty* | *iTerm* | *Terminal*)
             HINT="s: split right · v: split down · n: new tab · k: clear · Space: Cockpit"
             ;;
-        *Helium* | *Phi* | *Zen*)
+        *Helium* | *Phi*)
             HINT="u: reopen · r: reload · p: private · d: devtools · 0: zoom · Space: Cockpit"
             ;;
-        *Code* | *Cursor*)
+        *Code*)
             HINT="f: format · p: palette · o: open · g: find · t: terminal · b: sidebar"
             ;;
         *VLC*)

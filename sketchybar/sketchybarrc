@@ -311,7 +311,7 @@ sketchybar --add item music center \
                        background.padding_right=5 \
                        background.height=38 \
                        background.drawing=on \
-           --subscribe music media_change system_woke front_app_switched mouse.clicked mouse.exited.global
+           --subscribe music media_change system_woke front_app_switched mouse.exited.global
 
 # Secondary player badges — only visible when another player is paused in the background
 sketchybar --add item music.badge.spotify center \
@@ -361,23 +361,6 @@ sketchybar --add item music.badge.spotify center \
                        background.height=28 \
                        background.drawing=on \
                        click_script="$PLUGIN_DIR/media_control.sh switch mpd"
-
-# mpv window toggle button — only visible when radiant-player mpv is active
-sketchybar --add item music.mpv_window center \
-           --set music.mpv_window icon=󰹙 \
-                       icon.color=$PRES_GLACIAL \
-                       icon.font="JetBrainsMono Nerd Font:Regular:16.0" \
-                       label.drawing=off \
-                       drawing=off \
-                       padding_left=2 \
-                       padding_right=2 \
-                       background.color=$BAR_COLOR \
-                       background.border_color=$PRES_GLACIAL_TRANSLUCENT \
-                       background.border_width=2 \
-                       background.corner_radius=10 \
-                       background.height=28 \
-                       background.drawing=on \
-                       click_script="$PLUGIN_DIR/mpv_window_toggle.sh"
 
 sketchybar --add item media.header popup.music \
            --set media.header icon=󰎈 label="THE RADIANT SONG" click_script="$PLUGIN_DIR/music_click.sh" \
@@ -535,7 +518,7 @@ sketchybar --add item control_center right \
                        update_freq=120 \
                        popup.align=right \
            click_script="sketchybar --set control_center popup.drawing=toggle" \
-           --subscribe control_center mouse.clicked mouse.exited.global \
+           --subscribe control_center mouse.exited.global \
   \
            --add item control_center.ssid popup.control_center \
            --set control_center.ssid icon=󰤨 icon.color=$SYL_CYAN label="SSID: ..." width=250 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=26 background.drawing=on \
@@ -583,21 +566,21 @@ sketchybar --add item warp right \
                        script="$PLUGIN_DIR/warp.sh" \
            --subscribe warp mouse.clicked mouse.exited.global
 
-# GitHub Notification
-sketchybar --add item github right \
-           --set github update_freq=300 \
-                        icon= \
-                        icon.color=$SPREN_CRYPTIC \
-                        label.drawing=off \
-                        drawing=off \
-                        script="$PLUGIN_DIR/github.sh" \
-                        popup.align=right \
-           click_script="sketchybar --set github popup.drawing=toggle" \
-           --subscribe github mouse.clicked mouse.exited.global \
-  \
-           --add item github.notifications popup.github \
-           --set github.notifications icon=󰂚 icon.color=$SYL_ORCHID label="No token" width=240 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" click_script="open https://github.com/notifications; sketchybar --set github popup.drawing=off" \
-           --subscribe github.notifications mouse.entered mouse.exited
+# GitHub Notification (commented out)
+# sketchybar --add item github right \
+#            --set github update_freq=300 \
+#                         icon= \
+#                         icon.color=$SPREN_CRYPTIC \
+#                         label.drawing=off \
+#                         drawing=off \
+#                         script="$PLUGIN_DIR/github.sh" \
+#                         popup.align=right \
+#            click_script="sketchybar --set github popup.drawing=toggle" \
+#            --subscribe github mouse.exited.global \
+#   \
+#            --add item github.notifications popup.github \
+#            --set github.notifications icon=󰂚 icon.color=$SYL_ORCHID label="No token" width=240 padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on script="$PLUGIN_DIR/popup_hover.sh" click_script="open https://github.com/notifications; sketchybar --set github popup.drawing=off" \
+#            --subscribe github.notifications mouse.entered mouse.exited
 
 # Ntfy.sh Notifications: Windspren Whispers
 sketchybar --add item ntfy right \
@@ -645,7 +628,7 @@ sketchybar --add item bluetooth right \
                            script="$PLUGIN_DIR/bluetooth.sh" \
                            click_script="$PLUGIN_DIR/bluetooth.sh click" \
                            popup.align=right \
-           --subscribe bluetooth mouse.clicked mouse.exited.global
+           --subscribe bluetooth mouse.exited.global
 
 
 
@@ -658,7 +641,7 @@ sketchybar --add item battery right \
                          popup.align=right \
                          popup.y_offset=12 \
            click_script="sketchybar --set battery popup.drawing=toggle" \
-           --subscribe battery power_source_change system_woke mouse.clicked mouse.exited.global \
+           --subscribe battery power_source_change system_woke mouse.exited.global \
   \
   \
            --add item battery.status popup.battery \
@@ -684,7 +667,7 @@ sketchybar --add item weather right \
                          popup.align=right \
                          popup.y_offset=12 \
                          click_script="sketchybar --set weather popup.drawing=toggle" \
-           --subscribe weather mouse.clicked mouse.exited.global \
+           --subscribe weather mouse.exited.global \
   \
            --add item weather.location popup.weather \
            --set weather.location icon=󰍎 icon.color=$SYL_CYAN width=240 align=center padding_left=10 padding_right=10 background.color=$PRES_DEEP_TRANSLUCENT background.corner_radius=8 background.height=28 background.drawing=on label.color=$WHITE label.font="JetBrainsMono Nerd Font:Bold:14.0" script="$PLUGIN_DIR/popup_hover.sh" click_script="$PLUGIN_DIR/weather_widget.sh pick_location" \
@@ -719,7 +702,7 @@ sketchybar --add bracket weather.pill weather \
 # Clock: Chronicles
 sketchybar --add item clock right \
            --set clock update_freq=30 script="$PLUGIN_DIR/clock.sh" click_script="$PLUGIN_DIR/clock.sh" icon=󰃭 popup.align=right \
-           --subscribe clock mouse.clicked mouse.exited.global \
+           --subscribe clock mouse.exited.global \
   \
   --add item clock.header popup.clock \
     --set clock.header icon=󰃤 label="CHRONICLES" width=260 align=center label.font="JetBrainsMono Nerd Font:Bold:13.0" label.color=$SYL_CYAN icon.color=$SYL_CYAN \
@@ -849,7 +832,7 @@ sketchybar --add item sysmon right \
                         script="$PLUGIN_DIR/sysmon.sh" \
                         popup.align=right \
            click_script="sketchybar --set sysmon popup.drawing=toggle" \
-           --subscribe sysmon mouse.clicked mouse.exited.global \
+           --subscribe sysmon mouse.exited.global \
   \
            --add graph sysmon.cpu popup.sysmon 120 \
            --set sysmon.cpu icon=󰍛 label="CPU: ..." \
@@ -1016,7 +999,7 @@ sketchybar --add item aerospace_gaps right \
            --subscribe aerospace_gaps display_change
 
 # Reorder right items logically (first is rightmost)
-sketchybar --reorder battery_saver volume volume_icon audio_toggle battery bluetooth control_center net_speed warp bwifi caffeine_badge focus_badge dev_ports drawer theme_picker sysmon pomodoro cpkb mic bitwarden clipboard trash ntfy github utilities weather clock aerospace_gaps
+sketchybar --reorder battery_saver volume volume_icon audio_toggle battery bluetooth control_center net_speed warp bwifi caffeine_badge focus_badge dev_ports drawer theme_picker sysmon pomodoro cpkb mic bitwarden clipboard trash ntfy utilities weather clock aerospace_gaps
 ##### Finalize #####
 sketchybar --update
 sketchybar --trigger space_windows_change

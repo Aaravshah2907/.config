@@ -54,7 +54,6 @@ hide_bar() {
   rm -f /tmp/syl_paused_time "$ACTIVE_FILE"
   hide_secondary_ui
   sketchybar --set "$NAME" drawing=off
-  sketchybar --set music.mpv_window drawing=off
   exit 0
 }
 
@@ -78,54 +77,6 @@ render_progress_bar() {
   while [ "$i" -lt "$width" ]; do right="${right}─"; i=$((i + 1)); done
   printf "%s✦%s %s/%s" "$left" "$right" "$(format_secs "$cur")" "$(format_secs "$dur")"
 }
-
-# 0. Yazi radiant-player (only for local mpv/vlc streams; Spotify is handled by multi-source below)
-YAZI_SCRIPT="/Users/aaravshah2975/.config/radiant-player/queue.py"
-MPV_STATUS=$(python3 "$YAZI_SCRIPT" status_json 2>/dev/null)
-MPV_SOURCE=$(echo "$MPV_STATUS" | jq -r '.source // "local"' 2>/dev/null)
-if [[ -n "$MPV_STATUS" && $(echo "$MPV_STATUS" | jq -r '.running') == "true" && "$MPV_SOURCE" != "spotify" ]]; then
-  TITLE=$(echo "$MPV_STATUS" | jq -r '.title')
-  ARTIST=$(echo "$MPV_STATUS" | jq -r '.artist // empty')
-  PAUSED=$(echo "$MPV_STATUS" | jq -r '.paused')
-  LOOP=$(echo "$MPV_STATUS" | jq -r '.loop')
-  SOURCE=$(echo "$MPV_STATUS" | jq -r '.source // "local"')
-  BACKEND=$(echo "$MPV_STATUS" | jq -r '.backend // "mpv"')
-
-  LICON=""
-  [ "$LOOP" == "single" ] && LICON="󰑘 "
-  [ "$LOOP" == "playlist" ] && LICON="󰑖 "
-
-  ICON=""; ICON_COLOR="$PRES_GLACIAL"; HEADER_COLOR="$RADIANT_GOLD"
-  if [ "$BACKEND" = "vlc" ] || [ "$BACKEND" = "VLC" ]; then
-    ICON="󰕼"; ICON_COLOR="$RUIN_SPIKE"
-  elif [ "$BACKEND" = "spotify" ] || [ "$BACKEND" = "Spotify" ] || [ "$SOURCE" = "spotify" ]; then
-    ICON=""; ICON_COLOR="$SPREN_CULTIVATION"; HEADER_COLOR="$SPREN_CULTIVATION"
-  fi
-  [ "$PAUSED" = "true" ] && ICON="󰏤"
-
-  DISPLAY="$TITLE"
-  [ -n "$ARTIST" ] && DISPLAY="$TITLE — $ARTIST"
-
-  hide_secondary_ui
-  local lbl_draw="on"
-  [ -f /tmp/sketchybar_drawer_open ] && lbl_draw="off"
-  safe_set "$NAME" drawing=on icon.drawing=on label.drawing="$lbl_draw" icon="$ICON" icon.color="$ICON_COLOR" label="$LICON$DISPLAY" label.color="$WHITE" background.border_color="$PRES_GLACIAL_TRANSLUCENT"
-  safe_set media.header icon="󰎈" label="THE RADIANT SONG" icon.color="$HEADER_COLOR" label.color="$HEADER_COLOR"
-  [ "$PAUSED" = "true" ] && safe_set media.play icon="󰐊" label="Lash" || safe_set media.play icon="󰏤" label="Rest"
-  notify_syl "$LICON$DISPLAY"
-
-  if [ -f /tmp/sketchybar_drawer_open ]; then
-    safe_set music.mpv_window drawing=off
-  elif [ "$BACKEND" = "mpv" ] && [ "$SOURCE" != "spotify" ]; then
-    WIN_STATE=$(echo '{"command": ["get_property", "force-window"]}' | socat - UNIX-CONNECT:/tmp/mpv-yazi.sock 2>/dev/null | jq -r '.data // false')
-    [ "$WIN_STATE" == "true" ] && safe_set music.mpv_window drawing=on icon="󱂬" icon.color="$PRES_GLACIAL" || safe_set music.mpv_window drawing=on icon="󰹙" icon.color="$PRES_GLACIAL"
-  else
-    safe_set music.mpv_window drawing=off
-  fi
-  exit 0
-fi
-
-safe_set music.mpv_window drawing=off
 
 # --- Multi-source probing: MPD (rmpc), Spotify, VLC ---
 MPD_STATE="" ; MPD_LABEL="" ; MPD_INFO="" ; MPD_FILE="" ; MPD_LICON=""

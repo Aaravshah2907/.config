@@ -56,12 +56,13 @@ esac
 if [ "$SELECTED" = "true" ]; then
   sketchybar --set spaces.pill background.border_color="$SPACE_COLOR"
   if [ ! -f /tmp/battery_saver_active ]; then
-    /Users/aaravshah2975/.local/bin/borders active_color="$SPACE_COLOR" 2>/dev/null &
+    /opt/homebrew/bin/borders active_color="$SPACE_COLOR" 2>/dev/null &
   fi
 fi
 
 # Query Window Count (filtering out menu bar helpers)
-RAW_APPS=$(aerospace list-windows --workspace "$SPACE" --format '%{app-name}' 2>/dev/null | grep -v -E "Google Drive|LocalSend|ControlCenter|Control Center|Raycast|Stats|CleanShot X|Dropover|Ice|Bartender|Hidden Bar|Tuna|Leader-Key|Shortcut Hub")
+# Removed/uninstalled helpers kept for reference: Raycast|Dropover|Ice|Bartender|Hidden Bar|Tuna|Leader-Key|CleanShot X|Stats|Shortcut Hub
+RAW_APPS=$(aerospace list-windows --workspace "$SPACE" --format '%{app-name}' 2>/dev/null | grep -v -E "Google Drive|LocalSend|ControlCenter|Control Center")
 
 WINDOW_COUNT=$(echo "$RAW_APPS" | grep -v '^$' | wc -l | tr -d ' ')
 [ -z "$WINDOW_COUNT" ] && WINDOW_COUNT=0

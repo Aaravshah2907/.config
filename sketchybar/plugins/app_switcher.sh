@@ -17,17 +17,18 @@ trap 'rmdir "$LOCK_DIR" 2>/dev/null' EXIT
 
 # Bail out if AeroSpace is disabled (exam mode) or right-side drawer is open
 if [ -f /tmp/aerospace_disabled ] || [ -f /tmp/sketchybar_drawer_open ]; then
-  sketchybar --remove '/app\.switcher\..*/' 2>/dev/null
+  sketchybar --query bar | jq -r '.items[]' 2>/dev/null | grep -q '^app\.switcher\.' && sketchybar --remove '/app\.switcher\..*/' 2>/dev/null
   exit 0
 fi
 
 # Query running apps on the focused space, filtering menu bar daemons
-RAW_DATA=$(aerospace list-windows --workspace focused --format '%{app-name}' 2>/dev/null | grep -v -E "Google Drive|LocalSend|ControlCenter|Control Center|Raycast|Stats|CleanShot X|Dropover|Ice|Bartender|Hidden Bar|Tuna|Leader-Key|Shortcut Hub")
+# Removed/uninstalled helpers kept for reference: Raycast|Dropover|Ice|Bartender|Hidden Bar|Tuna|Leader-Key|CleanShot X|Stats|Shortcut Hub
+RAW_DATA=$(aerospace list-windows --workspace focused --format '%{app-name}' 2>/dev/null | grep -v -E "Google Drive|LocalSend|ControlCenter|Control Center")
 
 FOCUSED_APP=$(aerospace list-windows --focused --format '%{app-name}' 2>/dev/null)
 
-# Clean up all existing app switcher items
-sketchybar --remove '/app\.switcher\..*/' 2>/dev/null
+# Clean up all existing app switcher items (only if present to avoid daemon log noise)
+sketchybar --query bar | jq -r '.items[]' 2>/dev/null | grep -q '^app\.switcher\.' && sketchybar --remove '/app\.switcher\..*/' 2>/dev/null
 
 if [ -z "$RAW_DATA" ]; then
   exit 0

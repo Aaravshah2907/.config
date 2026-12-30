@@ -13,7 +13,8 @@ fi
 NOW=$(date +%s)
 
 # List of distracting apps (lowercase for easy matching)
-DISTRACTING_APPS=("discord" "slack" "whatsapp" "instagram" "reddit")
+# Commented out uninstalled apps: "discord" "slack"
+DISTRACTING_APPS=("whatsapp" "instagram" "reddit")
 
 is_distracting() {
   local app=$(echo "$1" | tr '[:upper:]' '[:lower:]')

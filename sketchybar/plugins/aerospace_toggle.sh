@@ -39,8 +39,8 @@ if [ "$SENDER" = "mouse.clicked" ]; then
     sketchybar --set '/space\..*/' drawing=off 2>/dev/null
     sketchybar --set spaces.pill drawing=off
     sketchybar --set app_switcher_sep drawing=off
-    # Remove app switcher icons
-    sketchybar --remove '/app\.switcher\..*/' 2>/dev/null
+    # Remove app switcher icons (only if present to avoid daemon log noise)
+    sketchybar --query bar | jq -r '.items[]' 2>/dev/null | grep -q '^app\.switcher\.' && sketchybar --remove '/app\.switcher\..*/' 2>/dev/null
     # Hide layout indicators
     sketchybar --set aero_root_layout drawing=off
   fi

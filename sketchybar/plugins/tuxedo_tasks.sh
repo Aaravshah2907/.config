@@ -97,6 +97,5 @@ top_three=$(printf "%s" "$summary" | cut -f4)
 sketchybar --set tuxedo_tasks drawing=on \
   icon="󰄱" \
   label="$count pending: $top_three" \
-  popup.drawing=off \
   --set tuxedo_tasks.top label="Week P$top_pri: +$top_projects" \
   --set tuxedo_tasks.more label="Top: $top_three"

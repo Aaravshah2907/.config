@@ -14,7 +14,6 @@ if [ "$STATE" = "" ]; then
              --set sysmon drawing=on \
              --set mic drawing=on \
              --set trash drawing=on \
-             --set github drawing=on \
              --set utilities drawing=on \
              --set audio_toggle drawing=on \
              --set theme_picker drawing=on \
@@ -22,14 +21,13 @@ if [ "$STATE" = "" ]; then
              --set music.badge.spotify drawing=off \
              --set music.badge.vlc drawing=off \
              --set music.badge.mpd drawing=off \
-             --set music.mpv_window drawing=off \
              --set '/space\..*/' drawing=off \
              --set spaces.pill drawing=off \
              --set app_switcher_sep drawing=off \
              --set aero_root_layout drawing=off \
              --set aero_toggle drawing=off \
              --set aero.pill drawing=off
-  sketchybar --remove '/app\.switcher\..*/' 2>/dev/null
+  sketchybar --query bar | jq -r '.items[]' 2>/dev/null | grep -q '^app\.switcher\.' && sketchybar --remove '/app\.switcher\..*/' 2>/dev/null
 else
   # Close drawer: hide right utilities and restore music + AeroSpace
   rm -f "$DRAWER_FLAG"
@@ -42,7 +40,6 @@ else
              --set sysmon drawing=off \
              --set mic drawing=off \
              --set trash drawing=off \
-             --set github drawing=off \
              --set utilities drawing=off \
              --set audio_toggle drawing=off \
              --set theme_picker drawing=off popup.drawing=off \

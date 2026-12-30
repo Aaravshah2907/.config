@@ -82,5 +82,4 @@ alias syl="gnotify '󰌵 Sylphrena'"
 alias stormfather="gnotify '🌩️ The Stormfather'"
 alias notify="gnotify"
 
-
-
+alias typing='clavirio'

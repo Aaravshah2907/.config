@@ -82,6 +82,7 @@ render_progress_bar() {
 MPD_STATE="" ; MPD_LABEL="" ; MPD_INFO="" ; MPD_FILE="" ; MPD_LICON=""
 SPOT_STATE="" ; SPOT_LABEL=""
 VLC_STATE="" ; VLC_LABEL="" ; VLC_INFO=""
+NP_STATE="" ; NP_LABEL="" ; NP_INFO=""
 
 # 1. MPD via rmpc
 if command -v rmpc >/dev/null 2>&1; then
@@ -173,11 +174,45 @@ if pgrep -x "VLC" >/dev/null 2>&1; then
   fi
 fi
 
+# 4. Browser / macOS NowPlaying via nowplaying-cli (e.g. YouTube in browser)
+if command -v nowplaying-cli >/dev/null 2>&1; then
+  NP_RAW=$(nowplaying-cli get title artist playbackRate duration elapsedTime 2>/dev/null)
+  if [ -n "$NP_RAW" ]; then
+    NP_TITLE=$(echo "$NP_RAW" | sed -n '1p')
+    NP_ARTIST=$(echo "$NP_RAW" | sed -n '2p')
+    NP_RATE=$(echo "$NP_RAW" | sed -n '3p')
+    NP_DUR=$(echo "$NP_RAW" | sed -n '4p')
+    NP_ELAPSED=$(echo "$NP_RAW" | sed -n '5p')
+    if [ -n "$NP_TITLE" ] && [ "$NP_TITLE" != "null" ]; then
+      # Skip if Spotify or VLC is already reporting the same track
+      if [ -z "$SPOT_STATE$VLC_STATE" ] || { [ "$NP_TITLE" != "${S_TRACK:-}" ] && [ "$NP_TITLE" != "${V_TITLE:-}" ]; }; then
+        if [ -n "$NP_RATE" ] && [ "$NP_RATE" != "null" ] && [ "$NP_RATE" != "0" ] && [ "$NP_RATE" != "0.0" ]; then
+          NP_STATE="playing"
+        elif [ "$NP_RATE" = "0" ] || [ "$NP_RATE" = "0.0" ]; then
+          NP_STATE="paused"
+        fi
+        if [ -n "$NP_STATE" ]; then
+          NP_LABEL="$NP_TITLE"
+          [ -n "$NP_ARTIST" ] && [ "$NP_ARTIST" != "null" ] && NP_LABEL="$NP_LABEL — $NP_ARTIST"
+          NP_ELAPSED_INT="${NP_ELAPSED%%.*}"
+          NP_DUR_INT="${NP_DUR%%.*}"
+          if [[ "$NP_ELAPSED_INT" =~ ^[0-9]+$ ]] && [[ "$NP_DUR_INT" =~ ^[0-9]+$ ]] && [ "$NP_DUR_INT" -gt 0 ]; then
+            NP_INFO=$(render_progress_bar "$NP_ELAPSED_INT" "$NP_DUR_INT")
+          else
+            NP_INFO="Browser Media"
+          fi
+        fi
+      fi
+    fi
+  fi
+fi
+
 state_of() {
   case "$1" in
     mpd) echo "$MPD_STATE" ;;
     spotify) echo "$SPOT_STATE" ;;
     vlc) echo "$VLC_STATE" ;;
+    nowplaying) echo "$NP_STATE" ;;
   esac
 }
 
@@ -187,7 +222,7 @@ ACTIVE=""
 if [ -n "$PREV_ACTIVE" ] && [ "$(state_of "$PREV_ACTIVE")" = "playing" ]; then
   ACTIVE="$PREV_ACTIVE"
 else
-  for p in mpd spotify vlc; do
+  for p in mpd spotify vlc nowplaying; do
     if [ "$(state_of "$p")" = "playing" ]; then
       ACTIVE="$p"
       break
@@ -199,7 +234,7 @@ if [ -z "$ACTIVE" ]; then
   if [ -n "$PREV_ACTIVE" ] && [ -n "$(state_of "$PREV_ACTIVE")" ]; then
     ACTIVE="$PREV_ACTIVE"
   else
-    for p in mpd spotify vlc; do
+    for p in mpd spotify vlc nowplaying; do
       if [ -n "$(state_of "$p")" ]; then
         ACTIVE="$p"
         break
@@ -238,6 +273,11 @@ case "$ACTIVE" in
     ICON="󰋋"; ICON_COLOR="$AMBER"; BORDER_COLOR="$AMBER_TRANSLUCENT"
     LABEL="$VLC_LABEL"; INFO_TEXT="$VLC_INFO"
     HEADER_ICON="󰋋"; HEADER_LABEL="VLC AUDIOBOOK"; HEADER_COLOR="$AMBER"
+    ;;
+  nowplaying)
+    ICON="󰗃"; ICON_COLOR="$RADIANT_GOLD"; BORDER_COLOR="$HONOR_GOLD_TRANSLUCENT"
+    LABEL="$NP_LABEL"; INFO_TEXT="$NP_INFO"
+    HEADER_ICON="󰗃"; HEADER_LABEL="BROWSER • YOUTUBE"; HEADER_COLOR="$RADIANT_GOLD"
     ;;
 esac
 

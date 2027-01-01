@@ -14,6 +14,7 @@ pause_player() {
       V_PLAYING=$(osascript -e 'tell application "System Events" to tell process "VLC" to return (exists menu item "Pause" of menu "Playback" of menu bar 1)' 2>/dev/null)
       [ "$V_PLAYING" = "true" ] && osascript -e 'tell application "VLC" to play' >/dev/null 2>&1
       ;;
+    nowplaying) nowplaying-cli pause >/dev/null 2>&1 ;;
   esac
 }
 
@@ -25,6 +26,7 @@ play_player() {
       V_PLAYING=$(osascript -e 'tell application "System Events" to tell process "VLC" to return (exists menu item "Pause" of menu "Playback" of menu bar 1)' 2>/dev/null)
       [ "$V_PLAYING" != "true" ] && osascript -e 'tell application "VLC" to play' >/dev/null 2>&1
       ;;
+    nowplaying) nowplaying-cli play >/dev/null 2>&1 ;;
   esac
 }
 
@@ -53,6 +55,18 @@ control_player() {
         next) osascript -e 'tell application "VLC" to next' >/dev/null 2>&1 ;;
         prev) osascript -e 'tell application "VLC" to previous' >/dev/null 2>&1 ;;
         seek) osascript -e "tell application \"VLC\" to set current time to ((current time) + ($arg))" >/dev/null 2>&1 ;;
+      esac
+      ;;
+    nowplaying)
+      case "$act" in
+        toggle) nowplaying-cli togglePlayPause >/dev/null 2>&1 ;;
+        next) nowplaying-cli next >/dev/null 2>&1 ;;
+        prev) nowplaying-cli previous >/dev/null 2>&1 ;;
+        seek)
+          NP_CUR=$(nowplaying-cli get elapsedTime 2>/dev/null)
+          NP_CUR_INT="${NP_CUR%%.*}"
+          [[ "$NP_CUR_INT" =~ ^[0-9]+$ ]] && nowplaying-cli seek "$((NP_CUR_INT + arg))" >/dev/null 2>&1
+          ;;
       esac
       ;;
   esac

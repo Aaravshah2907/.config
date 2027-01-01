@@ -4,6 +4,7 @@ video:
 - Play video (VLC via yt-dlp): parrun ${video-player} '${embed-url}'
 - Play video (VLC inbuilt): parrun /Applications/VLC.app/Contents/MacOS/VLC '${url}'
 - Play audio: mpv stop ;; resume ;; mpv sprop loop-file no ;; mpv loadfile '${embed-url}' ;; echo mpv Player started
+- Play audio (rmpc): parrun rmpc-yt '${embed-url}' ;; echo Queued in rmpc
 - Play audio (loop): mpv stop ;; resume ;; mpv sprop loop-file inf ;; mpv loadfile '${embed-url}' ;; echo mpv Player started
 - View channel: channel ${channel-id}
 - Subscribe to channel: sync ${channel-id}

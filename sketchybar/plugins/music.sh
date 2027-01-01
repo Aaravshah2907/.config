@@ -98,9 +98,9 @@ if command -v rmpc >/dev/null 2>&1; then
       if [ -z "$MPD_TITLE" ] && [ -n "$MPD_FILE" ]; then
         case "$MPD_FILE" in
           http://*|https://*)
-            if [ -f /tmp/rmpc_yt_meta.json ] && [ "$(jq -r '.url // empty' /tmp/rmpc_yt_meta.json 2>/dev/null)" = "$MPD_FILE" ]; then
-              MPD_TITLE=$(jq -r '.title // empty' /tmp/rmpc_yt_meta.json 2>/dev/null)
-              [ -z "$MPD_ARTIST" ] && MPD_ARTIST=$(jq -r '.artist // empty' /tmp/rmpc_yt_meta.json 2>/dev/null)
+            if [ -f /tmp/rmpc_yt_meta.json ]; then
+              MPD_TITLE=$(jq -r --arg u "$MPD_FILE" '.[$u].title // empty' /tmp/rmpc_yt_meta.json 2>/dev/null)
+              [ -z "$MPD_ARTIST" ] && MPD_ARTIST=$(jq -r --arg u "$MPD_FILE" '.[$u].artist // empty' /tmp/rmpc_yt_meta.json 2>/dev/null)
             fi
             [ -z "$MPD_TITLE" ] && MPD_TITLE="YouTube Stream"
             ;;

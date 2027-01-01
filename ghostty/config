@@ -1,36 +1,113 @@
 # Ghostty Configuration
 # Cosmere / Deep Night Theme
 
-# ── Headless Window Settings ──
+# ── Window & AeroSpace Synergy ──
 window-decoration = true
 macos-titlebar-style = hidden
+macos-window-buttons = hidden
+macos-window-shadow = false
+macos-titlebar-proxy-icon = hidden
+macos-dock-drop-behavior = new-tab
+macos-auto-secure-input = true
 window-padding-x = 10
 window-padding-y = 10
-background-opacity = 0.95
-background-blur = false
+window-padding-balance = true
+window-step-resize = false
+resize-overlay = never
 quit-after-last-window-closed = false
+window-save-state = always
+window-new-tab-position = current
+scrollbar = system
 
-# ── Usability & Power ──
+# ── Quick Terminal (Drop-Down Scratchpad) ──
+quick-terminal-position = top
+quick-terminal-animation-duration = 0.15
+quick-terminal-autohide = true
+quick-terminal-space-behavior = move
+quick-terminal-screen = main
+
+# ── Usability, Shell Integration & Safety ──
 mouse-hide-while-typing = true
 copy-on-select = clipboard
+selection-clear-on-copy = true
+right-click-action = context-menu
+cursor-click-to-move = true
+link-url = true
+link-previews = true
 shell-integration = detect
+shell-integration-features = cursor,sudo,title,ssh-env,ssh-terminfo,path
 cursor-style-blink = false
 macos-option-as-alt = left
 window-inherit-working-directory = true
+split-inherit-working-directory = true
+tab-inherit-working-directory = true
 clipboard-read = allow
 clipboard-write = allow
+clipboard-paste-protection = true
+clipboard-trim-trailing-spaces = true
+confirm-close-surface = true
+undo-timeout = 5s
+
+# ── Splits, Scrollback & Notifications ──
+unfocused-split-opacity = 0.78
+split-preserve-zoom = navigation
+scrollback-limit-bytes = 100000000
+scrollback-compression = true
+progress-style = true
 notify-on-command-finish = unfocused
+notify-on-command-finish-after = 10s
 notify-on-command-finish-action = bell,notify
+bell-features = system,no-audio,attention,title,border
+
+# ── Readability & Background Image Layout ──
+minimum-contrast = 1.5
+faint-opacity = 0.55
+background-opacity = 0.95
+background-opacity-cells = false
+background-blur = false
+background-image-fit = contain
+background-image-position = bottom-right
+background-image-repeat = false
 
 # ── Font Rendering & Ligatures ──
 font-thicken = true
+font-thicken-strength = 160
 alpha-blending = linear-corrected
+adjust-cell-height = 6%
+adjust-underline-position = 2
 font-feature = calt
 font-feature = liga
 
 # ── Font Settings (Radiant Profile) ──
 font-family = "FiraCode Nerd Font"
+font-family = "Symbols Nerd Font Mono"
 font-size = 24
+
+# ── Shaders (managed at runtime by Sketchybar battery_saver.sh) ──
+config-file = ?/Users/aaravshah2975/.local/share/theme-format/ghostty-shaders.conf
+
+# ── Keybinds (avoiding Opt/Alt to prevent AeroSpace clashes) ──
+keybind = global:cmd+ctrl+grave_accent=toggle_quick_terminal
+keybind = cmd+shift+e=write_scrollback_file:open,plain
+keybind = cmd+shift+j=write_screen_file:copy,plain
+keybind = cmd+shift+o=toggle_background_opacity
+keybind = cmd+shift+r=toggle_readonly
+keybind = cmd+shift+t=toggle_tab_overview
+keybind = cmd+ctrl+h=goto_split:left
+keybind = cmd+ctrl+j=goto_split:bottom
+keybind = cmd+ctrl+k=goto_split:top
+keybind = cmd+ctrl+l=goto_split:right
+keybind = cmd+ctrl+equal=equalize_splits
+keybind = cmd+shift+left=move_tab:-1
+keybind = cmd+shift+right=move_tab:1
+keybind = cmd+shift+u=copy_url_to_clipboard
+keybind = performable:escape=end_search
+keybind = performable:cmd+c=copy_to_clipboard
+
+# ── Command Palette Entries (Cmd+Shift+P) ──
+command-palette-entry = title:"Switch Theme",description:"Launch interactive theme-switch picker",action:"text:theme-switch\n"
+command-palette-entry = title:"Toggle Opacity",description:"Switch between translucent and opaque background",action:"toggle_background_opacity"
+command-palette-entry = title:"Toggle Read-Only",description:"Lock terminal input to prevent accidental typing",action:"toggle_readonly"
 
 # ── Active Theme Profile (managed by theme-switch outside git) ──
 # config-file (not theme=) is required so background-image & opacity apply.

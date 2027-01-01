@@ -1,0 +1,52 @@
+Esc:
+  0: Deselect
+'w':
+  2: RemoveWord
+'k':
+  0: MoveUp
+Down:
+  2: NextEntry
+  0: MoveDown
+End:
+  0: ClearHistory
+F5:
+  0: Reload
+Home:
+  0: FirstHistory
+Right:
+  2: NextWord
+  0: MoveRight
+Left:
+  0: MoveLeft
+  2: PreviousWord
+  4: Back
+'u':
+  2: ClearLine
+'j':
+  0: MoveDown
+'v':
+  2: Paste
+'h':
+  0: MoveLeft
+'d':
+  4: RemoveWord
+  0: ClearHistory
+Backspace:
+  0: Back
+'l':
+  0: MoveRight
+'a':
+  2: First
+Up:
+  0: MoveUp
+  2: PreviousEntry
+Enter:
+  0: Select
+':':
+  0: StartCommandCapture
+'r':
+  2: Reload
+'q':
+  0: Exit
+'e':
+  2: End

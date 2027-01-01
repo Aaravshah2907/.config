@@ -1,0 +1,27 @@
+borders: Rounded
+colors:
+  text: Reset
+  text_special: Reset
+  text_secondary: Reset
+  text_error: LightRed
+  outline: Reset
+  outline_selected: Blue
+  outline_hover: Red
+  outline_secondary: Yellow
+  message_outline: Yellow
+  message_error_outline: Red
+  message_success_outline: Green
+  command_capture: Green
+  item_info:
+    tag: DarkGray
+    title: Blue
+    description: Reset
+    author: Green
+    viewcount: Yellow
+    length: Cyan
+    published: Magenta
+    video_count: Blue
+    sub_count: Green
+    likes: Green
+    genre: Magenta
+    page_turner: DarkGray

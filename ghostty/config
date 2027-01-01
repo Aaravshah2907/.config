@@ -105,9 +105,30 @@ keybind = performable:escape=end_search
 keybind = performable:cmd+c=copy_to_clipboard
 
 # ── Command Palette Entries (Cmd+Shift+P) ──
+# Tool launchers (types command into active shell)
 command-palette-entry = title:"Switch Theme",description:"Launch interactive theme-switch picker",action:"text:theme-switch\n"
+command-palette-entry = title:"Lazygit",description:"Open lazygit in current directory",action:"text:lazygit\n"
+command-palette-entry = title:"Yazi File Manager",description:"Open yazi in current directory",action:"text:yazi\n"
+command-palette-entry = title:"Neovim",description:"Open nvim in current directory",action:"text:nvim\n"
+command-palette-entry = title:"Tmux Attach or New",description:"Attach to existing tmux session or start new",action:"text:tmux attach || tmux new\n"
+command-palette-entry = title:"RMPC Music Player",description:"Open rmpc MPD client",action:"text:rmpc\n"
+command-palette-entry = title:"Herdr",description:"Open herdr TUI",action:"text:herdr\n"
+command-palette-entry = title:"Tuxedo Todo",description:"Open tuxedo task manager",action:"text:tuxedo\n"
+command-palette-entry = title:"Atuin History",description:"Interactive shell history search",action:"text:atuin search -i\n"
+command-palette-entry = title:"YouTube TUI",description:"Open youtube-tui",action:"text:youtube-tui\n"
+
+# Ghostty actions
 command-palette-entry = title:"Toggle Opacity",description:"Switch between translucent and opaque background",action:"toggle_background_opacity"
 command-palette-entry = title:"Toggle Read-Only",description:"Lock terminal input to prevent accidental typing",action:"toggle_readonly"
+command-palette-entry = title:"Reload Config",description:"Hot-reload Ghostty configuration",action:"reload_config"
+command-palette-entry = title:"Equalize Splits",description:"Make all splits equal size",action:"equalize_splits"
+command-palette-entry = title:"Toggle Split Zoom",description:"Zoom or unzoom the focused split",action:"toggle_split_zoom"
+command-palette-entry = title:"Toggle Tab Overview",description:"Show visual overview of all tabs",action:"toggle_tab_overview"
+command-palette-entry = title:"Toggle Float on Top",description:"Keep Ghostty window above other windows",action:"toggle_window_float_on_top"
+command-palette-entry = title:"Scroll to Top",description:"Jump to top of scrollback",action:"scroll_to_top"
+command-palette-entry = title:"Scroll to Bottom",description:"Jump to bottom of scrollback",action:"scroll_to_bottom"
+command-palette-entry = title:"Jump to Previous Prompt",description:"Jump up to previous command prompt",action:"jump_to_prompt:-1"
+command-palette-entry = title:"Jump to Next Prompt",description:"Jump down to next command prompt",action:"jump_to_prompt:1"
 
 # ── Active Theme Profile (managed by theme-switch outside git) ──
 # config-file (not theme=) is required so background-image & opacity apply.

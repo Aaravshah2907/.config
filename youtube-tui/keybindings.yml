@@ -1,52 +1,52 @@
+Up:
+  2: PreviousEntry
+  0: MoveUp
 Esc:
   0: Deselect
-'w':
-  2: RemoveWord
+'a':
+  2: First
+Enter:
+  0: Select
+'u':
+  2: ClearLine
+':':
+  0: StartCommandCapture
+'e':
+  2: End
+'j':
+  0: MoveDown
+Home:
+  0: FirstHistory
+F5:
+  0: Reload
+Right:
+  0: MoveRight
+  2: NextWord
+End:
+  0: ClearHistory
 'k':
   0: MoveUp
+'r':
+  2: Reload
+'d':
+  4: RemoveWord
+  0: ClearHistory
 Down:
   2: NextEntry
   0: MoveDown
-End:
-  0: ClearHistory
-F5:
-  0: Reload
-Home:
-  0: FirstHistory
-Right:
-  2: NextWord
-  0: MoveRight
+'w':
+  2: RemoveWord
+Backspace:
+  0: Back
 Left:
   0: MoveLeft
   2: PreviousWord
   4: Back
-'u':
-  2: ClearLine
-'j':
-  0: MoveDown
 'v':
   2: Paste
 'h':
   0: MoveLeft
-'d':
-  4: RemoveWord
-  0: ClearHistory
-Backspace:
-  0: Back
 'l':
   0: MoveRight
-'a':
-  2: First
-Up:
-  0: MoveUp
-  2: PreviousEntry
-Enter:
-  0: Select
-':':
-  0: StartCommandCapture
-'r':
-  2: Reload
 'q':
   0: Exit
-'e':
-  2: End

@@ -22,9 +22,9 @@ api_key: YOUR API KEY HERE
 shell: sh
 legacy_input_handling: false
 env:
+  browser: open
+  save-path: ~/.local/share/youtube-tui/saved/
   video-player: vlc-yt
   download-path: ~/Downloads/%(title)s-%(id)s.%(ext)s
   youtube-downloader: yt-dlp
   terminal-emulator: ghostty -e
-  browser: open
-  save-path: ~/.local/share/youtube-tui/saved/

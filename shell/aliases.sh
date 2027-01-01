@@ -48,6 +48,7 @@ alias bwifi='automator ~/Desktop/Wifi-Login.app/Contents/document.wflow'
 alias bwifilink='cat ~/Desktop/Wifi-Login.app/Contents/lastlink.txt | pbcopy'
 
 # --- Media / script tools ---
+alias yt='youtube-tui'
 alias photo_metadata_merger='~/.local/bin/photo_metadata_combiner.sh'
 alias audiobook_merger='~/.local/bin/audiofilescombiner.sh'
 alias m4b_merger='~/.local/bin/merge_m4b.sh'

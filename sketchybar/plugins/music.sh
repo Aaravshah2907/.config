@@ -95,7 +95,20 @@ if command -v rmpc >/dev/null 2>&1; then
       MPD_TITLE=$(echo "$MPD_SONG" | jq -r '.metadata.title // empty')
       MPD_ARTIST=$(echo "$MPD_SONG" | jq -r '.metadata.artist // empty')
       MPD_ALBUM=$(echo "$MPD_SONG" | jq -r '.metadata.album // empty')
-      [ -z "$MPD_TITLE" ] && [ -n "$MPD_FILE" ] && MPD_TITLE=$(basename "$MPD_FILE" | sed 's/\.[^.]*$//')
+      if [ -z "$MPD_TITLE" ] && [ -n "$MPD_FILE" ]; then
+        case "$MPD_FILE" in
+          http://*|https://*)
+            if [ -f /tmp/rmpc_yt_meta.json ] && [ "$(jq -r '.url // empty' /tmp/rmpc_yt_meta.json 2>/dev/null)" = "$MPD_FILE" ]; then
+              MPD_TITLE=$(jq -r '.title // empty' /tmp/rmpc_yt_meta.json 2>/dev/null)
+              [ -z "$MPD_ARTIST" ] && MPD_ARTIST=$(jq -r '.artist // empty' /tmp/rmpc_yt_meta.json 2>/dev/null)
+            fi
+            [ -z "$MPD_TITLE" ] && MPD_TITLE="YouTube Stream"
+            ;;
+          *)
+            MPD_TITLE=$(basename "$MPD_FILE" | sed 's/\.[^.]*$//')
+            ;;
+        esac
+      fi
       MPD_LABEL="${MPD_TITLE:-MPD}"
       [ -n "$MPD_ARTIST" ] && MPD_LABEL="$MPD_LABEL — $MPD_ARTIST"
 

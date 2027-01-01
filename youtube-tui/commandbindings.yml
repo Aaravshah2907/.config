@@ -1,29 +1,33 @@
 global:
   '?':
-    0: parrun ${terminal-emulator} sh -c "youtube-tui help | less -R"
-    1: parrun ${terminal-emulator} sh -c "youtube-tui help | less -R"
+    0: parrun ${terminal-emulator} sh -c "yt-keybinds | less -R"
+    1: parrun ${terminal-emulator} sh -c "yt-keybinds | less -R"
+  'f':
+    2: run ${browser} '${url}'
+  'c':
+    2: cp ${url}
+  ' ':
+    0: tpause ;; echo mpv Player pause toggled
   'y':
     0: cp ${url}
   Right:
     3: next ;; echo mpv Skipped
     2: mpv seek 5 ;; echo mpv Fast forwarded 5 seconds
-  'f':
-    2: run ${browser} '${url}'
-  ' ':
-    0: tpause ;; echo mpv Player pause toggled
   Left:
-    2: mpv seek -5 ;; echo mpv Rewinded 5 seconds
     3: back ;; echo mpv Unskipped
-  'c':
-    2: cp ${url}
+    2: mpv seek -5 ;; echo mpv Rewinded 5 seconds
 search:
+  'y':
+    0: cp ${hover-url}
+  'p':
+    2: parrun mpv '${hover-url}'
   'a':
     2: parrun ${terminal-emulator} mpv '${hover-url}' --no-video
   'A':
     1: parrun ${terminal-emulator} mpv '${hover-url}' --no-video --loop-playlist=inf --shuffle
-  'p':
-    2: parrun mpv '${hover-url}'
 popular:
+  'y':
+    0: cp ${hover-url}
   'a':
     2: parrun ${terminal-emulator} mpv '${hover-url}' --no-video
   'p':
@@ -31,6 +35,8 @@ popular:
   'A':
     1: parrun ${terminal-emulator} mpv '${hover-url}' --no-video --loop-playlist=inf --shuffle
 trending:
+  'y':
+    0: cp ${hover-url}
   'a':
     2: parrun ${terminal-emulator} mpv '${hover-url}' --no-video
   'A':
@@ -39,14 +45,18 @@ trending:
     2: parrun mpv '${hover-url}'
 video: {}
 playlist:
+  'y':
+    0: cp ${hover-url}
+  'p':
+    2: parrun mpv '${hover-url}'
   'a':
     2: parrun ${terminal-emulator} mpv '${hover-url}' --no-video
   'A':
     1: parrun ${terminal-emulator} mpv '${hover-url}' --no-video --loop-playlist=inf --shuffle
-  'p':
-    2: parrun mpv '${hover-url}'
 channel_main: {}
 channel_videos:
+  'y':
+    0: cp ${hover-url}
   'p':
     2: parrun mpv '${hover-url}'
   'A':
@@ -54,32 +64,40 @@ channel_videos:
   'a':
     2: parrun ${terminal-emulator} mpv '${hover-url}' --no-video
 channel_playlists:
-  'a':
-    2: parrun ${terminal-emulator} mpv '${hover-url}' --no-video
-  'p':
-    2: parrun mpv '${hover-url}'
+  'y':
+    0: cp ${hover-url}
   'A':
     1: parrun ${terminal-emulator} mpv '${hover-url}' --no-video --loop-playlist=inf --shuffle
+  'p':
+    2: parrun mpv '${hover-url}'
+  'a':
+    2: parrun ${terminal-emulator} mpv '${hover-url}' --no-video
 watchhistory:
-  'A':
-    1: parrun ${terminal-emulator} mpv '${hover-url}' --no-video --loop-playlist=inf --shuffle
-  'p':
-    2: parrun mpv '${hover-url}'
+  'y':
+    0: cp ${hover-url}
   'a':
     2: parrun ${terminal-emulator} mpv '${hover-url}' --no-video
-feed:
+  'p':
+    2: parrun mpv '${hover-url}'
   'A':
+    1: parrun ${terminal-emulator} mpv '${hover-url}' --no-video --loop-playlist=inf --shuffle
+feed:
+  'y':
+    0: cp ${hover-video-url}
+  'A':
+    1: parrun ${terminal-emulator} mpv '${hover-channel-url}/videos' --no-video --loop-playlist=inf --shuffle
+  'P':
     1: parrun ${terminal-emulator} mpv '${hover-channel-url}/videos' --no-video --loop-playlist=inf --shuffle
   'p':
     2: parrun mpv '${hover-video-url}'
   'a':
     2: parrun ${terminal-emulator} mpv '${hover-video-url}' --no-video
-  'P':
-    1: parrun ${terminal-emulator} mpv '${hover-channel-url}/videos' --no-video --loop-playlist=inf --shuffle
 library:
+  'y':
+    0: cp ${hover-url}
+  'A':
+    1: parrun ${terminal-emulator} mpv '${hover-url}' --no-video --loop-playlist=inf --shuffle
   'a':
     2: parrun ${terminal-emulator} mpv '${hover-url}' --no-video
   'p':
     2: parrun mpv '${hover-url}'
-  'A':
-    1: parrun ${terminal-emulator} mpv '${hover-url}' --no-video --loop-playlist=inf --shuffle
